@@ -241,6 +241,7 @@ class TaskRegistryController extends Controller
     private function sourceLabel(SourceTache $source): string
     {
         return match ($source) {
+            SourceTache::CalendrierAnimal => 'Calendrier animal',
             SourceTache::CalendrierCultural => 'Calendrier cultural',
             SourceTache::Entretien => 'Plan d’entretien',
             SourceTache::Epi => 'Renouvellement EPI',

@@ -107,6 +107,27 @@ export default function PlantationShow({
             <Head title={p.reference} />
             <main className="min-h-screen w-full bg-slate-50 px-4 py-6 text-slate-900 sm:px-6 lg:px-8 dark:bg-slate-950 dark:text-slate-100">
                 <div className="w-full space-y-6">
+                    {p.culture?.calendrier && (
+                        <section className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-white p-5 dark:bg-slate-900">
+                            <div>
+                                <h2 className="font-semibold">
+                                    Planning cultural · J{jplus + 1} /{' '}
+                                    {p.culture.calendrier_jours}
+                                </h2>
+                                <p className="mt-1 text-sm text-slate-500">
+                                    {p.culture.calendrier_valide_le
+                                        ? 'Génération quotidienne active jusqu’à la fin du cycle ou la clôture de la plantation.'
+                                        : 'En attente de validation du plan par l’admin.'}
+                                </p>
+                            </div>
+                            <Link
+                                href={`/cultures/${p.culture_id}/planning`}
+                                className="font-semibold text-emerald-700 hover:underline"
+                            >
+                                Consulter le planning →
+                            </Link>
+                        </section>
+                    )}
                     <div className="text-sm text-slate-500">
                         <Link
                             href="/plantations"
@@ -147,7 +168,7 @@ export default function PlantationShow({
                                 onClick={() => setAction('generate')}
                                 className="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold dark:border-slate-600"
                             >
-                                Générer les tâches du plan
+                                Générer les tâches du jour
                             </button>
                             {p.statut !== 'terminee' && (
                                 <button
@@ -163,8 +184,8 @@ export default function PlantationShow({
                         <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
                             <dl className="grid grid-cols-2 gap-5 text-sm">
                                 <Info
-                                    label="J0"
-                                    value={`${fmt(p.j0)} (J+${jplus})`}
+                                    label="Début du cycle (J1)"
+                                    value={`${fmt(p.j0)} (J${jplus + 1})`}
                                 />
                                 <Info
                                     label="Quantité"
@@ -319,7 +340,7 @@ export default function PlantationShow({
                                 {p.taches.length === 0 && (
                                     <li className="py-3 text-slate-500">
                                         Aucune tâche générée — utilisez «
-                                        Générer les tâches du plan ».
+                                        Générer les tâches du jour ».
                                     </li>
                                 )}
                             </ul>
@@ -542,10 +563,11 @@ export default function PlantationShow({
             >
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Générer les tâches du plan ?</DialogTitle>
+                        <DialogTitle>Générer les tâches du jour ?</DialogTitle>
                         <DialogDescription>
-                            Les lignes J+ du plan en vigueur seront créées. Les
-                            tâches existantes ne seront pas dupliquées.
+                            Les tâches dues aujourd’hui seront créées depuis le
+                            planning validé de la culture. Les tâches existantes
+                            ne seront pas dupliquées.
                         </DialogDescription>
                     </DialogHeader>
                     <DialogFooter>

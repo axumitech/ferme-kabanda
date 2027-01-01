@@ -58,6 +58,12 @@ class PlantationService
 
     public function genererTaches(Plantation $plantation, ?Plan $planForce = null): int
     {
+        if ($plantation->culture->calendrier !== null) {
+            return app(CultureCalendarService::class)->genererPourDate($plantation, now('Africa/Kinshasa'));
+        }
+        if (! in_array($plantation->statut, ['active', 'recoltee'], true)) {
+            return 0;
+        }
         $plan = $planForce ?? $plantation->plan ?? Plan::enVigueurPour('BTAGRI');
         if (! $plan) {
             return 0;

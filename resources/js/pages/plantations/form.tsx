@@ -1,6 +1,12 @@
 import { Head, Link, useForm } from '@inertiajs/react';
 import type { FormEvent, ReactNode } from 'react';
-type Culture = { id: number; nom: string; unite_travail: string };
+type Culture = {
+    id: number;
+    nom: string;
+    unite_travail: string;
+    calendrier_jours: number | null;
+    calendrier_valide_le: string | null;
+};
 type Parcelle = {
     id: number;
     code: string;
@@ -109,6 +115,30 @@ export default function PlantationForm({ options, today }: Props) {
                                 ))}
                             </select>
                         </Field>
+                        {form.data.culture_id &&
+                            (() => {
+                                const culture = options.cultures.find(
+                                    (item) =>
+                                        String(item.id) ===
+                                        form.data.culture_id,
+                                );
+
+                                return (
+                                    <div className="rounded-lg border bg-emerald-50 p-4 text-sm text-emerald-900 lg:col-span-2 dark:bg-emerald-950 dark:text-emerald-100">
+                                        <p>
+                                            {culture?.calendrier_valide_le
+                                                ? `Planning validé · J1 à J${culture.calendrier_jours}. Les tâches du jour seront générées automatiquement à partir de la date de début.`
+                                                : 'Le planning doit être complété et validé par l’admin. La plantation peut être enregistrée ; sa génération automatique attendra la validation.'}
+                                        </p>
+                                        <Link
+                                            href={`/cultures/${form.data.culture_id}/planning`}
+                                            className="mt-2 inline-block font-semibold underline"
+                                        >
+                                            Consulter le planning cultural
+                                        </Link>
+                                    </div>
+                                );
+                            })()}
                         <Field
                             label="Parcelle"
                             required
@@ -177,7 +207,8 @@ export default function PlantationForm({ options, today }: Props) {
                             </select>
                         </Field>
                         <Field
-                            label="J0 — semis ou repiquage"
+                            label="J1 — début du planning cultural"
+                            help="Utilisez la date du semis ou de la plantation prévue à J1 dans le plan. Un cycle déjà repiqué nécessite un plan adapté."
                             required
                             error={form.errors.j0}
                         >

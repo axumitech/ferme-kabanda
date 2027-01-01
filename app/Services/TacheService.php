@@ -30,6 +30,17 @@ class TacheService
             'date_due' => $donnees['date_due'],
         ];
 
+        if (isset($donnees['culture_plan_key'])) {
+            $cle['culture_plan_key'] = $donnees['culture_plan_key'];
+            $cle['plantation_id'] = $donnees['plantation_id'];
+        }
+
+        if (isset($donnees['animal_plan_key'])) {
+            $cle['animal_plan_key'] = $donnees['animal_plan_key'];
+            $cle['animal_id'] = $donnees['animal_id'];
+            $cle['animal_plan_cycle'] = $donnees['animal_plan_cycle'];
+        }
+
         if ($origine) {
             $cle['origine_type'] = $origine::class;
             $cle['origine_id'] = $origine->getKey();

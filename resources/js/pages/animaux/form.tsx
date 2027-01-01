@@ -9,6 +9,15 @@ type Option = {
     numero?: string;
 };
 type Animal = Record<string, string | number | boolean | null> & { id: number };
+type AnimalPlan = {
+    id: number;
+    nom: string;
+    espece: string;
+    debut_reference: string;
+    calendrier_jours: number | null;
+    calendrier_valide_le: string | null;
+    actif: boolean;
+};
 type Props = {
     mode: 'create' | 'edit';
     animal: Animal | null;
@@ -18,6 +27,7 @@ type Props = {
     loges: Option[];
     sites: Option[];
     stades: string[];
+    plans: AnimalPlan[];
 };
 type Data = {
     code: string;
@@ -36,6 +46,8 @@ type Data = {
     loge_id: string;
     site_id: string;
     stade_alimentaire: string;
+    animal_plan_id: string;
+    plan_debut: string;
     _create_another: boolean;
 };
 const input =
@@ -52,6 +64,7 @@ export default function AnimalForm({
     loges,
     sites,
     stades,
+    plans,
 }: Props) {
     const form = useForm<Data>({
         code: value(animal, 'code'),
@@ -70,6 +83,8 @@ export default function AnimalForm({
         loge_id: value(animal, 'loge_id'),
         site_id: value(animal, 'site_id'),
         stade_alimentaire: value(animal, 'stade_alimentaire'),
+        animal_plan_id: value(animal, 'animal_plan_id'),
+        plan_debut: value(animal, 'plan_debut').slice(0, 10),
         _create_another: false,
     });
     const title =
@@ -80,10 +95,10 @@ export default function AnimalForm({
         form.transform((data) => ({ ...data, _create_another: again }));
 
         if (mode === 'create') {
-form.post('/animaux');
-} else if (animal) {
-form.put(`/animaux/${animal.id}`);
-}
+            form.post('/animaux');
+        } else if (animal) {
+            form.put(`/animaux/${animal.id}`);
+        }
     };
 
     return (
@@ -133,7 +148,14 @@ form.put(`/animaux/${animal.id}`);
                         >
                             <Select
                                 value={form.data.espece}
-                                set={(v) => form.setData('espece', v)}
+                                set={(v) =>
+                                    form.setData((data) => ({
+                                        ...data,
+                                        espece: v,
+                                        animal_plan_id: '',
+                                        plan_debut: '',
+                                    }))
+                                }
                                 options={especes}
                                 required
                             />
@@ -153,6 +175,123 @@ form.put(`/animaux/${animal.id}`);
                                 className={input}
                             />
                         </Field>
+                        <section className="space-y-4 rounded-xl border bg-white p-5 lg:col-span-2 dark:bg-slate-900">
+                            <div className="flex flex-wrap items-center justify-between gap-3">
+                                <h2 className="font-semibold">
+                                    Planning animal de J1 à la fin du cycle
+                                </h2>
+                                <Link
+                                    href="/referentiel-animaux"
+                                    className="text-sm font-semibold text-emerald-700 hover:underline"
+                                >
+                                    Consulter le référentiel des plans →
+                                </Link>
+                            </div>
+                            <div className="grid gap-4 md:grid-cols-2">
+                                <Field
+                                    label="Plan de suivi"
+                                    error={form.errors.animal_plan_id}
+                                >
+                                    <select
+                                        value={form.data.animal_plan_id}
+                                        onChange={(event) =>
+                                            form.setData(
+                                                'animal_plan_id',
+                                                event.target.value,
+                                            )
+                                        }
+                                        className={input}
+                                    >
+                                        <option value="">
+                                            Aucun plan rattaché
+                                        </option>
+                                        {plans
+                                            .filter(
+                                                (plan) =>
+                                                    plan.espece ===
+                                                    form.data.espece,
+                                            )
+                                            .map((plan) => (
+                                                <option
+                                                    key={plan.id}
+                                                    value={plan.id}
+                                                >
+                                                    {plan.nom} ·{' '}
+                                                    {!plan.actif
+                                                        ? 'désactivé'
+                                                        : plan.calendrier_valide_le
+                                                          ? 'validé'
+                                                          : 'brouillon'}
+                                                </option>
+                                            ))}
+                                    </select>
+                                </Field>
+                                <Field
+                                    label="Date de J1 du plan choisi"
+                                    error={form.errors.plan_debut}
+                                >
+                                    <input
+                                        type="date"
+                                        required={!!form.data.animal_plan_id}
+                                        disabled={!form.data.animal_plan_id}
+                                        value={form.data.plan_debut}
+                                        onChange={(event) =>
+                                            form.setData(
+                                                'plan_debut',
+                                                event.target.value,
+                                            )
+                                        }
+                                        className={input}
+                                    />
+                                </Field>
+                            </div>
+                            {(() => {
+                                const plan = plans.find(
+                                    (item) =>
+                                        String(item.id) ===
+                                        form.data.animal_plan_id,
+                                );
+                                return plan ? (
+                                    <div className="space-y-2 text-sm text-slate-500">
+                                        <p>
+                                            <strong>
+                                                J1 : {plan.debut_reference}.
+                                            </strong>{' '}
+                                            {plan.calendrier_jours
+                                                ? `Cycle de ${plan.calendrier_jours} jours.`
+                                                : 'Calendrier à compléter.'}
+                                        </p>
+                                        <p>
+                                            {plan.actif &&
+                                            plan.calendrier_valide_le
+                                                ? 'Les tâches dues seront générées automatiquement chaque jour, par individu ou par lot.'
+                                                : 'La génération attend la validation et l’activation du plan par l’admin.'}
+                                        </p>
+                                        {mode === 'edit' && (
+                                            <p>
+                                                Changer de plan ou de date J1
+                                                démarre un nouveau cycle. Les
+                                                tâches déjà créées conservent
+                                                leur historique.
+                                            </p>
+                                        )}
+                                        <Link
+                                            href={`/referentiel-animaux/${plan.id}/planning`}
+                                            className="inline-block font-semibold text-emerald-700 hover:underline"
+                                        >
+                                            Voir toutes les étapes de ce plan →
+                                        </Link>
+                                    </div>
+                                ) : (
+                                    <p className="text-sm text-amber-700">
+                                        Choisissez d’abord l’espèce puis le plan
+                                        adapté à l’objectif et au stade. Sans
+                                        plan et date de J1, aucune tâche animale
+                                        ne sera générée automatiquement.
+                                    </p>
+                                );
+                            })()}
+                        </section>
                         <Field label="Sexe" error={form.errors.sexe}>
                             <Select
                                 value={form.data.sexe}

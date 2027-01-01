@@ -70,6 +70,12 @@ export default function AnimalIndex({
                             Animaux
                         </h1>
                         <Link
+                            href="/referentiel-animaux"
+                            className="rounded-lg border px-4 py-2.5 text-sm font-semibold text-emerald-700 hover:underline"
+                        >
+                            Référentiel des plans animaux →
+                        </Link>
+                        <Link
                             href="/animaux/create"
                             className="rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700"
                         >

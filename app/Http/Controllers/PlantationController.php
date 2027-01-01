@@ -148,7 +148,11 @@ class PlantationController extends Controller
     {
         $count = $service->genererTaches($plantation);
 
-        return back()->with('success', $count ? "{$count} tâche(s) générée(s)." : 'Aucune nouvelle tâche du plan à générer.');
+        if ($plantation->culture->calendrier !== null && ! $plantation->culture->calendrier_valide_le) {
+            return back()->with('success', 'Le planning de cette culture doit être validé par l’admin avant génération.');
+        }
+
+        return back()->with('success', $count ? "{$count} tâche(s) générée(s)." : 'Aucune nouvelle tâche due à cette date. La génération quotidienne suit le calendrier de la culture.');
     }
 
     public function finish(Request $request, Plantation $plantation, PlantationService $service): RedirectResponse
@@ -163,7 +167,7 @@ class PlantationController extends Controller
     private function createOptions(): array
     {
         return [
-            'cultures' => Culture::query()->where('actif', true)->orderBy('nom')->get(['id', 'nom', 'unite_travail']),
+            'cultures' => Culture::query()->where('actif', true)->orderBy('nom')->get(['id', 'nom', 'unite_travail', 'calendrier_jours', 'calendrier_valide_le']),
             'parcelles' => Parcelle::query()->where('actif', true)->whereIn('type', ['parc', 'planche'])
                 ->withCount(['plantations as cultures_en_place' => fn ($query) => $query->where('statut', 'active')])
                 ->orderBy('code')->get(['id', 'code', 'nom', 'site_id']),

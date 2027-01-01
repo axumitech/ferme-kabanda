@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Culture;
+use App\Services\CultureCalendarService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -26,6 +27,7 @@ class CultureController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $culture = Culture::query()->create($this->validated($request));
+        app(CultureCalendarService::class)->initialiser($culture);
 
         if ($request->boolean('_create_another')) {
             return redirect()->route('cultures.create')->with('success', 'Culture créée. Vous pouvez en ajouter une autre.');

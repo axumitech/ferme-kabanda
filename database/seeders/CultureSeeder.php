@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Culture;
+use App\Services\CultureCalendarService;
 use Illuminate\Database\Seeder;
 
 class CultureSeeder extends Seeder
@@ -34,7 +35,7 @@ class CultureSeeder extends Seeder
             ['BANANIER', 'Bananier', 'Musacées', 'pieds', 'régimes'],
             ['GINGEMBRE', 'Gingembre', 'Zingibéracées', 'planches', 'kg'],
         ] as [$code, $nom, $famille, $uniteTravail, $uniteRecolte]) {
-            Culture::query()->updateOrCreate(['code' => $code], [
+            $culture = Culture::query()->updateOrCreate(['code' => $code], [
                 'nom' => $nom,
                 'famille' => $famille,
                 'delai_rotation' => $delais[$famille] ?? null,
@@ -42,6 +43,7 @@ class CultureSeeder extends Seeder
                 'unite_travail' => $uniteTravail,
                 'actif' => true,
             ]);
+            app(CultureCalendarService::class)->initialiser($culture);
         }
     }
 }

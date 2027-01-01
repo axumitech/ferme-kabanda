@@ -12,6 +12,9 @@ type Culture = {
     unite_recolte: string;
     plantations_count: number;
     actif: boolean;
+    calendrier_jours: number | null;
+    calendrier_valide_le: string | null;
+    calendrier_version: number;
 };
 
 export default function CultureIndex({ cultures }: { cultures: Culture[] }) {
@@ -64,7 +67,7 @@ export default function CultureIndex({ cultures }: { cultures: Culture[] }) {
                                     onChange={(event) =>
                                         setQuery(event.target.value)
                                     }
-                                    placeholder="Search"
+                                    placeholder="Rechercher une culture"
                                     className="w-full rounded-lg border border-slate-300 bg-white py-2 pr-3 pl-9 text-sm dark:border-slate-700 dark:bg-slate-950"
                                 />
                             </label>
@@ -90,6 +93,7 @@ export default function CultureIndex({ cultures }: { cultures: Culture[] }) {
                                             Plantations
                                         </th>
                                         <th className="px-5 py-4">Active</th>
+                                        <th className="px-5 py-4">Planning</th>
                                         <th className="px-5 py-4">Action</th>
                                     </tr>
                                 </thead>
@@ -101,7 +105,7 @@ export default function CultureIndex({ cultures }: { cultures: Culture[] }) {
                                         >
                                             <td className="px-5 py-4 font-semibold">
                                                 <Link
-                                                    href={`/cultures/${culture.id}/edit`}
+                                                    href={`/cultures/${culture.id}/planning`}
                                                     className="block"
                                                 >
                                                     {culture.code}
@@ -109,7 +113,7 @@ export default function CultureIndex({ cultures }: { cultures: Culture[] }) {
                                             </td>
                                             <td className="px-5 py-4 font-semibold">
                                                 <Link
-                                                    href={`/cultures/${culture.id}/edit`}
+                                                    href={`/cultures/${culture.id}/planning`}
                                                     className="block"
                                                 >
                                                     {culture.nom}
@@ -179,12 +183,27 @@ export default function CultureIndex({ cultures }: { cultures: Culture[] }) {
                                                     )}
                                                 </Link>
                                             </td>
+                                            <td className="px-5 py-4">
+                                                <Link
+                                                    href={`/cultures/${culture.id}/planning`}
+                                                    className="font-semibold text-emerald-700 hover:underline dark:text-emerald-400"
+                                                >
+                                                    {culture.calendrier_jours
+                                                        ? `J1 → J${culture.calendrier_jours}`
+                                                        : 'Créer le plan'}
+                                                    <span className="mt-1 block text-xs text-slate-500">
+                                                        {culture.calendrier_valide_le
+                                                            ? 'Validé · génération active'
+                                                            : 'Brouillon à valider'}
+                                                    </span>
+                                                </Link>
+                                            </td>
                                             <td className="px-5 py-4 text-right">
                                                 <Link
                                                     href={`/cultures/${culture.id}/edit`}
                                                     className="font-semibold text-emerald-700 hover:text-emerald-800 dark:text-emerald-400"
                                                 >
-                                                    Edit
+                                                    Modifier
                                                 </Link>
                                             </td>
                                         </tr>
@@ -192,7 +211,7 @@ export default function CultureIndex({ cultures }: { cultures: Culture[] }) {
                                     {rows.length === 0 && (
                                         <tr>
                                             <td
-                                                colSpan={9}
+                                                colSpan={10}
                                                 className="px-5 py-12 text-center text-slate-500"
                                             >
                                                 No cultures

@@ -82,6 +82,15 @@ export default function CultureForm({ mode, culture }: Props) {
                     <h1 className="text-3xl font-bold tracking-tight">
                         {title}
                     </h1>
+                    {culture && (
+                        <Link
+                            href={`/cultures/${culture.id}/planning`}
+                            className="inline-flex rounded-lg bg-emerald-700 px-4 py-3 text-sm font-semibold text-white hover:bg-emerald-800"
+                        >
+                            Consulter et gérer le planning de J1 à la fin du
+                            cycle →
+                        </Link>
+                    )}
                     <form
                         onSubmit={submit}
                         className="grid gap-x-6 gap-y-5 lg:grid-cols-2"
