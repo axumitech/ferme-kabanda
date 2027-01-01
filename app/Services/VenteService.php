@@ -49,16 +49,18 @@ class VenteService
             if (! $animal) {
                 throw new RuntimeException('Animal introuvable.');
             }
-            $this->animalVendable($animal);
-            $vif = (float) ($data['poids_vif'] ?? $animal->poids ?? 0);
+            $animal->verifierVendable();
+            $lot = $animal->effectif > 1;
+            $tetes = $this->tetesVendues($animal, isset($data['tetes']) ? (int) $data['tetes'] : null);
+            $vif = (float) ($data['poids_vif'] ?? ($lot ? 0 : $animal->poids) ?? 0);
             if ($vif <= 0) {
-                throw new RuntimeException("Pesez l'animal avant de le vendre.");
+                throw new RuntimeException($lot ? 'Indiquez le poids vif total des têtes vendues.' : "Pesez l'animal avant de le vendre.");
             }
             $carcasse = $nature === 'animal_abattu' ? (float) ($data['poids_carcasse'] ?? 0) : null;
             if ($nature === 'animal_abattu' && (! $carcasse || $carcasse > $vif)) {
                 throw new RuntimeException('Le poids de carcasse est obligatoire et ne peut dépasser le poids vif.');
             }
-            $line += ['animal_id' => $animal->id, 'designation' => $animal->code.' — '.($nature === 'animal_abattu' ? 'carcasse' : $animal->categorie.' (sur pied)'), 'poids_vif' => $vif, 'poids_carcasse' => $carcasse, 'rendement' => $carcasse ? round($carcasse / $vif * 100, 2) : null, 'quantite' => $carcasse ?: (($data['unite'] ?? 'kg') === 'tête' ? 1 : $vif), 'unite' => $nature === 'animal_abattu' ? 'kg' : ($data['unite'] ?? 'kg')];
+            $line += ['animal_id' => $animal->id, 'tetes' => $tetes, 'designation' => $animal->code.' — '.($nature === 'animal_abattu' ? 'carcasse' : $animal->categorie.' (sur pied)').($lot ? " — {$tetes} tête(s)" : ''), 'poids_vif' => $vif, 'poids_carcasse' => $carcasse, 'rendement' => $carcasse ? round($carcasse / $vif * 100, 2) : null, 'quantite' => $carcasse ?: (($data['unite'] ?? 'kg') === 'tête' ? $tetes : $vif), 'unite' => $nature === 'animal_abattu' ? 'kg' : ($data['unite'] ?? 'kg')];
         } elseif ($nature === 'recolte') {
             $plantation = Plantation::query()->with('culture')->whereKey($data['plantation_id'])->first();
             if (! $plantation) {
@@ -110,6 +112,8 @@ class VenteService
         }
 
         return DB::transaction(function () use ($vente): Vente {
+            $vente = Vente::query()->lockForUpdate()->findOrFail($vente->id);
+            $this->modifiable($vente);
             foreach ($vente->lignes()->get() as $line) {
                 if ($line->nature === 'article') {
                     $this->sortirArticle($vente, $line);
@@ -151,12 +155,15 @@ class VenteService
 
     public function annuler(Vente $vente, string $reason): Vente
     {
-        if (in_array($vente->statut, ['livree', 'payee'], true)) {
-            throw new RuntimeException("Une vente livrée ne s'annule pas : utilisez un retour de marchandise.");
-        }
-        $vente->update(['statut' => 'annulee', 'note' => trim(($vente->note ?? '')."\nAnnulée : ".$reason)]);
+        return DB::transaction(function () use ($vente, $reason): Vente {
+            $vente = Vente::query()->lockForUpdate()->findOrFail($vente->id);
+            if (in_array($vente->statut, ['livree', 'payee'], true)) {
+                throw new RuntimeException("Une vente livrée ne s'annule pas : utilisez un retour de marchandise.");
+            }
+            $vente->update(['statut' => 'annulee', 'note' => trim(($vente->note ?? '')."\nAnnulée : ".$reason)]);
 
-        return $vente;
+            return $vente;
+        });
     }
 
     private function modifiable(Vente $vente): void
@@ -166,15 +173,17 @@ class VenteService
         }
     }
 
-    private function animalVendable(Animal $animal): void
+    private function tetesVendues(Animal $animal, ?int $tetes): int
     {
-        if ($animal->statut !== 'present') {
-            throw new RuntimeException("{$animal->code} n'est plus présent au registre.");
+        $tetes ??= $animal->effectif === 1 ? 1 : null;
+        if ($tetes === null) {
+            throw new RuntimeException("{$animal->code} est un lot de {$animal->effectif} têtes : précisez combien sont vendues.");
         }
-        $dar = $animal->evenements()->whereDate('dar_jusquau', '>=', today())->orderByDesc('dar_jusquau')->first();
-        if ($dar) {
-            throw new RuntimeException("DÉLAI D'ATTENTE EN COURS — vente interdite avant le ".Carbon::parse($dar->dar_jusquau)->format('d/m/Y').'.');
+        if ($tetes < 1 || $tetes > $animal->effectif) {
+            throw new RuntimeException("{$animal->code} : {$tetes} tête(s) demandée(s), {$animal->effectif} présente(s) au registre.");
         }
+
+        return $tetes;
     }
 
     private function recolteDisponible(Plantation $plantation): float
@@ -212,10 +221,18 @@ class VenteService
 
     private function sortirAnimal(Vente $vente, VenteLigne $line): void
     {
-        $animal = Animal::query()->findOrFail($line->animal_id);
+        // Le brouillon a pu être saisi avant un traitement ou une autre vente :
+        // tout se revérifie ici, sur la fiche verrouillée.
+        $animal = Animal::query()->lockForUpdate()->find($line->animal_id);
+        if (! $animal) {
+            throw new RuntimeException("{$line->designation} : animal introuvable au registre.");
+        }
+        $animal->verifierVendable();
+        $tetes = $this->tetesVendues($animal, $line->tetes);
         $reason = $line->nature === 'animal_abattu' ? 'ABATTAGE' : 'VENTE';
-        $animal->update(['statut' => 'sorti', 'sortie_le' => today(), 'sortie_motif' => $reason, 'sortie_valeur' => $line->montant_usd, 'sortie_note' => "Vente {$vente->reference}", 'vente_id' => $vente->id]);
-        $animal->evenements()->create(['type' => 'sortie', 'date' => today(), 'titre' => "Sortie — {$reason}", 'detail' => "Vente {$vente->reference} — {$vente->nomClient()}", 'valeur' => $line->montant_usd, 'unite' => 'USD', 'user_id' => auth()->id(), 'user_nom' => auth()->user()->name, 'created_at' => now()]);
+        $reste = $animal->effectif - $tetes;
+        $animal->update($reste > 0 ? ['effectif' => $reste] : ['statut' => 'sorti', 'sortie_le' => today(), 'sortie_motif' => $reason, 'sortie_valeur' => $line->montant_usd, 'sortie_note' => "Vente {$vente->reference}", 'vente_id' => $vente->id]);
+        $animal->evenements()->create(['type' => 'sortie', 'date' => today(), 'titre' => "Sortie — {$reason}", 'detail' => "Vente {$vente->reference} — {$vente->nomClient()}".($reste > 0 || $tetes > 1 ? " · {$tetes} tête(s), reste {$reste}" : ''), 'valeur' => $line->montant_usd, 'unite' => 'USD', 'user_id' => auth()->id(), 'user_nom' => auth()->user()->name, 'created_at' => now()]);
     }
 
     private function recalculer(Vente $vente): void

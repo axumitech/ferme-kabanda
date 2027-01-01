@@ -639,6 +639,11 @@ export default function AnimalShow({
                                     <option key={v}>{v}</option>
                                 ))}
                             </select>
+                            {exit.errors.motif && (
+                                <p className="mt-1 text-sm text-red-600">
+                                    {exit.errors.motif}
+                                </p>
+                            )}
                         </Field>
                         <Field label="Valeur (USD)">
                             <input

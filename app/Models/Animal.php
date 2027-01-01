@@ -6,6 +6,8 @@ use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
+use RuntimeException;
 
 /**
  * @property int $id
@@ -52,6 +54,27 @@ class Animal extends Model
     public function evenements(): HasMany
     {
         return $this->hasMany(AnimalEvenement::class)->orderBy('date')->orderBy('id');
+    }
+
+    /**
+     * Règle commune à toutes les sorties vers la consommation : l'animal est au
+     * registre et aucun délai d'attente vétérinaire ne court.
+     */
+    public function verifierVendable(): void
+    {
+        $this->verifierPresent();
+
+        $fin = $this->evenements()->reorder()->whereDate('dar_jusquau', '>=', today())->max('dar_jusquau');
+        if ($fin) {
+            throw new RuntimeException("DÉLAI D'ATTENTE EN COURS — vente et abattage interdits jusqu'au ".Carbon::parse($fin)->format('d/m/Y').' inclus.');
+        }
+    }
+
+    public function verifierPresent(): void
+    {
+        if ($this->statut !== 'present') {
+            throw new RuntimeException("{$this->code} n'est plus présent au registre.");
+        }
     }
 
     /** @return HasMany<CycleReproduction, $this> */

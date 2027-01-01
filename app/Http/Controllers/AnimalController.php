@@ -16,6 +16,7 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
+use RuntimeException;
 
 class AnimalController extends Controller
 {
@@ -149,15 +150,23 @@ class AnimalController extends Controller
             'motif' => ['required', Rule::in(['VENTE', 'ABATTAGE', 'RÉFORME', 'TRANSFERT', 'MORTALITÉ'])],
             'valeur' => ['nullable', 'numeric', 'min:0'], 'note' => ['nullable', 'string', 'max:5000'],
         ]);
-        $animal->update([
-            'statut' => $data['motif'] === 'MORTALITÉ' ? 'mort' : 'sorti', 'sortie_le' => today(),
-            'sortie_motif' => $data['motif'], 'sortie_valeur' => $data['valeur'] ?? null, 'sortie_note' => $data['note'] ?? null,
-        ]);
-        $this->event($request, $animal, [
-            'type' => $data['motif'] === 'MORTALITÉ' ? 'mort' : 'sortie', 'date' => today()->toDateString(),
-            'titre' => 'Sortie — '.$data['motif'], 'detail' => $data['note'] ?? null,
-            'valeur' => $data['valeur'] ?? null, 'unite' => filled($data['valeur'] ?? null) ? 'USD' : null,
-        ]);
+        DB::transaction(function () use ($request, $animal, $data): void {
+            $current = Animal::query()->lockForUpdate()->findOrFail($animal->id);
+            try {
+                in_array($data['motif'], ['VENTE', 'ABATTAGE'], true) ? $current->verifierVendable() : $current->verifierPresent();
+            } catch (RuntimeException $exception) {
+                throw ValidationException::withMessages(['motif' => $exception->getMessage()]);
+            }
+            $current->update([
+                'statut' => $data['motif'] === 'MORTALITÉ' ? 'mort' : 'sorti', 'sortie_le' => today(),
+                'sortie_motif' => $data['motif'], 'sortie_valeur' => $data['valeur'] ?? null, 'sortie_note' => $data['note'] ?? null,
+            ]);
+            $this->event($request, $current, [
+                'type' => $data['motif'] === 'MORTALITÉ' ? 'mort' : 'sortie', 'date' => today()->toDateString(),
+                'titre' => 'Sortie — '.$data['motif'], 'detail' => $data['note'] ?? null,
+                'valeur' => $data['valeur'] ?? null, 'unite' => filled($data['valeur'] ?? null) ? 'USD' : null,
+            ]);
+        });
 
         return back()->with('success', 'Sortie consignée — la fiche reste au registre.');
     }
