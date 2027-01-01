@@ -215,7 +215,7 @@ class VisibilityTest extends TestCase
             ->assertJsonPath('items.0.pu', null)
             ->assertJsonPath('items.0.cc', null);
 
-        $this->actingAs($fieldUser)->putJson(route('inventory.items.sync'), ['items' => [[
+        $payload = ['items' => [[
             'cat' => 'OUT',
             'lib' => 'Bêche confidentielle',
             'unite' => 'piece_test',
@@ -225,7 +225,12 @@ class VisibilityTest extends TestCase
             'cc' => 'AUTRE',
             'code' => $article->code,
             'cree' => today()->toDateString(),
-        ]]])->assertOk();
+        ]]];
+        $this->actingAs($fieldUser)->putJson(route('inventory.items.sync'), $payload)->assertForbidden();
+
+        // Même un admin hors de la portée restreinte n'écrase pas les prix.
+        $admin = User::factory()->create(['is_admin' => true, 'niveau_hierarchie' => 4]);
+        $this->actingAs($admin)->putJson(route('inventory.items.sync'), $payload)->assertOk();
 
         $article->refresh();
         $this->assertSame('15.5000', $article->prix_unitaire);

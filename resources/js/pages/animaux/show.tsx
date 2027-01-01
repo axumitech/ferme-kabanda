@@ -1,6 +1,7 @@
 import { Head, Link, useForm } from '@inertiajs/react';
 import { ChevronDown, X } from 'lucide-react';
 import { useState } from 'react';
+import { usePeutEncadrer } from '@/hooks/use-peut-encadrer';
 
 type Animal = {
     id: number;
@@ -82,6 +83,7 @@ export default function AnimalShow({
     const [dialog, setDialog] = useState<
         'weigh' | 'treat' | 'observe' | 'exit' | null
     >(null);
+    const peutEncadrer = usePeutEncadrer();
     const [moreOpen, setMoreOpen] = useState(false);
     const weigh = useForm({ poids: animal.poids ?? '', date: today });
     const treat = useForm({
@@ -136,27 +138,33 @@ export default function AnimalShow({
                             <Action onClick={() => setDialog('observe')}>
                                 Observer
                             </Action>
-                            <div className="relative">
-                                <Action onClick={() => setMoreOpen((v) => !v)}>
-                                    Autres actions <ChevronDown size={15} />
-                                </Action>
-                                {moreOpen && (
-                                    <div className="absolute right-0 z-20 mt-2 grid min-w-52 rounded-lg border bg-white p-1 shadow-xl dark:border-slate-700 dark:bg-slate-900">
-                                        <button
-                                            onClick={() => setDialog('exit')}
-                                            className="rounded-md px-3 py-2 text-left text-sm text-red-700 hover:bg-slate-100"
-                                        >
-                                            Sortie / Mortalité
-                                        </button>
-                                        <Link
-                                            href={`/animaux/${animal.id}/edit`}
-                                            className="rounded-md px-3 py-2 text-sm hover:bg-slate-100"
-                                        >
-                                            Modifier la fiche
-                                        </Link>
-                                    </div>
-                                )}
-                            </div>
+                            {peutEncadrer && (
+                                <div className="relative">
+                                    <Action
+                                        onClick={() => setMoreOpen((v) => !v)}
+                                    >
+                                        Autres actions <ChevronDown size={15} />
+                                    </Action>
+                                    {moreOpen && (
+                                        <div className="absolute right-0 z-20 mt-2 grid min-w-52 rounded-lg border bg-white p-1 shadow-xl dark:border-slate-700 dark:bg-slate-900">
+                                            <button
+                                                onClick={() =>
+                                                    setDialog('exit')
+                                                }
+                                                className="rounded-md px-3 py-2 text-left text-sm text-red-700 hover:bg-slate-100"
+                                            >
+                                                Sortie / Mortalité
+                                            </button>
+                                            <Link
+                                                href={`/animaux/${animal.id}/edit`}
+                                                className="rounded-md px-3 py-2 text-sm hover:bg-slate-100"
+                                            >
+                                                Modifier la fiche
+                                            </Link>
+                                        </div>
+                                    )}
+                                </div>
+                            )}
                         </div>
                     </header>
                     <section className="space-y-4 rounded-xl border bg-white p-5 dark:bg-slate-900">
@@ -198,12 +206,14 @@ export default function AnimalShow({
                                     ? 'Les tâches dues sont générées chaque jour à 04 h 30, heure de Kinshasa.'
                                     : 'La génération attend un plan actif et validé par l’admin.'}
                         </p>
-                        <Link
-                            href={`/animaux/${animal.id}/edit`}
-                            className="inline-block text-sm font-semibold text-emerald-700 hover:underline"
-                        >
-                            Choisir le plan ou démarrer le prochain cycle →
-                        </Link>
+                        {peutEncadrer && (
+                            <Link
+                                href={`/animaux/${animal.id}/edit`}
+                                className="inline-block text-sm font-semibold text-emerald-700 hover:underline"
+                            >
+                                Choisir le plan ou démarrer le prochain cycle →
+                            </Link>
+                        )}
                         <h3 className="font-semibold">
                             Tâches de ce cycle · aperçu des 80 plus récentes
                         </h3>

@@ -26,7 +26,7 @@ class InventoryTest extends TestCase
 
     public function test_inventory_items_are_normalized_and_quantity_changes_are_audited(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create(['is_admin' => true]);
         $payload = ['items' => [[
             'cat' => 'ENG',
             'lib' => 'Urée 46% N',

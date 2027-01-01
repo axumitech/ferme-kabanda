@@ -1,6 +1,7 @@
 import { Head, Link } from '@inertiajs/react';
 import { Filter, Search, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { usePeutEncadrer } from '@/hooks/use-peut-encadrer';
 
 type Animal = {
     id: number;
@@ -24,6 +25,7 @@ export default function AnimalIndex({
     animaux: Animal[];
     especes: Record<string, string>;
 }) {
+    const peutEncadrer = usePeutEncadrer();
     const [query, setQuery] = useState('');
     const [species, setSpecies] = useState('');
     const [status, setStatus] = useState('present');
@@ -75,12 +77,14 @@ export default function AnimalIndex({
                         >
                             Référentiel des plans animaux →
                         </Link>
-                        <Link
-                            href="/animaux/create"
-                            className="rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700"
-                        >
-                            Nouvel animal / lot
-                        </Link>
+                        {peutEncadrer && (
+                            <Link
+                                href="/animaux/create"
+                                className="rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700"
+                            >
+                                Nouvel animal / lot
+                            </Link>
+                        )}
                     </header>
                     <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
                         <div className="relative flex flex-wrap justify-end gap-2 border-b border-slate-200 p-4 dark:border-slate-800">
@@ -280,12 +284,14 @@ export default function AnimalIndex({
                                                     >
                                                         Carnet
                                                     </Link>
-                                                    <Link
-                                                        href={`/animaux/${animal.id}/edit`}
-                                                        className="font-semibold text-emerald-700 dark:text-emerald-400"
-                                                    >
-                                                        Edit
-                                                    </Link>
+                                                    {peutEncadrer && (
+                                                        <Link
+                                                            href={`/animaux/${animal.id}/edit`}
+                                                            className="font-semibold text-emerald-700 dark:text-emerald-400"
+                                                        >
+                                                            Edit
+                                                        </Link>
+                                                    )}
                                                 </td>
                                             </tr>
                                         );

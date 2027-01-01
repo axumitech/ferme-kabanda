@@ -16,7 +16,7 @@ type Article = {
     stock_usage: number;
     stock_achat: number;
     sous_seuil: boolean;
-    valeur_stock: number;
+    valeur_stock: number | null;
     unite_achat: { nom: string };
     unite_usage: { id: number; nom: string; dimension: string };
     site?: { nom: string } | null;
@@ -157,12 +157,9 @@ export default function ArticleShow({
                             <p className="mt-4 text-sm">
                                 Valeur :{' '}
                                 <strong>
-                                    {Number(
-                                        article.valeur_stock,
-                                    ).toLocaleString('fr-FR', {
-                                        minimumFractionDigits: 2,
-                                    })}{' '}
-                                    $
+                                    {article.valeur_stock === null
+                                        ? '—'
+                                        : `${Number(article.valeur_stock).toLocaleString('fr-FR', { minimumFractionDigits: 2 })} $`}
                                 </strong>
                             </p>
                         </Card>

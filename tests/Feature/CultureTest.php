@@ -20,7 +20,7 @@ class CultureTest extends TestCase
 
     public function test_culture_reference_lists_cultures_and_opens_the_create_form(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create(['niveau_hierarchie' => 3]);
         Culture::query()->create([
             'code' => 'MAIS', 'nom' => 'Maïs', 'famille' => 'Graminées',
             'unite_recolte' => 'kg', 'unite_travail' => 'lignes', 'actif' => true,
@@ -35,7 +35,7 @@ class CultureTest extends TestCase
 
     public function test_user_can_create_and_update_a_culture(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create(['niveau_hierarchie' => 3]);
         $data = [
             'code' => 'HARICOT', 'nom' => 'Haricot', 'famille' => 'Fabacées',
             'delai_rotation' => 2, 'unite_recolte' => 'kg', 'unite_travail' => 'lignes',

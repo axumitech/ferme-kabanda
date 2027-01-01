@@ -17,7 +17,7 @@ class DocumentReferenceWorkflowTest extends TestCase
     public function test_reference_document_can_be_created_with_its_pdf(): void
     {
         Storage::fake('public');
-        $user = User::factory()->create();
+        $user = User::factory()->create(['niveau_hierarchie' => 3]);
 
         $this->actingAs($user)->get(route('documents-reference.create'))
             ->assertOk()

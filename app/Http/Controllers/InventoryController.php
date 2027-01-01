@@ -42,8 +42,10 @@ class InventoryController extends Controller
 
     public function sync(Request $request, MagasinService $magasin, VisibiliteService $visibilite): JsonResponse
     {
+        // Cette ancienne synchronisation écrase les quantités de tout le magasin.
+        abort_unless($request->user()?->is_admin, 403);
         $user = $request->user();
-        $voitValeursStock = $user !== null && $visibilite->peutVoir($user, 'valeurs_stock');
+        $voitValeursStock = $visibilite->peutVoir($user, 'valeurs_stock');
         $validated = $request->validate([
             'items' => ['required', 'array', 'max:2000'],
             'items.*' => ['required', 'array'],

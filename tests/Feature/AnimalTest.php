@@ -21,7 +21,7 @@ class AnimalTest extends TestCase
 
     public function test_animal_register_lists_animals_and_opens_create_form(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create(['niveau_hierarchie' => 3]);
         Animal::query()->create([
             'code' => 'P-001', 'espece' => 'porc', 'categorie' => 'Truie reproductrice',
             'sexe' => 'femelle', 'effectif' => 1, 'statut' => 'present',
@@ -36,7 +36,7 @@ class AnimalTest extends TestCase
 
     public function test_user_can_create_update_and_open_an_animal_carnet(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create(['niveau_hierarchie' => 3]);
         $data = [
             'code' => 'P-002', 'espece' => 'porc', 'categorie' => 'Cochette', 'sexe' => 'femelle',
             'effectif' => 1, 'ligne' => 'Pure', 'cohorte' => 'Blanche', 'encoche' => '12',

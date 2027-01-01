@@ -6,6 +6,7 @@ use App\Models\Article;
 use App\Models\Site;
 use App\Models\Unite;
 use App\Services\MagasinService;
+use App\Services\VisibiliteService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -16,11 +17,13 @@ use RuntimeException;
 
 class ArticleController extends Controller
 {
-    public function index(): Response
+    public function index(Request $request, VisibiliteService $visibilite): Response
     {
+        $voitValeurs = $this->voitValeurs($request, $visibilite);
+
         return Inertia::render('magasin/index', [
             'articles' => Article::query()->with(['uniteAchat', 'uniteUsage', 'site'])->orderBy('code')->get()
-                ->map(fn (Article $article): array => $this->present($article)),
+                ->map(fn (Article $article): array => $this->present($article, $voitValeurs)),
             'categories' => Article::CATEGORIES,
             'unites' => Unite::query()->where('actif', true)->orderBy('conditionnement')->orderBy('nom')
                 ->get(['id', 'nom', 'dimension']),
@@ -43,13 +46,15 @@ class ArticleController extends Controller
         return redirect()->route('magasin.show', $article)->with('success', 'Article créé.');
     }
 
-    public function show(Article $article): Response
+    public function show(Request $request, Article $article, VisibiliteService $visibilite): Response
     {
+        $voitValeurs = $this->voitValeurs($request, $visibilite);
         $article->load(['uniteAchat', 'uniteUsage', 'site']);
 
         return Inertia::render('magasin/show', [
-            'article' => $this->present($article),
-            'mouvements' => $article->mouvements()->with('unite')->latest('created_at')->get(),
+            'article' => $this->present($article, $voitValeurs),
+            'mouvements' => $article->mouvements()->with('unite')->latest('created_at')->get()
+                ->makeHidden($voitValeurs ? [] : ['valeur', 'centre_cout']),
             'unites' => Unite::query()->where('actif', true)->where('dimension', $article->uniteUsage->dimension)
                 ->orderBy('conditionnement')->orderBy('nom')->get(['id', 'nom', 'code']),
             'categories' => Article::CATEGORIES,
@@ -130,12 +135,23 @@ class ArticleController extends Controller
         return back()->with('success', ucfirst($type).' écrite au registre.');
     }
 
-    /** @return array<string, mixed> */
-    private function present(Article $article): array
+    private function voitValeurs(Request $request, VisibiliteService $visibilite): bool
     {
-        return array_merge($article->toArray(), [
+        $user = $request->user();
+
+        return $user !== null && ($user->is_admin || $visibilite->peutVoir($user, 'valeurs_stock'));
+    }
+
+    /** @return array<string, mixed> */
+    private function present(Article $article, bool $voitValeurs): array
+    {
+        $donnees = array_merge($article->toArray(), [
             'stock_usage' => $article->stockUsage(), 'stock_achat' => $article->stockAchat(),
             'sous_seuil' => $article->sousSeuil(), 'valeur_stock' => $article->valeur(),
         ]);
+
+        return $voitValeurs
+            ? $donnees
+            : array_merge($donnees, ['prix_unitaire' => null, 'valeur_stock' => null, 'centre_cout' => null]);
     }
 }

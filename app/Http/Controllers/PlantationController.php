@@ -11,6 +11,7 @@ use App\Models\Recolte;
 use App\Models\Site;
 use App\Services\PlantationService;
 use App\Services\ProtectionCulturesService;
+use App\Services\VisibiliteService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -71,7 +72,7 @@ class PlantationController extends Controller
         return redirect()->route('plantations.show', $plantation)->with('success', 'Plantation créée et tracée.');
     }
 
-    public function show(Request $request, Plantation $plantation): Response
+    public function show(Request $request, Plantation $plantation, VisibiliteService $visibilite): Response
     {
         $plantation->load([
             'culture', 'parcelle:id,code,nom', 'site:id,code,nom',
@@ -79,6 +80,9 @@ class PlantationController extends Controller
             'taches' => fn ($query) => $query->orderBy('date_due'),
             'traitements.matiereActive',
         ]);
+        if (! $request->user()->is_admin && ! $visibilite->peutVoir($request->user(), 'montants_ventes')) {
+            $plantation->recoltes->makeHidden('valeur');
+        }
 
         return Inertia::render('plantations/show', [
             'plantation' => $plantation,

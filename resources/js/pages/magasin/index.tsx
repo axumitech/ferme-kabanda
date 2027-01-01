@@ -25,7 +25,7 @@ type Article = {
     stock_achat: number;
     sous_seuil: boolean;
     seuil_min?: string | null;
-    valeur_stock: number;
+    valeur_stock: number | null;
     actif: boolean;
     unite_achat: { nom: string };
     unite_usage: { id: number; nom: string; dimension: string };
@@ -237,14 +237,9 @@ export default function StoreIndex({
                                             <Cell
                                                 href={`/magasin/${article.id}`}
                                             >
-                                                {article.valeur_stock.toLocaleString(
-                                                    'fr-FR',
-                                                    {
-                                                        minimumFractionDigits: 2,
-                                                        maximumFractionDigits: 2,
-                                                    },
-                                                )}{' '}
-                                                $
+                                                {article.valeur_stock === null
+                                                    ? '—'
+                                                    : `${article.valeur_stock.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} $`}
                                             </Cell>
                                             <Cell
                                                 href={`/magasin/${article.id}`}
