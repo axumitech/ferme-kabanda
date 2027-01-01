@@ -32,6 +32,6 @@ class RefuserCompteInactif
             return response()->json(['message' => self::MESSAGE], 401);
         }
 
-        return redirect()->route('login', status: 303)->withErrors(['email' => self::MESSAGE]);
+        return redirect()->route('login', status: 303)->with('status', self::MESSAGE);
     }
 }

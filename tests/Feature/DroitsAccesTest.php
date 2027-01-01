@@ -143,7 +143,7 @@ class DroitsAccesTest extends TestCase
         $this->actingAs($user)->get('/dashboard')->assertOk();
 
         $user->update(['actif' => false]);
-        $this->get('/dashboard')->assertRedirect(route('login'))->assertSessionHasErrors('email');
+        $this->get('/dashboard')->assertRedirect(route('login'))->assertSessionHas('status');
         $this->assertGuest();
         $this->get('/dashboard')->assertRedirect(route('login'));
     }
