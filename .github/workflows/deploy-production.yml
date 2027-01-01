@@ -195,6 +195,14 @@ jobs:
           echo "Frontend build OK"
 
       # ==========================================================
+      # 12 bis. Tests
+      #
+      # Un échec arrête le déploiement avant tout contact avec le serveur.
+      # ==========================================================
+      - name: Run tests
+        run: php artisan test
+
+      # ==========================================================
       # 13. Packager les fichiers publics
       #
       # index.php est volontairement exclu.
