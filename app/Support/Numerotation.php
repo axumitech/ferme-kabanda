@@ -58,7 +58,10 @@ class Numerotation
             'MNT' => sprintf('MNT-%d-%02d-%03d', $annee, $mois ?? (int) now()->format('n'), $numero),
             'PAT' => sprintf('PAT-%d-%02d-%03d', $annee, $mois ?? (int) now()->format('n'), $numero),
             'MC' => sprintf('MC-%d-%02d-%03d', $annee, $mois ?? (int) now()->format('n'), $numero),
-            default => sprintf('%s-%d-%04d', $cle, $annee, $numero),
+            // Un compteur mensuel repart à 1 : le mois doit figurer dans la référence.
+            default => $mois === null
+                ? sprintf('%s-%d-%04d', $cle, $annee, $numero)
+                : sprintf('%s-%d-%02d-%04d', $cle, $annee, $mois, $numero),
         };
     }
 }
