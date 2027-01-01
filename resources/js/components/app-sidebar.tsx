@@ -139,6 +139,11 @@ export function AppSidebar() {
             label: 'BT Animal',
             items: [
                 {
+                    title: 'Référentiel des plans animaux',
+                    href: '/referentiel-animaux',
+                    icon: SwatchBook,
+                },
+                {
                     title: 'Registre animal',
                     href: '/animaux',
                     icon: UserRoundSearch,

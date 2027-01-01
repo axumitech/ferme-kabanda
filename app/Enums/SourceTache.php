@@ -4,6 +4,7 @@ namespace App\Enums;
 
 enum SourceTache: string
 {
+    case CalendrierAnimal = 'calendrier_animal';
     case CalendrierCultural = 'calendrier_cultural';
     case Entretien = 'entretien';
     case Epi = 'epi';

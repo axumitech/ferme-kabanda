@@ -20,7 +20,7 @@ class MatiereActiveTest extends TestCase
 
     public function test_reference_lists_active_ingredients_and_opens_create_form(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create(['niveau_hierarchie' => 3]);
         MatiereActive::query()->create([
             'nom' => 'Mancozèbe', 'famille' => 'fongicide', 'groupe_frac' => 'M03',
             'mode_action' => 'Multisite', 'interdit' => false, 'actif' => true,
@@ -36,7 +36,7 @@ class MatiereActiveTest extends TestCase
 
     public function test_user_can_create_and_update_an_active_ingredient(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create(['niveau_hierarchie' => 3]);
         $data = [
             'nom' => 'Produit test', 'famille' => 'fongicide', 'groupe_frac' => '2',
             'groupe_irac' => 'invalide', 'groupe_hrac' => 'invalide', 'mode_action' => 'Contact',

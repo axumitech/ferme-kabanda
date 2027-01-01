@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property int $id
  * @property string $reference
  * @property string $lieu
+ * @property string $statut
  * @property CarbonInterface $j0
  * @property string|null $quantite
  * @property string|null $unite
@@ -21,9 +22,22 @@ class Plantation extends Model
 {
     use Auditable;
 
+    /**
+     * « recoltee » signifie « au moins une récolte faite » : la culture reste en
+     * place et se récolte ou se traite encore jusqu'à sa clôture.
+     *
+     * @var list<string>
+     */
+    public const STATUTS_EN_COURS = ['active', 'recoltee'];
+
     protected $guarded = [];
 
     protected $casts = ['j0' => 'date', 'fin_le' => 'date', 'quantite' => 'decimal:2', 'surface_m2' => 'decimal:2', 'recolte_bloquee_jusquau' => 'date'];
+
+    public function enCours(): bool
+    {
+        return in_array($this->statut, self::STATUTS_EN_COURS, true);
+    }
 
     /** @return BelongsTo<Culture, $this> */
     public function culture(): BelongsTo

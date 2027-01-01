@@ -1,10 +1,22 @@
 import { Head, Link, useForm } from '@inertiajs/react';
 import { ChevronDown, X } from 'lucide-react';
 import { useState } from 'react';
+import { usePeutEncadrer } from '@/hooks/use-peut-encadrer';
 
 type Animal = {
     id: number;
     code: string;
+    animal_plan_id?: number | null;
+    animal_plan_cycle: number;
+    plan_debut?: string | null;
+    plan?: {
+        id: number;
+        nom: string;
+        debut_reference: string;
+        actif: boolean;
+        calendrier_jours: number | null;
+        calendrier_valide_le: string | null;
+    } | null;
     categorie: string;
     naissance?: string | null;
     ligne?: string | null;
@@ -51,16 +63,27 @@ export default function AnimalShow({
     types,
     age,
     dar,
+    tasks,
+    planDay,
 }: {
     animal: Animal;
     evenements: Event[];
     types: Record<string, string>;
     age: number | null;
     dar?: Event | null;
+    planDay: number | null;
+    tasks: {
+        id: number;
+        reference: string;
+        titre: string;
+        date_due: string;
+        statut: string;
+    }[];
 }) {
     const [dialog, setDialog] = useState<
         'weigh' | 'treat' | 'observe' | 'exit' | null
     >(null);
+    const peutEncadrer = usePeutEncadrer();
     const [moreOpen, setMoreOpen] = useState(false);
     const weigh = useForm({ poids: animal.poids ?? '', date: today });
     const treat = useForm({
@@ -115,29 +138,122 @@ export default function AnimalShow({
                             <Action onClick={() => setDialog('observe')}>
                                 Observer
                             </Action>
-                            <div className="relative">
-                                <Action onClick={() => setMoreOpen((v) => !v)}>
-                                    Autres actions <ChevronDown size={15} />
-                                </Action>
-                                {moreOpen && (
-                                    <div className="absolute right-0 z-20 mt-2 grid min-w-52 rounded-lg border bg-white p-1 shadow-xl dark:border-slate-700 dark:bg-slate-900">
-                                        <button
-                                            onClick={() => setDialog('exit')}
-                                            className="rounded-md px-3 py-2 text-left text-sm text-red-700 hover:bg-slate-100"
-                                        >
-                                            Sortie / Mortalité
-                                        </button>
-                                        <Link
-                                            href={`/animaux/${animal.id}/edit`}
-                                            className="rounded-md px-3 py-2 text-sm hover:bg-slate-100"
-                                        >
-                                            Modifier la fiche
-                                        </Link>
-                                    </div>
-                                )}
-                            </div>
+                            {peutEncadrer && (
+                                <div className="relative">
+                                    <Action
+                                        onClick={() => setMoreOpen((v) => !v)}
+                                    >
+                                        Autres actions <ChevronDown size={15} />
+                                    </Action>
+                                    {moreOpen && (
+                                        <div className="absolute right-0 z-20 mt-2 grid min-w-52 rounded-lg border bg-white p-1 shadow-xl dark:border-slate-700 dark:bg-slate-900">
+                                            <button
+                                                onClick={() =>
+                                                    setDialog('exit')
+                                                }
+                                                className="rounded-md px-3 py-2 text-left text-sm text-red-700 hover:bg-slate-100"
+                                            >
+                                                Sortie / Mortalité
+                                            </button>
+                                            <Link
+                                                href={`/animaux/${animal.id}/edit`}
+                                                className="rounded-md px-3 py-2 text-sm hover:bg-slate-100"
+                                            >
+                                                Modifier la fiche
+                                            </Link>
+                                        </div>
+                                    )}
+                                </div>
+                            )}
                         </div>
                     </header>
+                    <section className="space-y-4 rounded-xl border bg-white p-5 dark:bg-slate-900">
+                        <div className="flex flex-wrap items-start justify-between gap-3">
+                            <div>
+                                <h2 className="text-lg font-semibold">
+                                    Planning animal · cycle{' '}
+                                    {animal.animal_plan_cycle}
+                                </h2>
+                                <p className="mt-1 text-sm text-slate-500">
+                                    {animal.plan
+                                        ? `${animal.plan.nom} · J1 : ${date(animal.plan_debut)} · ${planDay !== null && planDay < 1 ? 'Cycle à venir' : `J${planDay ?? '—'} / ${animal.plan.calendrier_jours ?? '—'}`}`
+                                        : 'Aucun plan rattaché à cet animal ou lot.'}
+                                </p>
+                            </div>
+                            <Link
+                                href={
+                                    animal.plan
+                                        ? `/referentiel-animaux/${animal.plan.id}/planning`
+                                        : '/referentiel-animaux'
+                                }
+                                className="text-sm font-semibold text-emerald-700 hover:underline"
+                            >
+                                {animal.plan
+                                    ? 'Consulter toutes les étapes →'
+                                    : 'Consulter les plans disponibles →'}
+                            </Link>
+                        </div>
+                        <p className="text-sm text-slate-500">
+                            {animal.statut !== 'present'
+                                ? 'Génération arrêtée : cet animal ou lot est sorti du registre actif.'
+                                : animal.plan &&
+                                    planDay !== null &&
+                                    planDay >
+                                        (animal.plan.calendrier_jours ?? 0)
+                                  ? 'Cycle terminé. Rattachez le plan suivant et sa date de J1 pour poursuivre le suivi.'
+                                  : animal.plan?.actif &&
+                                      animal.plan.calendrier_valide_le
+                                    ? 'Les tâches dues sont générées chaque jour à 04 h 30, heure de Kinshasa.'
+                                    : 'La génération attend un plan actif et validé par l’admin.'}
+                        </p>
+                        {peutEncadrer && (
+                            <Link
+                                href={`/animaux/${animal.id}/edit`}
+                                className="inline-block text-sm font-semibold text-emerald-700 hover:underline"
+                            >
+                                Choisir le plan ou démarrer le prochain cycle →
+                            </Link>
+                        )}
+                        <h3 className="font-semibold">
+                            Tâches de ce cycle · aperçu des 80 plus récentes
+                        </h3>
+                        <ul className="divide-y rounded-lg border">
+                            {tasks.map((task) => (
+                                <li key={task.id}>
+                                    <Link
+                                        href={`/registre-ferme/${task.id}`}
+                                        className="flex flex-wrap items-center justify-between gap-3 p-3 text-sm hover:bg-slate-50 dark:hover:bg-slate-800"
+                                    >
+                                        <span className="font-medium">
+                                            {task.reference} · {task.titre}
+                                        </span>
+                                        <span className="text-slate-500">
+                                            {date(task.date_due)} ·{' '}
+                                            {task.statut === 'a_faire'
+                                                ? 'À faire'
+                                                : task.statut === 'faite'
+                                                  ? 'Faite'
+                                                  : task.statut ===
+                                                      'non_faite_justifiee'
+                                                    ? 'Justifiée'
+                                                    : task.statut ===
+                                                        'non_faite_non_justifiee'
+                                                      ? 'Non justifiée'
+                                                      : task.statut ===
+                                                          'reportee'
+                                                        ? 'Reportée'
+                                                        : 'Annulée'}
+                                        </span>
+                                    </Link>
+                                </li>
+                            ))}
+                            {tasks.length === 0 && (
+                                <li className="p-4 text-sm text-slate-500">
+                                    Aucune tâche générée pour ce cycle.
+                                </li>
+                            )}
+                        </ul>
+                    </section>
                     {dar && (
                         <section className="rounded-xl border border-red-200 bg-red-50 p-5 text-red-800">
                             <h2 className="font-bold">
@@ -533,6 +649,11 @@ export default function AnimalShow({
                                     <option key={v}>{v}</option>
                                 ))}
                             </select>
+                            {exit.errors.motif && (
+                                <p className="mt-1 text-sm text-red-600">
+                                    {exit.errors.motif}
+                                </p>
+                            )}
                         </Field>
                         <Field label="Valeur (USD)">
                             <input

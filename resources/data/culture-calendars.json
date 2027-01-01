@@ -1,0 +1,1780 @@
+{
+  "CHOU": {
+    "duree": 100,
+    "lignes": [
+      {
+        "id": "installation",
+        "tache": "Semis en pépinière",
+        "jour_debut": 1,
+        "jour_fin": 1,
+        "intervalle": 1,
+        "phase": "Installation",
+        "instruction": "Vérifier la variété, le matériel végétal, la rotation, la préparation du sol et les besoins locaux avant la mise en place. Consigner la date et la quantité.",
+        "priorite": "normale"
+      },
+      {
+        "id": "eau",
+        "tache": "Contrôler l’humidité et les besoins en eau",
+        "jour_debut": 1,
+        "jour_fin": 100,
+        "intervalle": 1,
+        "phase": "Suivi quotidien",
+        "instruction": "Observer le sol et la météo. Arroser seulement si nécessaire, selon le stade et le mode d’irrigation ; éviter l’engorgement. Consigner les anomalies.",
+        "priorite": "normale"
+      },
+      {
+        "id": "sante",
+        "tache": "Inspecter la culture et consigner les anomalies",
+        "jour_debut": 1,
+        "jour_fin": 100,
+        "intervalle": 1,
+        "phase": "Suivi quotidien",
+        "instruction": "Observer vigueur, levée ou reprise, ravageurs et maladies. Alerter le responsable en cas de problème ; toute intervention phytosanitaire suit une prescription validée et les délais avant récolte.",
+        "priorite": "normale"
+      },
+      {
+        "id": "entretien",
+        "tache": "Contrôler les adventices, le paillage et le drainage",
+        "jour_debut": 7,
+        "jour_fin": 100,
+        "intervalle": 7,
+        "phase": "Entretien",
+        "instruction": "Désherber si nécessaire sans abîmer les racines ; entretenir les accès, le paillage et les évacuations d’eau.",
+        "priorite": "normale"
+      },
+      {
+        "id": "nutrition",
+        "tache": "Évaluer la croissance et les besoins nutritifs",
+        "jour_debut": 14,
+        "jour_fin": 68,
+        "intervalle": 14,
+        "phase": "Nutrition",
+        "instruction": "Comparer le stade attendu et la croissance observée. Ajuster les apports uniquement selon l’analyse du sol et les consignes techniques validées ; noter toute carence.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-7",
+        "tache": "Contrôler la levée",
+        "jour_debut": 7,
+        "jour_fin": 7,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-21",
+        "tache": "Préparer la parcelle et vérifier la fertilité",
+        "jour_debut": 21,
+        "jour_fin": 21,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-45",
+        "tache": "Contrôler la reprise et la croissance",
+        "jour_debut": 45,
+        "jour_fin": 45,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-60",
+        "tache": "Observer la formation des pommes",
+        "jour_debut": 60,
+        "jour_fin": 60,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "endurcissement",
+        "tache": "Préparer et endurcir les plants",
+        "jour_debut": 21,
+        "jour_fin": 27,
+        "intervalle": 1,
+        "phase": "Pépinière",
+        "instruction": "Adapter progressivement les plants aux conditions de la parcelle sans stress excessif. Retenir uniquement les plants sains.",
+        "priorite": "normale"
+      },
+      {
+        "id": "repiquage",
+        "tache": "Repiquer les plants prêts",
+        "jour_debut": 28,
+        "jour_fin": 28,
+        "intervalle": 1,
+        "phase": "Repiquage",
+        "instruction": "Vérifier le stade et la qualité des plants avant repiquage. Appliquer les espacements validés, arroser selon besoin et relever les manquants.",
+        "priorite": "normale"
+      },
+      {
+        "id": "recolte",
+        "tache": "Contrôler la maturité et récolter si prêt",
+        "jour_debut": 75,
+        "jour_fin": 99,
+        "intervalle": 3,
+        "phase": "Récolte",
+        "instruction": "Vérifier la maturité réelle, les délais avant récolte et la destination commerciale. Récolter uniquement les produits prêts, peser, trier et consigner quantité, pertes et destination.",
+        "priorite": "normale"
+      },
+      {
+        "id": "bilan",
+        "tache": "Faire le bilan du cycle et préparer la suite",
+        "jour_debut": 100,
+        "jour_fin": 100,
+        "intervalle": 1,
+        "phase": "Fin de cycle",
+        "instruction": "Contrôler les récoltes restantes, consigner rendements et pertes. Clôturer ou adapter la durée avec le responsable. Pour les cultures pérennes, préparer le cycle suivant ; gérer les résidus et la rotation.",
+        "priorite": "normale"
+      }
+    ],
+    "note": "Plan de départ indicatif à valider pour la variété, la saison, le sol et le mode de conduite. J1 correspond au semis ou à la plantation du matériel végétal indiqué. Oseille et épinard : préciser impérativement l’espèce. Bananier : premier cycle uniquement ; renouveler le plan pour les rejets. Les dates de récolte sont des contrôles de maturité, pas une obligation de récolter.",
+    "sources": [
+      "https://www.fao.org/4/x5642e/x5642e09.htm",
+      "https://toolbox.avrdc.org/crop-growing-guides/",
+      "https://www.fao.org/4/a0218e/a0218e14.htm",
+      "https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=2177"
+    ]
+  },
+  "TOMATE": {
+    "duree": 180,
+    "lignes": [
+      {
+        "id": "installation",
+        "tache": "Semis en pépinière",
+        "jour_debut": 1,
+        "jour_fin": 1,
+        "intervalle": 1,
+        "phase": "Installation",
+        "instruction": "Vérifier la variété, le matériel végétal, la rotation, la préparation du sol et les besoins locaux avant la mise en place. Consigner la date et la quantité.",
+        "priorite": "normale"
+      },
+      {
+        "id": "eau",
+        "tache": "Contrôler l’humidité et les besoins en eau",
+        "jour_debut": 1,
+        "jour_fin": 180,
+        "intervalle": 1,
+        "phase": "Suivi quotidien",
+        "instruction": "Observer le sol et la météo. Arroser seulement si nécessaire, selon le stade et le mode d’irrigation ; éviter l’engorgement. Consigner les anomalies.",
+        "priorite": "normale"
+      },
+      {
+        "id": "sante",
+        "tache": "Inspecter la culture et consigner les anomalies",
+        "jour_debut": 1,
+        "jour_fin": 180,
+        "intervalle": 1,
+        "phase": "Suivi quotidien",
+        "instruction": "Observer vigueur, levée ou reprise, ravageurs et maladies. Alerter le responsable en cas de problème ; toute intervention phytosanitaire suit une prescription validée et les délais avant récolte.",
+        "priorite": "normale"
+      },
+      {
+        "id": "entretien",
+        "tache": "Contrôler les adventices, le paillage et le drainage",
+        "jour_debut": 7,
+        "jour_fin": 180,
+        "intervalle": 7,
+        "phase": "Entretien",
+        "instruction": "Désherber si nécessaire sans abîmer les racines ; entretenir les accès, le paillage et les évacuations d’eau.",
+        "priorite": "normale"
+      },
+      {
+        "id": "nutrition",
+        "tache": "Évaluer la croissance et les besoins nutritifs",
+        "jour_debut": 14,
+        "jour_fin": 83,
+        "intervalle": 14,
+        "phase": "Nutrition",
+        "instruction": "Comparer le stade attendu et la croissance observée. Ajuster les apports uniquement selon l’analyse du sol et les consignes techniques validées ; noter toute carence.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-7",
+        "tache": "Contrôler la levée",
+        "jour_debut": 7,
+        "jour_fin": 7,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-25",
+        "tache": "Préparer le sol et les supports",
+        "jour_debut": 25,
+        "jour_fin": 25,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-35",
+        "tache": "Installer le tuteurage",
+        "jour_debut": 35,
+        "jour_fin": 35,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-55",
+        "tache": "Contrôler floraison et nouaison",
+        "jour_debut": 55,
+        "jour_fin": 55,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "endurcissement",
+        "tache": "Préparer et endurcir les plants",
+        "jour_debut": 23,
+        "jour_fin": 29,
+        "intervalle": 1,
+        "phase": "Pépinière",
+        "instruction": "Adapter progressivement les plants aux conditions de la parcelle sans stress excessif. Retenir uniquement les plants sains.",
+        "priorite": "normale"
+      },
+      {
+        "id": "repiquage",
+        "tache": "Repiquer les plants prêts",
+        "jour_debut": 30,
+        "jour_fin": 30,
+        "intervalle": 1,
+        "phase": "Repiquage",
+        "instruction": "Vérifier le stade et la qualité des plants avant repiquage. Appliquer les espacements validés, arroser selon besoin et relever les manquants.",
+        "priorite": "normale"
+      },
+      {
+        "id": "recolte",
+        "tache": "Contrôler la maturité et récolter si prêt",
+        "jour_debut": 90,
+        "jour_fin": 179,
+        "intervalle": 1,
+        "phase": "Récolte",
+        "instruction": "Vérifier la maturité réelle, les délais avant récolte et la destination commerciale. Récolter uniquement les produits prêts, peser, trier et consigner quantité, pertes et destination.",
+        "priorite": "normale"
+      },
+      {
+        "id": "bilan",
+        "tache": "Faire le bilan du cycle et préparer la suite",
+        "jour_debut": 180,
+        "jour_fin": 180,
+        "intervalle": 1,
+        "phase": "Fin de cycle",
+        "instruction": "Contrôler les récoltes restantes, consigner rendements et pertes. Clôturer ou adapter la durée avec le responsable. Pour les cultures pérennes, préparer le cycle suivant ; gérer les résidus et la rotation.",
+        "priorite": "normale"
+      }
+    ],
+    "note": "Plan de départ indicatif à valider pour la variété, la saison, le sol et le mode de conduite. J1 correspond au semis ou à la plantation du matériel végétal indiqué. Oseille et épinard : préciser impérativement l’espèce. Bananier : premier cycle uniquement ; renouveler le plan pour les rejets. Les dates de récolte sont des contrôles de maturité, pas une obligation de récolter.",
+    "sources": [
+      "https://www.fao.org/4/x5642e/x5642e09.htm",
+      "https://toolbox.avrdc.org/crop-growing-guides/",
+      "https://www.fao.org/4/a0218e/a0218e14.htm",
+      "https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=2177"
+    ]
+  },
+  "AUBERGINE": {
+    "duree": 210,
+    "lignes": [
+      {
+        "id": "installation",
+        "tache": "Semis en pépinière",
+        "jour_debut": 1,
+        "jour_fin": 1,
+        "intervalle": 1,
+        "phase": "Installation",
+        "instruction": "Vérifier la variété, le matériel végétal, la rotation, la préparation du sol et les besoins locaux avant la mise en place. Consigner la date et la quantité.",
+        "priorite": "normale"
+      },
+      {
+        "id": "eau",
+        "tache": "Contrôler l’humidité et les besoins en eau",
+        "jour_debut": 1,
+        "jour_fin": 210,
+        "intervalle": 1,
+        "phase": "Suivi quotidien",
+        "instruction": "Observer le sol et la météo. Arroser seulement si nécessaire, selon le stade et le mode d’irrigation ; éviter l’engorgement. Consigner les anomalies.",
+        "priorite": "normale"
+      },
+      {
+        "id": "sante",
+        "tache": "Inspecter la culture et consigner les anomalies",
+        "jour_debut": 1,
+        "jour_fin": 210,
+        "intervalle": 1,
+        "phase": "Suivi quotidien",
+        "instruction": "Observer vigueur, levée ou reprise, ravageurs et maladies. Alerter le responsable en cas de problème ; toute intervention phytosanitaire suit une prescription validée et les délais avant récolte.",
+        "priorite": "normale"
+      },
+      {
+        "id": "entretien",
+        "tache": "Contrôler les adventices, le paillage et le drainage",
+        "jour_debut": 7,
+        "jour_fin": 210,
+        "intervalle": 7,
+        "phase": "Entretien",
+        "instruction": "Désherber si nécessaire sans abîmer les racines ; entretenir les accès, le paillage et les évacuations d’eau.",
+        "priorite": "normale"
+      },
+      {
+        "id": "nutrition",
+        "tache": "Évaluer la croissance et les besoins nutritifs",
+        "jour_debut": 14,
+        "jour_fin": 93,
+        "intervalle": 14,
+        "phase": "Nutrition",
+        "instruction": "Comparer le stade attendu et la croissance observée. Ajuster les apports uniquement selon l’analyse du sol et les consignes techniques validées ; noter toute carence.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-10",
+        "tache": "Contrôler la levée",
+        "jour_debut": 10,
+        "jour_fin": 10,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-28",
+        "tache": "Préparer la parcelle",
+        "jour_debut": 28,
+        "jour_fin": 28,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-50",
+        "tache": "Vérifier la reprise et les besoins de support",
+        "jour_debut": 50,
+        "jour_fin": 50,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-75",
+        "tache": "Contrôler floraison et nouaison",
+        "jour_debut": 75,
+        "jour_fin": 75,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "endurcissement",
+        "tache": "Préparer et endurcir les plants",
+        "jour_debut": 28,
+        "jour_fin": 34,
+        "intervalle": 1,
+        "phase": "Pépinière",
+        "instruction": "Adapter progressivement les plants aux conditions de la parcelle sans stress excessif. Retenir uniquement les plants sains.",
+        "priorite": "normale"
+      },
+      {
+        "id": "repiquage",
+        "tache": "Repiquer les plants prêts",
+        "jour_debut": 35,
+        "jour_fin": 35,
+        "intervalle": 1,
+        "phase": "Repiquage",
+        "instruction": "Vérifier le stade et la qualité des plants avant repiquage. Appliquer les espacements validés, arroser selon besoin et relever les manquants.",
+        "priorite": "normale"
+      },
+      {
+        "id": "recolte",
+        "tache": "Contrôler la maturité et récolter si prêt",
+        "jour_debut": 100,
+        "jour_fin": 209,
+        "intervalle": 1,
+        "phase": "Récolte",
+        "instruction": "Vérifier la maturité réelle, les délais avant récolte et la destination commerciale. Récolter uniquement les produits prêts, peser, trier et consigner quantité, pertes et destination.",
+        "priorite": "normale"
+      },
+      {
+        "id": "bilan",
+        "tache": "Faire le bilan du cycle et préparer la suite",
+        "jour_debut": 210,
+        "jour_fin": 210,
+        "intervalle": 1,
+        "phase": "Fin de cycle",
+        "instruction": "Contrôler les récoltes restantes, consigner rendements et pertes. Clôturer ou adapter la durée avec le responsable. Pour les cultures pérennes, préparer le cycle suivant ; gérer les résidus et la rotation.",
+        "priorite": "normale"
+      }
+    ],
+    "note": "Plan de départ indicatif à valider pour la variété, la saison, le sol et le mode de conduite. J1 correspond au semis ou à la plantation du matériel végétal indiqué. Oseille et épinard : préciser impérativement l’espèce. Bananier : premier cycle uniquement ; renouveler le plan pour les rejets. Les dates de récolte sont des contrôles de maturité, pas une obligation de récolter.",
+    "sources": [
+      "https://www.fao.org/4/x5642e/x5642e09.htm",
+      "https://toolbox.avrdc.org/crop-growing-guides/",
+      "https://www.fao.org/4/a0218e/a0218e14.htm",
+      "https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=2177"
+    ]
+  },
+  "PIMENT": {
+    "duree": 240,
+    "lignes": [
+      {
+        "id": "installation",
+        "tache": "Semis en pépinière",
+        "jour_debut": 1,
+        "jour_fin": 1,
+        "intervalle": 1,
+        "phase": "Installation",
+        "instruction": "Vérifier la variété, le matériel végétal, la rotation, la préparation du sol et les besoins locaux avant la mise en place. Consigner la date et la quantité.",
+        "priorite": "normale"
+      },
+      {
+        "id": "eau",
+        "tache": "Contrôler l’humidité et les besoins en eau",
+        "jour_debut": 1,
+        "jour_fin": 240,
+        "intervalle": 1,
+        "phase": "Suivi quotidien",
+        "instruction": "Observer le sol et la météo. Arroser seulement si nécessaire, selon le stade et le mode d’irrigation ; éviter l’engorgement. Consigner les anomalies.",
+        "priorite": "normale"
+      },
+      {
+        "id": "sante",
+        "tache": "Inspecter la culture et consigner les anomalies",
+        "jour_debut": 1,
+        "jour_fin": 240,
+        "intervalle": 1,
+        "phase": "Suivi quotidien",
+        "instruction": "Observer vigueur, levée ou reprise, ravageurs et maladies. Alerter le responsable en cas de problème ; toute intervention phytosanitaire suit une prescription validée et les délais avant récolte.",
+        "priorite": "normale"
+      },
+      {
+        "id": "entretien",
+        "tache": "Contrôler les adventices, le paillage et le drainage",
+        "jour_debut": 7,
+        "jour_fin": 240,
+        "intervalle": 7,
+        "phase": "Entretien",
+        "instruction": "Désherber si nécessaire sans abîmer les racines ; entretenir les accès, le paillage et les évacuations d’eau.",
+        "priorite": "normale"
+      },
+      {
+        "id": "nutrition",
+        "tache": "Évaluer la croissance et les besoins nutritifs",
+        "jour_debut": 14,
+        "jour_fin": 103,
+        "intervalle": 14,
+        "phase": "Nutrition",
+        "instruction": "Comparer le stade attendu et la croissance observée. Ajuster les apports uniquement selon l’analyse du sol et les consignes techniques validées ; noter toute carence.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-14",
+        "tache": "Contrôler la levée",
+        "jour_debut": 14,
+        "jour_fin": 14,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-30",
+        "tache": "Préparer la parcelle",
+        "jour_debut": 30,
+        "jour_fin": 30,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-55",
+        "tache": "Vérifier la reprise et les supports",
+        "jour_debut": 55,
+        "jour_fin": 55,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-80",
+        "tache": "Contrôler floraison et nouaison",
+        "jour_debut": 80,
+        "jour_fin": 80,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "endurcissement",
+        "tache": "Préparer et endurcir les plants",
+        "jour_debut": 33,
+        "jour_fin": 39,
+        "intervalle": 1,
+        "phase": "Pépinière",
+        "instruction": "Adapter progressivement les plants aux conditions de la parcelle sans stress excessif. Retenir uniquement les plants sains.",
+        "priorite": "normale"
+      },
+      {
+        "id": "repiquage",
+        "tache": "Repiquer les plants prêts",
+        "jour_debut": 40,
+        "jour_fin": 40,
+        "intervalle": 1,
+        "phase": "Repiquage",
+        "instruction": "Vérifier le stade et la qualité des plants avant repiquage. Appliquer les espacements validés, arroser selon besoin et relever les manquants.",
+        "priorite": "normale"
+      },
+      {
+        "id": "recolte",
+        "tache": "Contrôler la maturité et récolter si prêt",
+        "jour_debut": 110,
+        "jour_fin": 239,
+        "intervalle": 1,
+        "phase": "Récolte",
+        "instruction": "Vérifier la maturité réelle, les délais avant récolte et la destination commerciale. Récolter uniquement les produits prêts, peser, trier et consigner quantité, pertes et destination.",
+        "priorite": "normale"
+      },
+      {
+        "id": "bilan",
+        "tache": "Faire le bilan du cycle et préparer la suite",
+        "jour_debut": 240,
+        "jour_fin": 240,
+        "intervalle": 1,
+        "phase": "Fin de cycle",
+        "instruction": "Contrôler les récoltes restantes, consigner rendements et pertes. Clôturer ou adapter la durée avec le responsable. Pour les cultures pérennes, préparer le cycle suivant ; gérer les résidus et la rotation.",
+        "priorite": "normale"
+      }
+    ],
+    "note": "Plan de départ indicatif à valider pour la variété, la saison, le sol et le mode de conduite. J1 correspond au semis ou à la plantation du matériel végétal indiqué. Oseille et épinard : préciser impérativement l’espèce. Bananier : premier cycle uniquement ; renouveler le plan pour les rejets. Les dates de récolte sont des contrôles de maturité, pas une obligation de récolter.",
+    "sources": [
+      "https://www.fao.org/4/x5642e/x5642e09.htm",
+      "https://toolbox.avrdc.org/crop-growing-guides/",
+      "https://www.fao.org/4/a0218e/a0218e14.htm",
+      "https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=2177"
+    ]
+  },
+  "GOMBO": {
+    "duree": 120,
+    "lignes": [
+      {
+        "id": "installation",
+        "tache": "Semis direct",
+        "jour_debut": 1,
+        "jour_fin": 1,
+        "intervalle": 1,
+        "phase": "Installation",
+        "instruction": "Vérifier la variété, le matériel végétal, la rotation, la préparation du sol et les besoins locaux avant la mise en place. Consigner la date et la quantité.",
+        "priorite": "normale"
+      },
+      {
+        "id": "eau",
+        "tache": "Contrôler l’humidité et les besoins en eau",
+        "jour_debut": 1,
+        "jour_fin": 120,
+        "intervalle": 1,
+        "phase": "Suivi quotidien",
+        "instruction": "Observer le sol et la météo. Arroser seulement si nécessaire, selon le stade et le mode d’irrigation ; éviter l’engorgement. Consigner les anomalies.",
+        "priorite": "normale"
+      },
+      {
+        "id": "sante",
+        "tache": "Inspecter la culture et consigner les anomalies",
+        "jour_debut": 1,
+        "jour_fin": 120,
+        "intervalle": 1,
+        "phase": "Suivi quotidien",
+        "instruction": "Observer vigueur, levée ou reprise, ravageurs et maladies. Alerter le responsable en cas de problème ; toute intervention phytosanitaire suit une prescription validée et les délais avant récolte.",
+        "priorite": "normale"
+      },
+      {
+        "id": "entretien",
+        "tache": "Contrôler les adventices, le paillage et le drainage",
+        "jour_debut": 7,
+        "jour_fin": 120,
+        "intervalle": 7,
+        "phase": "Entretien",
+        "instruction": "Désherber si nécessaire sans abîmer les racines ; entretenir les accès, le paillage et les évacuations d’eau.",
+        "priorite": "normale"
+      },
+      {
+        "id": "nutrition",
+        "tache": "Évaluer la croissance et les besoins nutritifs",
+        "jour_debut": 14,
+        "jour_fin": 48,
+        "intervalle": 14,
+        "phase": "Nutrition",
+        "instruction": "Comparer le stade attendu et la croissance observée. Ajuster les apports uniquement selon l’analyse du sol et les consignes techniques validées ; noter toute carence.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-7",
+        "tache": "Contrôler la levée",
+        "jour_debut": 7,
+        "jour_fin": 7,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-14",
+        "tache": "Éclaircir et remplacer les manquants si nécessaire",
+        "jour_debut": 14,
+        "jour_fin": 14,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-35",
+        "tache": "Observer la floraison",
+        "jour_debut": 35,
+        "jour_fin": 35,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "recolte",
+        "tache": "Contrôler la maturité et récolter si prêt",
+        "jour_debut": 55,
+        "jour_fin": 119,
+        "intervalle": 1,
+        "phase": "Récolte",
+        "instruction": "Vérifier la maturité réelle, les délais avant récolte et la destination commerciale. Récolter uniquement les produits prêts, peser, trier et consigner quantité, pertes et destination.",
+        "priorite": "normale"
+      },
+      {
+        "id": "bilan",
+        "tache": "Faire le bilan du cycle et préparer la suite",
+        "jour_debut": 120,
+        "jour_fin": 120,
+        "intervalle": 1,
+        "phase": "Fin de cycle",
+        "instruction": "Contrôler les récoltes restantes, consigner rendements et pertes. Clôturer ou adapter la durée avec le responsable. Pour les cultures pérennes, préparer le cycle suivant ; gérer les résidus et la rotation.",
+        "priorite": "normale"
+      }
+    ],
+    "note": "Plan de départ indicatif à valider pour la variété, la saison, le sol et le mode de conduite. J1 correspond au semis ou à la plantation du matériel végétal indiqué. Oseille et épinard : préciser impérativement l’espèce. Bananier : premier cycle uniquement ; renouveler le plan pour les rejets. Les dates de récolte sont des contrôles de maturité, pas une obligation de récolter.",
+    "sources": [
+      "https://www.fao.org/4/x5642e/x5642e09.htm",
+      "https://toolbox.avrdc.org/crop-growing-guides/",
+      "https://www.fao.org/4/a0218e/a0218e14.htm",
+      "https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=2177"
+    ]
+  },
+  "AMARANTE": {
+    "duree": 45,
+    "lignes": [
+      {
+        "id": "installation",
+        "tache": "Semis direct",
+        "jour_debut": 1,
+        "jour_fin": 1,
+        "intervalle": 1,
+        "phase": "Installation",
+        "instruction": "Vérifier la variété, le matériel végétal, la rotation, la préparation du sol et les besoins locaux avant la mise en place. Consigner la date et la quantité.",
+        "priorite": "normale"
+      },
+      {
+        "id": "eau",
+        "tache": "Contrôler l’humidité et les besoins en eau",
+        "jour_debut": 1,
+        "jour_fin": 45,
+        "intervalle": 1,
+        "phase": "Suivi quotidien",
+        "instruction": "Observer le sol et la météo. Arroser seulement si nécessaire, selon le stade et le mode d’irrigation ; éviter l’engorgement. Consigner les anomalies.",
+        "priorite": "normale"
+      },
+      {
+        "id": "sante",
+        "tache": "Inspecter la culture et consigner les anomalies",
+        "jour_debut": 1,
+        "jour_fin": 45,
+        "intervalle": 1,
+        "phase": "Suivi quotidien",
+        "instruction": "Observer vigueur, levée ou reprise, ravageurs et maladies. Alerter le responsable en cas de problème ; toute intervention phytosanitaire suit une prescription validée et les délais avant récolte.",
+        "priorite": "normale"
+      },
+      {
+        "id": "entretien",
+        "tache": "Contrôler les adventices, le paillage et le drainage",
+        "jour_debut": 7,
+        "jour_fin": 45,
+        "intervalle": 7,
+        "phase": "Entretien",
+        "instruction": "Désherber si nécessaire sans abîmer les racines ; entretenir les accès, le paillage et les évacuations d’eau.",
+        "priorite": "normale"
+      },
+      {
+        "id": "nutrition",
+        "tache": "Évaluer la croissance et les besoins nutritifs",
+        "jour_debut": 14,
+        "jour_fin": 18,
+        "intervalle": 14,
+        "phase": "Nutrition",
+        "instruction": "Comparer le stade attendu et la croissance observée. Ajuster les apports uniquement selon l’analyse du sol et les consignes techniques validées ; noter toute carence.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-7",
+        "tache": "Contrôler la levée",
+        "jour_debut": 7,
+        "jour_fin": 7,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-14",
+        "tache": "Éclaircir les plants et vérifier la densité",
+        "jour_debut": 14,
+        "jour_fin": 14,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "recolte",
+        "tache": "Contrôler la maturité et récolter si prêt",
+        "jour_debut": 25,
+        "jour_fin": 44,
+        "intervalle": 7,
+        "phase": "Récolte",
+        "instruction": "Vérifier la maturité réelle, les délais avant récolte et la destination commerciale. Récolter uniquement les produits prêts, peser, trier et consigner quantité, pertes et destination.",
+        "priorite": "normale"
+      },
+      {
+        "id": "bilan",
+        "tache": "Faire le bilan du cycle et préparer la suite",
+        "jour_debut": 45,
+        "jour_fin": 45,
+        "intervalle": 1,
+        "phase": "Fin de cycle",
+        "instruction": "Contrôler les récoltes restantes, consigner rendements et pertes. Clôturer ou adapter la durée avec le responsable. Pour les cultures pérennes, préparer le cycle suivant ; gérer les résidus et la rotation.",
+        "priorite": "normale"
+      }
+    ],
+    "note": "Plan de départ indicatif à valider pour la variété, la saison, le sol et le mode de conduite. J1 correspond au semis ou à la plantation du matériel végétal indiqué. Oseille et épinard : préciser impérativement l’espèce. Bananier : premier cycle uniquement ; renouveler le plan pour les rejets. Les dates de récolte sont des contrôles de maturité, pas une obligation de récolter.",
+    "sources": [
+      "https://www.fao.org/4/x5642e/x5642e09.htm",
+      "https://toolbox.avrdc.org/crop-growing-guides/",
+      "https://www.fao.org/4/a0218e/a0218e14.htm",
+      "https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=2177"
+    ]
+  },
+  "OSEILLE": {
+    "duree": 90,
+    "lignes": [
+      {
+        "id": "installation",
+        "tache": "Semis ou plantation selon l’espèce",
+        "jour_debut": 1,
+        "jour_fin": 1,
+        "intervalle": 1,
+        "phase": "Installation",
+        "instruction": "Vérifier la variété, le matériel végétal, la rotation, la préparation du sol et les besoins locaux avant la mise en place. Consigner la date et la quantité.",
+        "priorite": "normale"
+      },
+      {
+        "id": "eau",
+        "tache": "Contrôler l’humidité et les besoins en eau",
+        "jour_debut": 1,
+        "jour_fin": 90,
+        "intervalle": 1,
+        "phase": "Suivi quotidien",
+        "instruction": "Observer le sol et la météo. Arroser seulement si nécessaire, selon le stade et le mode d’irrigation ; éviter l’engorgement. Consigner les anomalies.",
+        "priorite": "normale"
+      },
+      {
+        "id": "sante",
+        "tache": "Inspecter la culture et consigner les anomalies",
+        "jour_debut": 1,
+        "jour_fin": 90,
+        "intervalle": 1,
+        "phase": "Suivi quotidien",
+        "instruction": "Observer vigueur, levée ou reprise, ravageurs et maladies. Alerter le responsable en cas de problème ; toute intervention phytosanitaire suit une prescription validée et les délais avant récolte.",
+        "priorite": "normale"
+      },
+      {
+        "id": "entretien",
+        "tache": "Contrôler les adventices, le paillage et le drainage",
+        "jour_debut": 7,
+        "jour_fin": 90,
+        "intervalle": 7,
+        "phase": "Entretien",
+        "instruction": "Désherber si nécessaire sans abîmer les racines ; entretenir les accès, le paillage et les évacuations d’eau.",
+        "priorite": "normale"
+      },
+      {
+        "id": "nutrition",
+        "tache": "Évaluer la croissance et les besoins nutritifs",
+        "jour_debut": 14,
+        "jour_fin": 33,
+        "intervalle": 14,
+        "phase": "Nutrition",
+        "instruction": "Comparer le stade attendu et la croissance observée. Ajuster les apports uniquement selon l’analyse du sol et les consignes techniques validées ; noter toute carence.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-10",
+        "tache": "Contrôler la levée ou la reprise",
+        "jour_debut": 10,
+        "jour_fin": 10,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-20",
+        "tache": "Éclaircir et vérifier la densité",
+        "jour_debut": 20,
+        "jour_fin": 20,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-35",
+        "tache": "Vérifier l’espèce et le stade de coupe",
+        "jour_debut": 35,
+        "jour_fin": 35,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "recolte",
+        "tache": "Contrôler la maturité et récolter si prêt",
+        "jour_debut": 40,
+        "jour_fin": 89,
+        "intervalle": 7,
+        "phase": "Récolte",
+        "instruction": "Vérifier la maturité réelle, les délais avant récolte et la destination commerciale. Récolter uniquement les produits prêts, peser, trier et consigner quantité, pertes et destination.",
+        "priorite": "normale"
+      },
+      {
+        "id": "bilan",
+        "tache": "Faire le bilan du cycle et préparer la suite",
+        "jour_debut": 90,
+        "jour_fin": 90,
+        "intervalle": 1,
+        "phase": "Fin de cycle",
+        "instruction": "Contrôler les récoltes restantes, consigner rendements et pertes. Clôturer ou adapter la durée avec le responsable. Pour les cultures pérennes, préparer le cycle suivant ; gérer les résidus et la rotation.",
+        "priorite": "normale"
+      }
+    ],
+    "note": "Plan de départ indicatif à valider pour la variété, la saison, le sol et le mode de conduite. J1 correspond au semis ou à la plantation du matériel végétal indiqué. Oseille et épinard : préciser impérativement l’espèce. Bananier : premier cycle uniquement ; renouveler le plan pour les rejets. Les dates de récolte sont des contrôles de maturité, pas une obligation de récolter.",
+    "sources": [
+      "https://www.fao.org/4/x5642e/x5642e09.htm",
+      "https://toolbox.avrdc.org/crop-growing-guides/",
+      "https://www.fao.org/4/a0218e/a0218e14.htm",
+      "https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=2177"
+    ]
+  },
+  "EPINARD": {
+    "duree": 60,
+    "lignes": [
+      {
+        "id": "installation",
+        "tache": "Semis selon l’espèce retenue",
+        "jour_debut": 1,
+        "jour_fin": 1,
+        "intervalle": 1,
+        "phase": "Installation",
+        "instruction": "Vérifier la variété, le matériel végétal, la rotation, la préparation du sol et les besoins locaux avant la mise en place. Consigner la date et la quantité.",
+        "priorite": "normale"
+      },
+      {
+        "id": "eau",
+        "tache": "Contrôler l’humidité et les besoins en eau",
+        "jour_debut": 1,
+        "jour_fin": 60,
+        "intervalle": 1,
+        "phase": "Suivi quotidien",
+        "instruction": "Observer le sol et la météo. Arroser seulement si nécessaire, selon le stade et le mode d’irrigation ; éviter l’engorgement. Consigner les anomalies.",
+        "priorite": "normale"
+      },
+      {
+        "id": "sante",
+        "tache": "Inspecter la culture et consigner les anomalies",
+        "jour_debut": 1,
+        "jour_fin": 60,
+        "intervalle": 1,
+        "phase": "Suivi quotidien",
+        "instruction": "Observer vigueur, levée ou reprise, ravageurs et maladies. Alerter le responsable en cas de problème ; toute intervention phytosanitaire suit une prescription validée et les délais avant récolte.",
+        "priorite": "normale"
+      },
+      {
+        "id": "entretien",
+        "tache": "Contrôler les adventices, le paillage et le drainage",
+        "jour_debut": 7,
+        "jour_fin": 60,
+        "intervalle": 7,
+        "phase": "Entretien",
+        "instruction": "Désherber si nécessaire sans abîmer les racines ; entretenir les accès, le paillage et les évacuations d’eau.",
+        "priorite": "normale"
+      },
+      {
+        "id": "nutrition",
+        "tache": "Évaluer la croissance et les besoins nutritifs",
+        "jour_debut": 14,
+        "jour_fin": 28,
+        "intervalle": 14,
+        "phase": "Nutrition",
+        "instruction": "Comparer le stade attendu et la croissance observée. Ajuster les apports uniquement selon l’analyse du sol et les consignes techniques validées ; noter toute carence.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-7",
+        "tache": "Contrôler la levée",
+        "jour_debut": 7,
+        "jour_fin": 7,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-14",
+        "tache": "Éclaircir les plants",
+        "jour_debut": 14,
+        "jour_fin": 14,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-28",
+        "tache": "Vérifier l’espèce et le stade de coupe",
+        "jour_debut": 28,
+        "jour_fin": 28,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "recolte",
+        "tache": "Contrôler la maturité et récolter si prêt",
+        "jour_debut": 35,
+        "jour_fin": 59,
+        "intervalle": 7,
+        "phase": "Récolte",
+        "instruction": "Vérifier la maturité réelle, les délais avant récolte et la destination commerciale. Récolter uniquement les produits prêts, peser, trier et consigner quantité, pertes et destination.",
+        "priorite": "normale"
+      },
+      {
+        "id": "bilan",
+        "tache": "Faire le bilan du cycle et préparer la suite",
+        "jour_debut": 60,
+        "jour_fin": 60,
+        "intervalle": 1,
+        "phase": "Fin de cycle",
+        "instruction": "Contrôler les récoltes restantes, consigner rendements et pertes. Clôturer ou adapter la durée avec le responsable. Pour les cultures pérennes, préparer le cycle suivant ; gérer les résidus et la rotation.",
+        "priorite": "normale"
+      }
+    ],
+    "note": "Plan de départ indicatif à valider pour la variété, la saison, le sol et le mode de conduite. J1 correspond au semis ou à la plantation du matériel végétal indiqué. Oseille et épinard : préciser impérativement l’espèce. Bananier : premier cycle uniquement ; renouveler le plan pour les rejets. Les dates de récolte sont des contrôles de maturité, pas une obligation de récolter.",
+    "sources": [
+      "https://www.fao.org/4/x5642e/x5642e09.htm",
+      "https://toolbox.avrdc.org/crop-growing-guides/",
+      "https://www.fao.org/4/a0218e/a0218e14.htm",
+      "https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=2177"
+    ]
+  },
+  "LAITUE": {
+    "duree": 75,
+    "lignes": [
+      {
+        "id": "installation",
+        "tache": "Semis en pépinière",
+        "jour_debut": 1,
+        "jour_fin": 1,
+        "intervalle": 1,
+        "phase": "Installation",
+        "instruction": "Vérifier la variété, le matériel végétal, la rotation, la préparation du sol et les besoins locaux avant la mise en place. Consigner la date et la quantité.",
+        "priorite": "normale"
+      },
+      {
+        "id": "eau",
+        "tache": "Contrôler l’humidité et les besoins en eau",
+        "jour_debut": 1,
+        "jour_fin": 75,
+        "intervalle": 1,
+        "phase": "Suivi quotidien",
+        "instruction": "Observer le sol et la météo. Arroser seulement si nécessaire, selon le stade et le mode d’irrigation ; éviter l’engorgement. Consigner les anomalies.",
+        "priorite": "normale"
+      },
+      {
+        "id": "sante",
+        "tache": "Inspecter la culture et consigner les anomalies",
+        "jour_debut": 1,
+        "jour_fin": 75,
+        "intervalle": 1,
+        "phase": "Suivi quotidien",
+        "instruction": "Observer vigueur, levée ou reprise, ravageurs et maladies. Alerter le responsable en cas de problème ; toute intervention phytosanitaire suit une prescription validée et les délais avant récolte.",
+        "priorite": "normale"
+      },
+      {
+        "id": "entretien",
+        "tache": "Contrôler les adventices, le paillage et le drainage",
+        "jour_debut": 7,
+        "jour_fin": 75,
+        "intervalle": 7,
+        "phase": "Entretien",
+        "instruction": "Désherber si nécessaire sans abîmer les racines ; entretenir les accès, le paillage et les évacuations d’eau.",
+        "priorite": "normale"
+      },
+      {
+        "id": "nutrition",
+        "tache": "Évaluer la croissance et les besoins nutritifs",
+        "jour_debut": 14,
+        "jour_fin": 43,
+        "intervalle": 14,
+        "phase": "Nutrition",
+        "instruction": "Comparer le stade attendu et la croissance observée. Ajuster les apports uniquement selon l’analyse du sol et les consignes techniques validées ; noter toute carence.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-7",
+        "tache": "Contrôler la levée",
+        "jour_debut": 7,
+        "jour_fin": 7,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-18",
+        "tache": "Préparer la planche de repiquage",
+        "jour_debut": 18,
+        "jour_fin": 18,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-35",
+        "tache": "Vérifier la reprise et la formation des feuilles",
+        "jour_debut": 35,
+        "jour_fin": 35,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "endurcissement",
+        "tache": "Préparer et endurcir les plants",
+        "jour_debut": 14,
+        "jour_fin": 20,
+        "intervalle": 1,
+        "phase": "Pépinière",
+        "instruction": "Adapter progressivement les plants aux conditions de la parcelle sans stress excessif. Retenir uniquement les plants sains.",
+        "priorite": "normale"
+      },
+      {
+        "id": "repiquage",
+        "tache": "Repiquer les plants prêts",
+        "jour_debut": 21,
+        "jour_fin": 21,
+        "intervalle": 1,
+        "phase": "Repiquage",
+        "instruction": "Vérifier le stade et la qualité des plants avant repiquage. Appliquer les espacements validés, arroser selon besoin et relever les manquants.",
+        "priorite": "normale"
+      },
+      {
+        "id": "recolte",
+        "tache": "Contrôler la maturité et récolter si prêt",
+        "jour_debut": 50,
+        "jour_fin": 74,
+        "intervalle": 3,
+        "phase": "Récolte",
+        "instruction": "Vérifier la maturité réelle, les délais avant récolte et la destination commerciale. Récolter uniquement les produits prêts, peser, trier et consigner quantité, pertes et destination.",
+        "priorite": "normale"
+      },
+      {
+        "id": "bilan",
+        "tache": "Faire le bilan du cycle et préparer la suite",
+        "jour_debut": 75,
+        "jour_fin": 75,
+        "intervalle": 1,
+        "phase": "Fin de cycle",
+        "instruction": "Contrôler les récoltes restantes, consigner rendements et pertes. Clôturer ou adapter la durée avec le responsable. Pour les cultures pérennes, préparer le cycle suivant ; gérer les résidus et la rotation.",
+        "priorite": "normale"
+      }
+    ],
+    "note": "Plan de départ indicatif à valider pour la variété, la saison, le sol et le mode de conduite. J1 correspond au semis ou à la plantation du matériel végétal indiqué. Oseille et épinard : préciser impérativement l’espèce. Bananier : premier cycle uniquement ; renouveler le plan pour les rejets. Les dates de récolte sont des contrôles de maturité, pas une obligation de récolter.",
+    "sources": [
+      "https://www.fao.org/4/x5642e/x5642e09.htm",
+      "https://toolbox.avrdc.org/crop-growing-guides/",
+      "https://www.fao.org/4/a0218e/a0218e14.htm",
+      "https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=2177"
+    ]
+  },
+  "OIGNON": {
+    "duree": 150,
+    "lignes": [
+      {
+        "id": "installation",
+        "tache": "Semis en pépinière",
+        "jour_debut": 1,
+        "jour_fin": 1,
+        "intervalle": 1,
+        "phase": "Installation",
+        "instruction": "Vérifier la variété, le matériel végétal, la rotation, la préparation du sol et les besoins locaux avant la mise en place. Consigner la date et la quantité.",
+        "priorite": "normale"
+      },
+      {
+        "id": "eau",
+        "tache": "Contrôler l’humidité et les besoins en eau",
+        "jour_debut": 1,
+        "jour_fin": 150,
+        "intervalle": 1,
+        "phase": "Suivi quotidien",
+        "instruction": "Observer le sol et la météo. Arroser seulement si nécessaire, selon le stade et le mode d’irrigation ; éviter l’engorgement. Consigner les anomalies.",
+        "priorite": "normale"
+      },
+      {
+        "id": "sante",
+        "tache": "Inspecter la culture et consigner les anomalies",
+        "jour_debut": 1,
+        "jour_fin": 150,
+        "intervalle": 1,
+        "phase": "Suivi quotidien",
+        "instruction": "Observer vigueur, levée ou reprise, ravageurs et maladies. Alerter le responsable en cas de problème ; toute intervention phytosanitaire suit une prescription validée et les délais avant récolte.",
+        "priorite": "normale"
+      },
+      {
+        "id": "entretien",
+        "tache": "Contrôler les adventices, le paillage et le drainage",
+        "jour_debut": 7,
+        "jour_fin": 150,
+        "intervalle": 7,
+        "phase": "Entretien",
+        "instruction": "Désherber si nécessaire sans abîmer les racines ; entretenir les accès, le paillage et les évacuations d’eau.",
+        "priorite": "normale"
+      },
+      {
+        "id": "nutrition",
+        "tache": "Évaluer la croissance et les besoins nutritifs",
+        "jour_debut": 14,
+        "jour_fin": 113,
+        "intervalle": 14,
+        "phase": "Nutrition",
+        "instruction": "Comparer le stade attendu et la croissance observée. Ajuster les apports uniquement selon l’analyse du sol et les consignes techniques validées ; noter toute carence.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-10",
+        "tache": "Contrôler la levée",
+        "jour_debut": 10,
+        "jour_fin": 10,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-35",
+        "tache": "Préparer la planche",
+        "jour_debut": 35,
+        "jour_fin": 35,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-70",
+        "tache": "Contrôler la reprise",
+        "jour_debut": 70,
+        "jour_fin": 70,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-95",
+        "tache": "Observer la bulbaison",
+        "jour_debut": 95,
+        "jour_fin": 95,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-115",
+        "tache": "Adapter l’irrigation à la maturité",
+        "jour_debut": 115,
+        "jour_fin": 115,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "endurcissement",
+        "tache": "Préparer et endurcir les plants",
+        "jour_debut": 38,
+        "jour_fin": 44,
+        "intervalle": 1,
+        "phase": "Pépinière",
+        "instruction": "Adapter progressivement les plants aux conditions de la parcelle sans stress excessif. Retenir uniquement les plants sains.",
+        "priorite": "normale"
+      },
+      {
+        "id": "repiquage",
+        "tache": "Repiquer les plants prêts",
+        "jour_debut": 45,
+        "jour_fin": 45,
+        "intervalle": 1,
+        "phase": "Repiquage",
+        "instruction": "Vérifier le stade et la qualité des plants avant repiquage. Appliquer les espacements validés, arroser selon besoin et relever les manquants.",
+        "priorite": "normale"
+      },
+      {
+        "id": "recolte",
+        "tache": "Contrôler la maturité et récolter si prêt",
+        "jour_debut": 120,
+        "jour_fin": 149,
+        "intervalle": 3,
+        "phase": "Récolte",
+        "instruction": "Vérifier la maturité réelle, les délais avant récolte et la destination commerciale. Récolter uniquement les produits prêts, peser, trier et consigner quantité, pertes et destination.",
+        "priorite": "normale"
+      },
+      {
+        "id": "bilan",
+        "tache": "Faire le bilan du cycle et préparer la suite",
+        "jour_debut": 150,
+        "jour_fin": 150,
+        "intervalle": 1,
+        "phase": "Fin de cycle",
+        "instruction": "Contrôler les récoltes restantes, consigner rendements et pertes. Clôturer ou adapter la durée avec le responsable. Pour les cultures pérennes, préparer le cycle suivant ; gérer les résidus et la rotation.",
+        "priorite": "normale"
+      }
+    ],
+    "note": "Plan de départ indicatif à valider pour la variété, la saison, le sol et le mode de conduite. J1 correspond au semis ou à la plantation du matériel végétal indiqué. Oseille et épinard : préciser impérativement l’espèce. Bananier : premier cycle uniquement ; renouveler le plan pour les rejets. Les dates de récolte sont des contrôles de maturité, pas une obligation de récolter.",
+    "sources": [
+      "https://www.fao.org/4/x5642e/x5642e09.htm",
+      "https://toolbox.avrdc.org/crop-growing-guides/",
+      "https://www.fao.org/4/a0218e/a0218e14.htm",
+      "https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=2177"
+    ]
+  },
+  "CAROTTE": {
+    "duree": 110,
+    "lignes": [
+      {
+        "id": "installation",
+        "tache": "Semis direct",
+        "jour_debut": 1,
+        "jour_fin": 1,
+        "intervalle": 1,
+        "phase": "Installation",
+        "instruction": "Vérifier la variété, le matériel végétal, la rotation, la préparation du sol et les besoins locaux avant la mise en place. Consigner la date et la quantité.",
+        "priorite": "normale"
+      },
+      {
+        "id": "eau",
+        "tache": "Contrôler l’humidité et les besoins en eau",
+        "jour_debut": 1,
+        "jour_fin": 110,
+        "intervalle": 1,
+        "phase": "Suivi quotidien",
+        "instruction": "Observer le sol et la météo. Arroser seulement si nécessaire, selon le stade et le mode d’irrigation ; éviter l’engorgement. Consigner les anomalies.",
+        "priorite": "normale"
+      },
+      {
+        "id": "sante",
+        "tache": "Inspecter la culture et consigner les anomalies",
+        "jour_debut": 1,
+        "jour_fin": 110,
+        "intervalle": 1,
+        "phase": "Suivi quotidien",
+        "instruction": "Observer vigueur, levée ou reprise, ravageurs et maladies. Alerter le responsable en cas de problème ; toute intervention phytosanitaire suit une prescription validée et les délais avant récolte.",
+        "priorite": "normale"
+      },
+      {
+        "id": "entretien",
+        "tache": "Contrôler les adventices, le paillage et le drainage",
+        "jour_debut": 7,
+        "jour_fin": 110,
+        "intervalle": 7,
+        "phase": "Entretien",
+        "instruction": "Désherber si nécessaire sans abîmer les racines ; entretenir les accès, le paillage et les évacuations d’eau.",
+        "priorite": "normale"
+      },
+      {
+        "id": "nutrition",
+        "tache": "Évaluer la croissance et les besoins nutritifs",
+        "jour_debut": 14,
+        "jour_fin": 83,
+        "intervalle": 14,
+        "phase": "Nutrition",
+        "instruction": "Comparer le stade attendu et la croissance observée. Ajuster les apports uniquement selon l’analyse du sol et les consignes techniques validées ; noter toute carence.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-14",
+        "tache": "Contrôler la levée",
+        "jour_debut": 14,
+        "jour_fin": 14,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-21",
+        "tache": "Éclaircir les plants",
+        "jour_debut": 21,
+        "jour_fin": 21,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-40",
+        "tache": "Vérifier la densité et couvrir les collets exposés",
+        "jour_debut": 40,
+        "jour_fin": 40,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "recolte",
+        "tache": "Contrôler la maturité et récolter si prêt",
+        "jour_debut": 90,
+        "jour_fin": 109,
+        "intervalle": 3,
+        "phase": "Récolte",
+        "instruction": "Vérifier la maturité réelle, les délais avant récolte et la destination commerciale. Récolter uniquement les produits prêts, peser, trier et consigner quantité, pertes et destination.",
+        "priorite": "normale"
+      },
+      {
+        "id": "bilan",
+        "tache": "Faire le bilan du cycle et préparer la suite",
+        "jour_debut": 110,
+        "jour_fin": 110,
+        "intervalle": 1,
+        "phase": "Fin de cycle",
+        "instruction": "Contrôler les récoltes restantes, consigner rendements et pertes. Clôturer ou adapter la durée avec le responsable. Pour les cultures pérennes, préparer le cycle suivant ; gérer les résidus et la rotation.",
+        "priorite": "normale"
+      }
+    ],
+    "note": "Plan de départ indicatif à valider pour la variété, la saison, le sol et le mode de conduite. J1 correspond au semis ou à la plantation du matériel végétal indiqué. Oseille et épinard : préciser impérativement l’espèce. Bananier : premier cycle uniquement ; renouveler le plan pour les rejets. Les dates de récolte sont des contrôles de maturité, pas une obligation de récolter.",
+    "sources": [
+      "https://www.fao.org/4/x5642e/x5642e09.htm",
+      "https://toolbox.avrdc.org/crop-growing-guides/",
+      "https://www.fao.org/4/a0218e/a0218e14.htm",
+      "https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=2177"
+    ]
+  },
+  "MAIS": {
+    "duree": 140,
+    "lignes": [
+      {
+        "id": "installation",
+        "tache": "Semis direct",
+        "jour_debut": 1,
+        "jour_fin": 1,
+        "intervalle": 1,
+        "phase": "Installation",
+        "instruction": "Vérifier la variété, le matériel végétal, la rotation, la préparation du sol et les besoins locaux avant la mise en place. Consigner la date et la quantité.",
+        "priorite": "normale"
+      },
+      {
+        "id": "eau",
+        "tache": "Contrôler l’humidité et les besoins en eau",
+        "jour_debut": 1,
+        "jour_fin": 140,
+        "intervalle": 1,
+        "phase": "Suivi quotidien",
+        "instruction": "Observer le sol et la météo. Arroser seulement si nécessaire, selon le stade et le mode d’irrigation ; éviter l’engorgement. Consigner les anomalies.",
+        "priorite": "normale"
+      },
+      {
+        "id": "sante",
+        "tache": "Inspecter la culture et consigner les anomalies",
+        "jour_debut": 1,
+        "jour_fin": 140,
+        "intervalle": 1,
+        "phase": "Suivi quotidien",
+        "instruction": "Observer vigueur, levée ou reprise, ravageurs et maladies. Alerter le responsable en cas de problème ; toute intervention phytosanitaire suit une prescription validée et les délais avant récolte.",
+        "priorite": "normale"
+      },
+      {
+        "id": "entretien",
+        "tache": "Contrôler les adventices, le paillage et le drainage",
+        "jour_debut": 7,
+        "jour_fin": 140,
+        "intervalle": 7,
+        "phase": "Entretien",
+        "instruction": "Désherber si nécessaire sans abîmer les racines ; entretenir les accès, le paillage et les évacuations d’eau.",
+        "priorite": "normale"
+      },
+      {
+        "id": "nutrition",
+        "tache": "Évaluer la croissance et les besoins nutritifs",
+        "jour_debut": 14,
+        "jour_fin": 103,
+        "intervalle": 14,
+        "phase": "Nutrition",
+        "instruction": "Comparer le stade attendu et la croissance observée. Ajuster les apports uniquement selon l’analyse du sol et les consignes techniques validées ; noter toute carence.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-7",
+        "tache": "Contrôler la levée",
+        "jour_debut": 7,
+        "jour_fin": 7,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-14",
+        "tache": "Éclaircir et remplacer les manquants si nécessaire",
+        "jour_debut": 14,
+        "jour_fin": 14,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-30",
+        "tache": "Vérifier l’ancrage et butter si nécessaire",
+        "jour_debut": 30,
+        "jour_fin": 30,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-60",
+        "tache": "Observer floraison et pollinisation",
+        "jour_debut": 60,
+        "jour_fin": 60,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-100",
+        "tache": "Vérifier la destination : frais ou grain sec",
+        "jour_debut": 100,
+        "jour_fin": 100,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "recolte",
+        "tache": "Contrôler la maturité et récolter si prêt",
+        "jour_debut": 110,
+        "jour_fin": 139,
+        "intervalle": 3,
+        "phase": "Récolte",
+        "instruction": "Vérifier la maturité réelle, les délais avant récolte et la destination commerciale. Récolter uniquement les produits prêts, peser, trier et consigner quantité, pertes et destination.",
+        "priorite": "normale"
+      },
+      {
+        "id": "bilan",
+        "tache": "Faire le bilan du cycle et préparer la suite",
+        "jour_debut": 140,
+        "jour_fin": 140,
+        "intervalle": 1,
+        "phase": "Fin de cycle",
+        "instruction": "Contrôler les récoltes restantes, consigner rendements et pertes. Clôturer ou adapter la durée avec le responsable. Pour les cultures pérennes, préparer le cycle suivant ; gérer les résidus et la rotation.",
+        "priorite": "normale"
+      }
+    ],
+    "note": "Plan de départ indicatif à valider pour la variété, la saison, le sol et le mode de conduite. J1 correspond au semis ou à la plantation du matériel végétal indiqué. Oseille et épinard : préciser impérativement l’espèce. Bananier : premier cycle uniquement ; renouveler le plan pour les rejets. Les dates de récolte sont des contrôles de maturité, pas une obligation de récolter.",
+    "sources": [
+      "https://www.fao.org/4/x5642e/x5642e09.htm",
+      "https://toolbox.avrdc.org/crop-growing-guides/",
+      "https://www.fao.org/4/a0218e/a0218e14.htm",
+      "https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=2177"
+    ]
+  },
+  "BANANIER": {
+    "duree": 365,
+    "lignes": [
+      {
+        "id": "installation",
+        "tache": "Planter les rejets ou plants sains",
+        "jour_debut": 1,
+        "jour_fin": 1,
+        "intervalle": 1,
+        "phase": "Installation",
+        "instruction": "Vérifier la variété, le matériel végétal, la rotation, la préparation du sol et les besoins locaux avant la mise en place. Consigner la date et la quantité.",
+        "priorite": "normale"
+      },
+      {
+        "id": "eau",
+        "tache": "Contrôler l’humidité et les besoins en eau",
+        "jour_debut": 1,
+        "jour_fin": 365,
+        "intervalle": 1,
+        "phase": "Suivi quotidien",
+        "instruction": "Observer le sol et la météo. Arroser seulement si nécessaire, selon le stade et le mode d’irrigation ; éviter l’engorgement. Consigner les anomalies.",
+        "priorite": "normale"
+      },
+      {
+        "id": "sante",
+        "tache": "Inspecter la culture et consigner les anomalies",
+        "jour_debut": 1,
+        "jour_fin": 365,
+        "intervalle": 1,
+        "phase": "Suivi quotidien",
+        "instruction": "Observer vigueur, levée ou reprise, ravageurs et maladies. Alerter le responsable en cas de problème ; toute intervention phytosanitaire suit une prescription validée et les délais avant récolte.",
+        "priorite": "normale"
+      },
+      {
+        "id": "entretien",
+        "tache": "Contrôler les adventices, le paillage et le drainage",
+        "jour_debut": 7,
+        "jour_fin": 365,
+        "intervalle": 7,
+        "phase": "Entretien",
+        "instruction": "Désherber si nécessaire sans abîmer les racines ; entretenir les accès, le paillage et les évacuations d’eau.",
+        "priorite": "normale"
+      },
+      {
+        "id": "nutrition",
+        "tache": "Évaluer la croissance et les besoins nutritifs",
+        "jour_debut": 14,
+        "jour_fin": 263,
+        "intervalle": 14,
+        "phase": "Nutrition",
+        "instruction": "Comparer le stade attendu et la croissance observée. Ajuster les apports uniquement selon l’analyse du sol et les consignes techniques validées ; noter toute carence.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-14",
+        "tache": "Contrôler la reprise",
+        "jour_debut": 14,
+        "jour_fin": 14,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-60",
+        "tache": "Sélectionner les rejets selon le système de conduite",
+        "jour_debut": 60,
+        "jour_fin": 60,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-180",
+        "tache": "Observer l’émission du régime",
+        "jour_debut": 180,
+        "jour_fin": 180,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-210",
+        "tache": "Vérifier les supports et la protection des régimes",
+        "jour_debut": 210,
+        "jour_fin": 210,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "recolte",
+        "tache": "Contrôler la maturité et récolter si prêt",
+        "jour_debut": 270,
+        "jour_fin": 364,
+        "intervalle": 7,
+        "phase": "Récolte",
+        "instruction": "Vérifier la maturité réelle, les délais avant récolte et la destination commerciale. Récolter uniquement les produits prêts, peser, trier et consigner quantité, pertes et destination.",
+        "priorite": "normale"
+      },
+      {
+        "id": "bilan",
+        "tache": "Faire le bilan du cycle et préparer la suite",
+        "jour_debut": 365,
+        "jour_fin": 365,
+        "intervalle": 1,
+        "phase": "Fin de cycle",
+        "instruction": "Contrôler les récoltes restantes, consigner rendements et pertes. Clôturer ou adapter la durée avec le responsable. Pour les cultures pérennes, préparer le cycle suivant ; gérer les résidus et la rotation.",
+        "priorite": "normale"
+      }
+    ],
+    "note": "Plan de départ indicatif à valider pour la variété, la saison, le sol et le mode de conduite. J1 correspond au semis ou à la plantation du matériel végétal indiqué. Oseille et épinard : préciser impérativement l’espèce. Bananier : premier cycle uniquement ; renouveler le plan pour les rejets. Les dates de récolte sont des contrôles de maturité, pas une obligation de récolter.",
+    "sources": [
+      "https://www.fao.org/4/x5642e/x5642e09.htm",
+      "https://toolbox.avrdc.org/crop-growing-guides/",
+      "https://www.fao.org/4/a0218e/a0218e14.htm",
+      "https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=2177"
+    ]
+  },
+  "GINGEMBRE": {
+    "duree": 300,
+    "lignes": [
+      {
+        "id": "installation",
+        "tache": "Planter les rhizomes sains",
+        "jour_debut": 1,
+        "jour_fin": 1,
+        "intervalle": 1,
+        "phase": "Installation",
+        "instruction": "Vérifier la variété, le matériel végétal, la rotation, la préparation du sol et les besoins locaux avant la mise en place. Consigner la date et la quantité.",
+        "priorite": "normale"
+      },
+      {
+        "id": "eau",
+        "tache": "Contrôler l’humidité et les besoins en eau",
+        "jour_debut": 1,
+        "jour_fin": 300,
+        "intervalle": 1,
+        "phase": "Suivi quotidien",
+        "instruction": "Observer le sol et la météo. Arroser seulement si nécessaire, selon le stade et le mode d’irrigation ; éviter l’engorgement. Consigner les anomalies.",
+        "priorite": "normale"
+      },
+      {
+        "id": "sante",
+        "tache": "Inspecter la culture et consigner les anomalies",
+        "jour_debut": 1,
+        "jour_fin": 300,
+        "intervalle": 1,
+        "phase": "Suivi quotidien",
+        "instruction": "Observer vigueur, levée ou reprise, ravageurs et maladies. Alerter le responsable en cas de problème ; toute intervention phytosanitaire suit une prescription validée et les délais avant récolte.",
+        "priorite": "normale"
+      },
+      {
+        "id": "entretien",
+        "tache": "Contrôler les adventices, le paillage et le drainage",
+        "jour_debut": 7,
+        "jour_fin": 300,
+        "intervalle": 7,
+        "phase": "Entretien",
+        "instruction": "Désherber si nécessaire sans abîmer les racines ; entretenir les accès, le paillage et les évacuations d’eau.",
+        "priorite": "normale"
+      },
+      {
+        "id": "nutrition",
+        "tache": "Évaluer la croissance et les besoins nutritifs",
+        "jour_debut": 14,
+        "jour_fin": 263,
+        "intervalle": 14,
+        "phase": "Nutrition",
+        "instruction": "Comparer le stade attendu et la croissance observée. Ajuster les apports uniquement selon l’analyse du sol et les consignes techniques validées ; noter toute carence.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-21",
+        "tache": "Contrôler la levée",
+        "jour_debut": 21,
+        "jour_fin": 21,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-45",
+        "tache": "Vérifier le paillage et le drainage",
+        "jour_debut": 45,
+        "jour_fin": 45,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-90",
+        "tache": "Vérifier la couverture des rhizomes",
+        "jour_debut": 90,
+        "jour_fin": 90,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "etape-240",
+        "tache": "Observer le jaunissement et le dessèchement du feuillage",
+        "jour_debut": 240,
+        "jour_fin": 240,
+        "intervalle": 1,
+        "phase": "Développement",
+        "instruction": "Contrôler le stade réel et consigner les observations. Adapter cette échéance à la variété et aux conditions de la ferme.",
+        "priorite": "normale"
+      },
+      {
+        "id": "recolte",
+        "tache": "Contrôler la maturité et récolter si prêt",
+        "jour_debut": 270,
+        "jour_fin": 299,
+        "intervalle": 3,
+        "phase": "Récolte",
+        "instruction": "Vérifier la maturité réelle, les délais avant récolte et la destination commerciale. Récolter uniquement les produits prêts, peser, trier et consigner quantité, pertes et destination.",
+        "priorite": "normale"
+      },
+      {
+        "id": "bilan",
+        "tache": "Faire le bilan du cycle et préparer la suite",
+        "jour_debut": 300,
+        "jour_fin": 300,
+        "intervalle": 1,
+        "phase": "Fin de cycle",
+        "instruction": "Contrôler les récoltes restantes, consigner rendements et pertes. Clôturer ou adapter la durée avec le responsable. Pour les cultures pérennes, préparer le cycle suivant ; gérer les résidus et la rotation.",
+        "priorite": "normale"
+      }
+    ],
+    "note": "Plan de départ indicatif à valider pour la variété, la saison, le sol et le mode de conduite. J1 correspond au semis ou à la plantation du matériel végétal indiqué. Oseille et épinard : préciser impérativement l’espèce. Bananier : premier cycle uniquement ; renouveler le plan pour les rejets. Les dates de récolte sont des contrôles de maturité, pas une obligation de récolter.",
+    "sources": [
+      "https://www.fao.org/4/x5642e/x5642e09.htm",
+      "https://toolbox.avrdc.org/crop-growing-guides/",
+      "https://www.fao.org/4/a0218e/a0218e14.htm",
+      "https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=2177"
+    ]
+  }
+}

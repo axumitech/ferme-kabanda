@@ -159,7 +159,7 @@ export default function PlantationIndex({
                                             'Référence',
                                             'Culture',
                                             'Parcelle',
-                                            'J0',
+                                            'Début (J1)',
                                             'Quantité',
                                             'Statut',
                                             'Récolte',
@@ -230,7 +230,7 @@ export default function PlantationIndex({
                                                         )}
                                                     </div>
                                                     <div className="mt-1 text-xs text-slate-500">
-                                                        J+{jplus}
+                                                        J{jplus + 1}
                                                     </div>
                                                 </td>
                                                 <td className="px-5 py-4">
@@ -267,8 +267,12 @@ export default function PlantationIndex({
                                                 </td>
                                                 <td className="px-5 py-4">
                                                     <div className="flex justify-end gap-3 whitespace-nowrap">
-                                                        {p.statut ===
-                                                            'active' && (
+                                                        {[
+                                                            'active',
+                                                            'recoltee',
+                                                        ].includes(
+                                                            p.statut,
+                                                        ) && (
                                                             <Link
                                                                 href={`/plantations/${p.id}?action=treat`}
                                                                 className="font-semibold text-amber-600"
@@ -332,11 +336,12 @@ export default function PlantationIndex({
             >
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Générer les tâches du plan ?</DialogTitle>
+                        <DialogTitle>Générer les tâches du jour ?</DialogTitle>
                         <DialogDescription>
-                            Les lignes J+ du plan en vigueur seront créées pour{' '}
-                            {generateTarget?.reference}. Les tâches déjà
-                            présentes ne seront pas dupliquées.
+                            Les tâches dues aujourd’hui pour{' '}
+                            {generateTarget?.reference} seront créées depuis le
+                            planning validé. Les tâches existantes ne seront pas
+                            dupliquées.
                         </DialogDescription>
                     </DialogHeader>
                     <DialogFooter>

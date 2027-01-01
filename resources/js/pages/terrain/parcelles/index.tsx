@@ -1,6 +1,7 @@
 import { Head, Link } from '@inertiajs/react';
 import { Columns3, Filter, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { usePeutEncadrer } from '@/hooks/use-peut-encadrer';
 
 type Parcelle = {
     id: number;
@@ -36,6 +37,7 @@ const expositionLabels: Record<string, string> = {
 };
 
 export default function ParcellesIndex({ parcelles, filters }: Props) {
+    const peutEncadrer = usePeutEncadrer();
     const [query, setQuery] = useState('');
     const [type, setType] = useState('');
     const [site, setSite] = useState('');
@@ -77,12 +79,14 @@ export default function ParcellesIndex({ parcelles, filters }: Props) {
                                 unité.
                             </p>
                         </div>
-                        <Link
-                            href="/terrain/create"
-                            className="rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700"
-                        >
-                            Nouvelle parcelle
-                        </Link>
+                        {peutEncadrer && (
+                            <Link
+                                href="/terrain/create"
+                                className="rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700"
+                            >
+                                Nouvelle parcelle
+                            </Link>
+                        )}
                     </header>
 
                     <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
@@ -256,12 +260,14 @@ export default function ParcellesIndex({ parcelles, filters }: Props) {
                                                     >
                                                         Ouvrir
                                                     </Link>
-                                                    <Link
-                                                        href={`/terrain/${parcelle.id}/edit`}
-                                                        className="font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-300"
-                                                    >
-                                                        Edit
-                                                    </Link>
+                                                    {peutEncadrer && (
+                                                        <Link
+                                                            href={`/terrain/${parcelle.id}/edit`}
+                                                            className="font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-300"
+                                                        >
+                                                            Edit
+                                                        </Link>
+                                                    )}
                                                 </div>
                                             </td>
                                         </tr>

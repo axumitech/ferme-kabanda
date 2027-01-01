@@ -60,6 +60,11 @@ class User extends Authenticatable implements PasskeyUser
         return $digits !== '' ? $digits : null;
     }
 
+    public function peutEncadrer(): bool
+    {
+        return $this->is_admin || (int) ($this->niveau_hierarchie ?? 4) <= 3;
+    }
+
     /** @return BelongsTo<ReferenceItem, $this> */
     public function teamMember(): BelongsTo
     {

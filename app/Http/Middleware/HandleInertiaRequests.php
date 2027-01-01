@@ -54,6 +54,7 @@ class HandleInertiaRequests extends Middleware
             'name' => config('app.name'),
             'auth' => [
                 'user' => $request->user(),
+                'peutEncadrer' => (bool) $request->user()?->peutEncadrer(),
             ],
             'locale' => app()->getLocale(),
             'availableLocales' => [

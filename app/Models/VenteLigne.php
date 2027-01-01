@@ -13,7 +13,7 @@ class VenteLigne extends Model
 
     protected function casts(): array
     {
-        return ['quantite' => 'decimal:3', 'prix_unitaire' => 'decimal:2', 'montant' => 'decimal:2', 'montant_usd' => 'decimal:2', 'poids_vif' => 'decimal:2', 'poids_carcasse' => 'decimal:2', 'rendement' => 'decimal:2'];
+        return ['tetes' => 'integer', 'quantite' => 'decimal:3', 'prix_unitaire' => 'decimal:2', 'montant' => 'decimal:2', 'montant_usd' => 'decimal:2', 'poids_vif' => 'decimal:2', 'poids_carcasse' => 'decimal:2', 'rendement' => 'decimal:2'];
     }
 
     /** @return BelongsTo<Vente, $this> */

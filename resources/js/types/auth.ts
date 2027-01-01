@@ -14,6 +14,7 @@ export type User = {
 
 export type Auth = {
     user: User;
+    peutEncadrer: boolean;
 };
 
 export type Passkey = {

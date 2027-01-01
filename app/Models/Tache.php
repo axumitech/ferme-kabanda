@@ -80,6 +80,12 @@ class Tache extends Model
         'dde_observation',
         'plantation_id',
         'plan_ligne_id',
+        'culture_plan_key',
+        'culture_plan_version',
+        'animal_id',
+        'animal_plan_key',
+        'animal_plan_version',
+        'animal_plan_cycle',
         'ordre_travail_id',
     ];
 

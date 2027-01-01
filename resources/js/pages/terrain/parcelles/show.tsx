@@ -10,6 +10,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
+import { usePeutEncadrer } from '@/hooks/use-peut-encadrer';
 
 type Culture = {
     id: number;
@@ -77,6 +78,7 @@ export default function ParcelleShow({
     today,
     labels,
 }: Props) {
+    const peutEncadrer = usePeutEncadrer();
     const [dialogOpen, setDialogOpen] = useState(false);
     const form = useForm<CultureForm>({
         culture_id: '',
@@ -142,12 +144,14 @@ export default function ParcelleShow({
                                 {parcelle.code}
                             </p>
                         </div>
-                        <Link
-                            href={`/terrain/${parcelle.id}/edit`}
-                            className="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold dark:border-slate-600 dark:bg-slate-900"
-                        >
-                            Edit
-                        </Link>
+                        {peutEncadrer && (
+                            <Link
+                                href={`/terrain/${parcelle.id}/edit`}
+                                className="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold dark:border-slate-600 dark:bg-slate-900"
+                            >
+                                Edit
+                            </Link>
+                        )}
                     </header>
 
                     <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
@@ -251,14 +255,16 @@ export default function ParcelleShow({
                                     </p>
                                 )}
                             </div>
-                            <button
-                                type="button"
-                                onClick={() => setDialogOpen(true)}
-                                className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700"
-                            >
-                                <Plus size={17} />
-                                Ajouter une culture sur cette parcelle
-                            </button>
+                            {peutEncadrer && (
+                                <button
+                                    type="button"
+                                    onClick={() => setDialogOpen(true)}
+                                    className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700"
+                                >
+                                    <Plus size={17} />
+                                    Ajouter une culture sur cette parcelle
+                                </button>
+                            )}
                         </div>
                         <div className="overflow-x-auto">
                             <table className="w-full min-w-[850px] text-left text-sm">

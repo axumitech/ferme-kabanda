@@ -66,6 +66,7 @@ const approvalLabels: Record<string, string> = {
     refusee: 'Refusée',
 };
 const sourceLabels: Record<string, string> = {
+    calendrier_animal: 'Calendrier animal',
     calendrier_cultural: 'Calendrier cultural',
     entretien: 'Plan d’entretien',
     epi: 'Renouvellement EPI',

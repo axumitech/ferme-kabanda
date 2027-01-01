@@ -8,7 +8,7 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-Schedule::command('taches:generer')->dailyAt('04:30');
+Schedule::command('taches:generer')->dailyAt('04:30')->timezone('Africa/Kinshasa')->withoutOverlapping();
 Schedule::command('taches:escalader')->twiceDaily(9, 15);
 Schedule::command('taches:cloture-manquante')->dailyAt('20:00');
 Schedule::command('magasin:recalculer')->dailyAt('02:00');
