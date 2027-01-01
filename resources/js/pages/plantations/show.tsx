@@ -148,7 +148,7 @@ export default function PlantationShow({
                             </h1>
                         </div>
                         <div className="flex flex-wrap gap-2">
-                            {p.statut === 'active' && (
+                            {['active', 'recoltee'].includes(p.statut) && (
                                 <button
                                     onClick={() => setAction('treat')}
                                     className="rounded-lg bg-amber-500 px-4 py-2.5 text-sm font-semibold text-white"

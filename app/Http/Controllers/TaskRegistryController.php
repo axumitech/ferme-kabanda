@@ -198,7 +198,7 @@ class TaskRegistryController extends Controller
         return [
             'departments' => Departement::query()->where('actif', true)->orderBy('nom')->get(['id', 'nom']),
             'sites' => Site::query()->where('actif', true)->orderBy('nom')->get(['id', 'nom']),
-            'plantations' => Plantation::query()->with('culture:id,nom')->where('statut', 'active')->orderBy('reference')->get(['id', 'reference', 'culture_id', 'lieu']),
+            'plantations' => Plantation::query()->with('culture:id,nom')->whereIn('statut', Plantation::STATUTS_EN_COURS)->orderBy('reference')->get(['id', 'reference', 'culture_id', 'lieu']),
             'users' => User::query()->where('actif', true)->orderBy('name')->get(['id', 'name']),
             'priorities' => collect(Priorite::cases())->map(fn (Priorite $priority): array => [
                 'value' => $priority->value,

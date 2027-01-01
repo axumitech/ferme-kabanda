@@ -27,6 +27,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
+use RuntimeException;
 use Throwable;
 
 /**
@@ -300,8 +301,16 @@ class SynchronisationController extends Controller
             'pertes' => ['nullable', 'numeric', 'min:0'],
         ])->validate();
 
-        $plantation = Plantation::query()->where('statut', 'active')->findOrFail((int) $data['plantation_id']);
-        app(PlantationService::class)->recolter($plantation, $data);
+        $plantation = Plantation::query()->findOrFail((int) $data['plantation_id']);
+
+        try {
+            app(PlantationService::class)->recolter($plantation, $data);
+        } catch (QueryException $exception) {
+            throw $exception;
+        } catch (RuntimeException $exception) {
+            // Un refus métier ne se résout pas en réessayant : l'agent doit en lire le motif.
+            throw ValidationException::withMessages(['plantation_id' => $exception->getMessage()]);
+        }
     }
 
     /** @param array<string, mixed> $data */
@@ -390,7 +399,7 @@ class SynchronisationController extends Controller
     private function ensureOpen(Tache $task): void
     {
         if ($task->statut !== StatutTache::AFaire) {
-            throw new \RuntimeException('Cette tâche a déjà reçu une réponse. Actualisez le carnet avant de la modifier.');
+            throw new RuntimeException('Cette tâche a déjà reçu une réponse. Actualisez le carnet avant de la modifier.');
         }
     }
 

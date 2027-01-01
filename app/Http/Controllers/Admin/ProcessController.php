@@ -103,7 +103,11 @@ class ProcessController extends Controller
         if (! $visibilite->peutVoir($request->user(), 'montants_ventes')) {
             unset($data['valeur']);
         }
-        $service->recolter($plantation, $data);
+        try {
+            $service->recolter($plantation, $data);
+        } catch (RuntimeException $exception) {
+            throw ValidationException::withMessages(['date' => $exception->getMessage()]);
+        }
 
         return back()->with('success', 'Récolte enregistrée avec sa destination.');
     }

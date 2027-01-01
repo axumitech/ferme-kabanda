@@ -61,7 +61,7 @@ class PlantationService
         if ($plantation->culture->calendrier !== null) {
             return app(CultureCalendarService::class)->genererPourDate($plantation, now('Africa/Kinshasa'));
         }
-        if (! in_array($plantation->statut, ['active', 'recoltee'], true)) {
+        if (! $plantation->enCours()) {
             return 0;
         }
         $plan = $planForce ?? $plantation->plan ?? Plan::enVigueurPour('BTAGRI');
@@ -98,6 +98,9 @@ class PlantationService
     /** @param array<string, mixed> $data */
     public function recolter(Plantation $plantation, array $data): Recolte
     {
+        if (! $plantation->enCours()) {
+            throw new RuntimeException("La plantation {$plantation->reference} est clôturée : aucune récolte ne peut y être ajoutée.");
+        }
         $date = Carbon::parse($data['date'] ?? today());
         if ($plantation->recolte_bloquee_jusquau && $date->lt($plantation->recolte_bloquee_jusquau)) {
             throw new RuntimeException('RÉCOLTE REFUSÉE — délai avant récolte non atteint. Récolte autorisée à partir du '.$plantation->recolte_bloquee_jusquau->format('d/m/Y').'.');

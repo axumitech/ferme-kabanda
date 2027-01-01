@@ -90,7 +90,7 @@ class ReferenceController extends Controller
                     ->values(),
                 'plantations' => Plantation::query()
                     ->with('culture:id,nom,unite_recolte')
-                    ->where('statut', 'active')
+                    ->whereIn('statut', Plantation::STATUTS_EN_COURS)
                     ->orderBy('lieu')
                     ->get()
                     ->map(fn (Plantation $plantation): array => [

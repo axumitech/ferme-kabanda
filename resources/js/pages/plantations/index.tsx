@@ -267,8 +267,12 @@ export default function PlantationIndex({
                                                 </td>
                                                 <td className="px-5 py-4">
                                                     <div className="flex justify-end gap-3 whitespace-nowrap">
-                                                        {p.statut ===
-                                                            'active' && (
+                                                        {[
+                                                            'active',
+                                                            'recoltee',
+                                                        ].includes(
+                                                            p.statut,
+                                                        ) && (
                                                             <Link
                                                                 href={`/plantations/${p.id}?action=treat`}
                                                                 className="font-semibold text-amber-600"

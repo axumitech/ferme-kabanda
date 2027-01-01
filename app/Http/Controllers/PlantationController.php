@@ -99,7 +99,7 @@ class PlantationController extends Controller
 
     public function treat(Request $request, Plantation $plantation, ProtectionCulturesService $service): RedirectResponse
     {
-        abort_unless($plantation->statut === 'active', 422);
+        abort_unless($plantation->enCours(), 422, 'Cette plantation est clôturée.');
         $data = $request->validate([
             'date' => ['required', 'date', 'before_or_equal:today'],
             'matiere_active_id' => ['nullable', 'exists:matieres_actives,id'],
