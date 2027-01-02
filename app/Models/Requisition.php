@@ -3,7 +3,10 @@
 namespace App\Models;
 
 use App\Concerns\Auditable;
+use App\Services\VisibiliteService;
 use Carbon\CarbonInterface;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -16,6 +19,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string|null $montant
  * @property string|null $quantite
  * @property string $statut
+ * @property int|null $demandeur_id
+ * @property int|null $verifie_par_id
+ * @property int|null $site_id
  * @property CarbonInterface|null $created_at
  */
 class Requisition extends Model
@@ -25,6 +31,19 @@ class Requisition extends Model
     protected $guarded = [];
 
     protected $casts = ['quantite' => 'decimal:4', 'valeur' => 'decimal:2', 'montant' => 'decimal:2'];
+
+    /**
+     * Hors de la portée « requisitions_autres », chacun suit ses propres demandes.
+     *
+     * @param  Builder<Requisition>  $query
+     */
+    #[Scope]
+    protected function visiblesPar(Builder $query, User $user): void
+    {
+        if (! $user->is_admin && ! app(VisibiliteService::class)->peutVoir($user, 'requisitions_autres')) {
+            $query->where('demandeur_id', $user->id);
+        }
+    }
 
     /** @return BelongsTo<Article, $this> */
     public function article(): BelongsTo

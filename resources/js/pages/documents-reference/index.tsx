@@ -8,6 +8,7 @@ import {
     Search,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { LienDroit } from '@/components/lien-droit';
 
 type Document = {
     id: number;
@@ -68,12 +69,14 @@ export default function DocumentsReferenceIndex({
                                 manuels.
                             </p>
                         </div>
-                        <Link
+                        <LienDroit
+                            masquer
+                            droit="documents"
                             href="/documents-reference/create"
                             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 text-sm font-bold text-white shadow-sm hover:bg-emerald-800"
                         >
                             <Plus size={18} /> Nouveau document
-                        </Link>
+                        </LienDroit>
                     </header>
                     <section className="grid gap-3 sm:grid-cols-3">
                         <Stat

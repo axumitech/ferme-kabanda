@@ -55,6 +55,31 @@ return [
         'journal_audit',
         'seuils_autorisation',
     ],
+
+    /*
+     * Droits d'action, lus par DroitsService. « niveau » est le niveau le
+     * moins élevé admis ; « departements » liste les codes concernés ou '*'.
+     * Les admins ont tout ; les niveaux 1 et 2 agissent dans tous les
+     * départements et sur tous les sites ; les autres, sur leur seul site.
+     * Un droit absent de cette liste est réservé aux admins.
+     */
+    'droits' => [
+        'cultures' => ['niveau' => 3, 'departements' => ['AGR']],
+        'animaux' => ['niveau' => 3, 'departements' => ['BTA']],
+        'magasin' => ['niveau' => 3, 'departements' => ['LOG']],
+        'requisitions.demander' => ['niveau' => 4, 'departements' => '*'],
+        'requisitions.verifier' => ['niveau' => 3, 'departements' => ['LOG']],
+        // Le montant reste soumis en plus aux seuils d'autorisation (DoAService).
+        'requisitions.approuver' => ['niveau' => 3, 'departements' => '*'],
+        'requisitions.servir' => ['niveau' => 3, 'departements' => ['LOG']],
+        'ventes' => ['niveau' => 3, 'departements' => ['COM', 'LOG']],
+        'taux_change' => ['niveau' => 3, 'departements' => ['LOG']],
+        'securite' => ['niveau' => 4, 'departements' => ['SEC', 'QHSE']],
+        'postes_controle' => ['niveau' => 3, 'departements' => ['SEC', 'QHSE']],
+        'plans' => ['niveau' => 3, 'departements' => ['AGR', 'BTA']],
+        'documents' => ['niveau' => 3, 'departements' => ['QHSE', 'RH', 'LOG']],
+    ],
+
     'niveaux' => ['partage' => 4, 'restreint' => 3, 'confidentiel' => 2],
     'vue_par_defaut' => 'mes_donnees',
 

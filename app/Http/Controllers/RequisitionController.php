@@ -6,6 +6,8 @@ use App\Models\Article;
 use App\Models\Requisition;
 use App\Models\Unite;
 use App\Models\User;
+use App\Services\DoAService;
+use App\Services\DroitsService;
 use App\Services\RequisitionService;
 use App\Services\VisibiliteService;
 use Illuminate\Http\RedirectResponse;
@@ -18,14 +20,14 @@ use RuntimeException;
 
 class RequisitionController extends Controller
 {
-    public function index(Request $request, VisibiliteService $visibilite): Response
+    public function index(Request $request, VisibiliteService $visibilite, DroitsService $droits, DoAService $doa): Response
     {
-        $this->admin($request);
         /** @var User $user */
         $user = $request->user();
         $canSeeAmounts = $visibilite->peutVoir($user, 'requisitions_autres');
         $requisitions = Requisition::query()
             ->with(['article:id,code,libelle', 'unite:id,nom', 'demandeur:id,name'])
+            ->visiblesPar($user)
             ->latest()
             ->get();
 
@@ -34,6 +36,10 @@ class RequisitionController extends Controller
                 'montant', 'valeur', 'niveau_requis',
             ]));
         }
+
+        $requisitions->each(fn (Requisition $requisition) => $requisition->setAttribute(
+            'actions', $this->actions($requisition, $user, $droits, $doa),
+        ));
 
         return Inertia::render('requisitions/index', [
             'requisitions' => $requisitions,
@@ -44,8 +50,6 @@ class RequisitionController extends Controller
 
     public function create(Request $request): Response
     {
-        $this->admin($request);
-
         return Inertia::render('requisitions/form', [
             'articles' => Article::query()->where('actif', true)->orderBy('code')->get(['id', 'code', 'libelle']),
             'unites' => Unite::query()->where('actif', true)->orderBy('nom')->get(['id', 'nom']),
@@ -55,7 +59,6 @@ class RequisitionController extends Controller
 
     public function store(Request $request, RequisitionService $service): RedirectResponse
     {
-        $this->admin($request);
         $data = $request->validate([
             'type' => ['required', Rule::in(['STK', 'NEW', 'CSH'])],
             'objet' => ['required', 'string', 'max:255'],
@@ -86,7 +89,6 @@ class RequisitionController extends Controller
 
     public function verify(Request $request, Requisition $requisition, RequisitionService $service): RedirectResponse
     {
-        $this->admin($request);
         $data = $request->validate(['note' => ['nullable', 'string', 'max:1000']]);
 
         return $this->transition(
@@ -97,8 +99,6 @@ class RequisitionController extends Controller
 
     public function approve(Request $request, Requisition $requisition, RequisitionService $service): RedirectResponse
     {
-        $this->admin($request);
-
         return $this->transition(
             fn () => $service->approuver($requisition),
             'Réquisition approuvée — tâche de service créée pour le magasinier.',
@@ -107,8 +107,6 @@ class RequisitionController extends Controller
 
     public function serve(Request $request, Requisition $requisition, RequisitionService $service): RedirectResponse
     {
-        $this->admin($request);
-
         return $this->transition(
             fn () => $service->servir($requisition),
             'Réquisition servie — mouvement de stock enregistré.',
@@ -117,13 +115,32 @@ class RequisitionController extends Controller
 
     public function refuse(Request $request, Requisition $requisition, RequisitionService $service): RedirectResponse
     {
-        $this->admin($request);
         $data = $request->validate(['motif' => ['required', 'string', 'max:1000']]);
 
         return $this->transition(
             fn () => $service->refuser($requisition, $data['motif']),
             'Réquisition refusée.',
         );
+    }
+
+    /**
+     * Étapes proposées à cette personne ; les services revérifient chacune.
+     *
+     * @return list<string>
+     */
+    private function actions(Requisition $requisition, User $user, DroitsService $droits, DoAService $doa): array
+    {
+        $peut = fn (string $droit): bool => $droits->peut($user, "requisitions.{$droit}", $requisition->site_id);
+        $estDemandeur = $requisition->demandeur_id === $user->id;
+        $enAttente = in_array($requisition->statut, ['demandee', 'verifiee'], true);
+
+        return array_keys(array_filter([
+            'verify' => $requisition->statut === 'demandee' && ! $estDemandeur && $peut('verifier'),
+            'approve' => $requisition->statut === 'verifiee' && ! $estDemandeur && $requisition->verifie_par_id !== $user->id && $peut('approuver')
+                && $doa->autoriseRequisition($user, (float) $requisition->valeur, $requisition->type),
+            'serve' => $requisition->statut === 'approuvee' && $peut('servir'),
+            'refuse' => $enAttente && ! $estDemandeur && ($peut('verifier') || $peut('approuver')),
+        ]));
     }
 
     /**
@@ -154,10 +171,5 @@ class RequisitionController extends Controller
         }
 
         return back()->with('success', $message);
-    }
-
-    private function admin(Request $request): void
-    {
-        abort_unless($request->user()?->is_admin, 403);
     }
 }

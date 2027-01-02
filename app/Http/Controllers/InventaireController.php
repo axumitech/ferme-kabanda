@@ -20,8 +20,6 @@ class InventaireController extends Controller
 {
     public function index(Request $request): Response
     {
-        $this->admin($request);
-
         return Inertia::render('inventaires/index', [
             'inventaires' => CampagneInventaire::query()->with('site:id,nom')->orderByDesc('date_comptage')->get()
                 ->map(function (CampagneInventaire $campaign): array {
@@ -33,8 +31,6 @@ class InventaireController extends Controller
 
     public function create(Request $request): Response
     {
-        $this->admin($request);
-
         return Inertia::render('inventaires/form', [
             'types' => CampagneInventaire::TYPES,
             'sites' => Site::query()->where('actif', true)->orderBy('nom')->get(['id', 'nom']),
@@ -46,7 +42,6 @@ class InventaireController extends Controller
 
     public function store(Request $request, InventaireService $service): RedirectResponse
     {
-        $this->admin($request);
         $data = $request->validate([
             'libelle' => ['required', 'string', 'max:255'],
             'type' => ['required', Rule::in(array_keys(CampagneInventaire::TYPES))],
@@ -73,7 +68,6 @@ class InventaireController extends Controller
 
     public function show(Request $request, CampagneInventaire $inventaire): Response
     {
-        $this->admin($request);
         $inventaire->load('site:id,nom');
 
         return Inertia::render('inventaires/show', [
@@ -87,7 +81,6 @@ class InventaireController extends Controller
 
     public function countLine(Request $request, CampagneInventaire $inventaire, LigneInventaire $ligne, InventaireService $service): RedirectResponse
     {
-        $this->admin($request);
         $this->belongsToCampaign($inventaire, $ligne);
         $data = $request->validate([
             'compte' => ['required', 'numeric', 'min:0'],
@@ -103,7 +96,6 @@ class InventaireController extends Controller
 
     public function arbitrateLine(Request $request, CampagneInventaire $inventaire, LigneInventaire $ligne, InventaireService $service): RedirectResponse
     {
-        $this->admin($request);
         $this->belongsToCampaign($inventaire, $ligne);
         $data = $request->validate([
             'cause' => ['required', Rule::in(array_keys(LigneInventaire::CAUSES))],
@@ -118,8 +110,6 @@ class InventaireController extends Controller
 
     public function close(Request $request, CampagneInventaire $inventaire, InventaireService $service): RedirectResponse
     {
-        $this->admin($request);
-
         return $this->transition(
             fn () => $service->cloturer($inventaire),
             'Inventaire clôturé — les ajustements sont écrits au registre.',
@@ -128,7 +118,6 @@ class InventaireController extends Controller
 
     public function recalculateAbc(Request $request, InventaireService $service): RedirectResponse
     {
-        $this->admin($request);
         $result = $service->classerAbc();
 
         return back()->with('success', sprintf(
@@ -175,10 +164,5 @@ class InventaireController extends Controller
     private function belongsToCampaign(CampagneInventaire $campaign, LigneInventaire $line): void
     {
         abort_unless($line->campagne_inventaire_id === $campaign->id, 404);
-    }
-
-    private function admin(Request $request): void
-    {
-        abort_unless($request->user()?->is_admin, 403);
     }
 }

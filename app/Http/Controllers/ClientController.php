@@ -13,8 +13,6 @@ class ClientController extends Controller
 {
     public function index(Request $request): Response
     {
-        $this->admin($request);
-
         return Inertia::render('clients/index', [
             'clients' => Client::query()->withCount('ventes')->orderBy('nom')->get(),
             'canaux' => Client::CANAUX,
@@ -23,14 +21,11 @@ class ClientController extends Controller
 
     public function create(Request $request): Response
     {
-        $this->admin($request);
-
         return $this->form();
     }
 
     public function store(Request $request): RedirectResponse
     {
-        $this->admin($request);
         $client = Client::query()->create($this->validated($request));
 
         if ($request->boolean('_create_another')) {
@@ -42,14 +37,11 @@ class ClientController extends Controller
 
     public function edit(Request $request, Client $client): Response
     {
-        $this->admin($request);
-
         return $this->form($client);
     }
 
     public function update(Request $request, Client $client): RedirectResponse
     {
-        $this->admin($request);
         $client->update($this->validated($request, $client));
 
         return redirect()->route('clients.index')->with('success', 'Client modifié.');
@@ -80,10 +72,5 @@ class ClientController extends Controller
             'actif' => ['required', 'boolean'],
             'note' => ['nullable', 'string', 'max:5000'],
         ]);
-    }
-
-    private function admin(Request $request): void
-    {
-        abort_unless($request->user()?->is_admin, 403);
     }
 }

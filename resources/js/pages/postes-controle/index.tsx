@@ -1,5 +1,6 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head } from '@inertiajs/react';
 import { Flag, MapPin, Pencil, Plus, Route } from 'lucide-react';
+import { LienDroit } from '@/components/lien-droit';
 
 type ControlPost = {
     id: number;
@@ -34,12 +35,14 @@ export default function ControlPostsIndex({ posts }: { posts: ControlPost[] }) {
                                 le parcours de ronde.
                             </p>
                         </div>
-                        <Link
+                        <LienDroit
+                            masquer
+                            droit="postes_controle"
                             href="/postes-controle/create"
                             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 text-sm font-bold text-white shadow-sm hover:bg-emerald-800"
                         >
                             <Plus size={18} /> Nouveau poste
-                        </Link>
+                        </LienDroit>
                     </header>
                     <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                         <div className="overflow-x-auto">
@@ -110,13 +113,15 @@ export default function ControlPostsIndex({ posts }: { posts: ControlPost[] }) {
                                                 </span>
                                             </td>
                                             <td className="px-5 py-4 text-right">
-                                                <Link
+                                                <LienDroit
+                                                    masquer
+                                                    droit="postes_controle"
                                                     href={`/postes-controle/${post.id}/edit`}
                                                     className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-bold text-slate-700 hover:bg-slate-50"
                                                 >
                                                     <Pencil size={14} />{' '}
                                                     Modifier
-                                                </Link>
+                                                </LienDroit>
                                             </td>
                                         </tr>
                                     ))}

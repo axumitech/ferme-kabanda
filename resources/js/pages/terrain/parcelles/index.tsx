@@ -1,9 +1,10 @@
 import { Head, Link } from '@inertiajs/react';
 import { Columns3, Filter, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { usePeutEncadrer } from '@/hooks/use-peut-encadrer';
+import { useDroits } from '@/hooks/use-droits';
 
 type Parcelle = {
+    site_id?: number | null;
     id: number;
     code: string;
     nom: string;
@@ -37,7 +38,7 @@ const expositionLabels: Record<string, string> = {
 };
 
 export default function ParcellesIndex({ parcelles, filters }: Props) {
-    const peutEncadrer = usePeutEncadrer();
+    const peut = useDroits();
     const [query, setQuery] = useState('');
     const [type, setType] = useState('');
     const [site, setSite] = useState('');
@@ -79,7 +80,7 @@ export default function ParcellesIndex({ parcelles, filters }: Props) {
                                 unité.
                             </p>
                         </div>
-                        {peutEncadrer && (
+                        {peut('cultures') && (
                             <Link
                                 href="/terrain/create"
                                 className="rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700"
@@ -260,7 +261,10 @@ export default function ParcellesIndex({ parcelles, filters }: Props) {
                                                     >
                                                         Ouvrir
                                                     </Link>
-                                                    {peutEncadrer && (
+                                                    {peut(
+                                                        'cultures',
+                                                        parcelle.site_id,
+                                                    ) && (
                                                         <Link
                                                             href={`/terrain/${parcelle.id}/edit`}
                                                             className="font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-300"

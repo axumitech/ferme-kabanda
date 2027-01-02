@@ -1,9 +1,10 @@
 import { Head, Link } from '@inertiajs/react';
 import { Filter, Search, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { usePeutEncadrer } from '@/hooks/use-peut-encadrer';
+import { useDroits } from '@/hooks/use-droits';
 
 type Animal = {
+    site_id?: number | null;
     id: number;
     code: string;
     espece: string;
@@ -25,7 +26,7 @@ export default function AnimalIndex({
     animaux: Animal[];
     especes: Record<string, string>;
 }) {
-    const peutEncadrer = usePeutEncadrer();
+    const peut = useDroits();
     const [query, setQuery] = useState('');
     const [species, setSpecies] = useState('');
     const [status, setStatus] = useState('present');
@@ -77,7 +78,7 @@ export default function AnimalIndex({
                         >
                             Référentiel des plans animaux →
                         </Link>
-                        {peutEncadrer && (
+                        {peut('animaux') && (
                             <Link
                                 href="/animaux/create"
                                 className="rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700"
@@ -284,7 +285,10 @@ export default function AnimalIndex({
                                                     >
                                                         Carnet
                                                     </Link>
-                                                    {peutEncadrer && (
+                                                    {peut(
+                                                        'animaux',
+                                                        animal.site_id,
+                                                    ) && (
                                                         <Link
                                                             href={`/animaux/${animal.id}/edit`}
                                                             className="font-semibold text-emerald-700 dark:text-emerald-400"

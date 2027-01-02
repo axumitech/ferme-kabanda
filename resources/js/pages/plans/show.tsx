@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { PlanConfirmDialog } from '@/components/plan-confirm-dialog';
+import { useDroits } from '@/hooks/use-droits';
 
 type Line = {
     id: number;
@@ -45,6 +46,7 @@ export default function PlanShow({
     plan: Plan;
     versions: Plan[];
 }) {
+    const peut = useDroits();
     const [dialog, setDialog] = useState<'duplicate' | 'regenerate' | null>(
         null,
     );
@@ -82,24 +84,28 @@ export default function PlanShow({
                         >
                             <ArrowLeft size={16} /> Plans (versions)
                         </Link>
-                        <div className="flex flex-wrap gap-2">
-                            {plan.statut === 'en_vigueur' && (
+                        {peut('plans') && (
+                            <div className="flex flex-wrap gap-2">
+                                {plan.statut === 'en_vigueur' && (
+                                    <button
+                                        type="button"
+                                        onClick={() => setDialog('regenerate')}
+                                        className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-emerald-700 px-4 text-sm font-bold text-white shadow-sm hover:bg-emerald-800"
+                                    >
+                                        <RefreshCw size={16} /> Regénérer les
+                                        dates
+                                    </button>
+                                )}
                                 <button
                                     type="button"
-                                    onClick={() => setDialog('regenerate')}
-                                    className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-emerald-700 px-4 text-sm font-bold text-white shadow-sm hover:bg-emerald-800"
+                                    onClick={() => setDialog('duplicate')}
+                                    className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-700 shadow-sm hover:bg-slate-50"
                                 >
-                                    <RefreshCw size={16} /> Regénérer les dates
+                                    <Copy size={16} /> Dupliquer en nouvelle
+                                    version
                                 </button>
-                            )}
-                            <button
-                                type="button"
-                                onClick={() => setDialog('duplicate')}
-                                className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-700 shadow-sm hover:bg-slate-50"
-                            >
-                                <Copy size={16} /> Dupliquer en nouvelle version
-                            </button>
-                        </div>
+                            </div>
+                        )}
                     </div>
 
                     <header className="rounded-3xl bg-gradient-to-r from-slate-950 via-emerald-950 to-slate-900 p-7 text-white shadow-lg sm:p-9">

@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Middleware\ExigerEncadrement;
+use App\Http\Middleware\ExigerDroit;
 use App\Http\Middleware\HandleAppearance;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\HandleLocale;
@@ -20,7 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->encryptCookies(except: ['appearance', 'sidebar_state']);
 
-        $middleware->alias(['encadrement' => ExigerEncadrement::class]);
+        $middleware->alias(['droit' => ExigerDroit::class]);
 
         $middleware->web(append: [
             RefuserCompteInactif::class,

@@ -14,8 +14,6 @@ class EmplacementController extends Controller
 {
     public function index(Request $request): Response
     {
-        $this->admin($request);
-
         return Inertia::render('emplacements/index', [
             'emplacements' => Emplacement::query()
                 ->with('site:id,nom')
@@ -28,14 +26,11 @@ class EmplacementController extends Controller
 
     public function create(Request $request): Response
     {
-        $this->admin($request);
-
         return $this->form();
     }
 
     public function store(Request $request): RedirectResponse
     {
-        $this->admin($request);
         $emplacement = Emplacement::query()->create($this->validated($request));
 
         if ($request->boolean('_create_another')) {
@@ -49,14 +44,11 @@ class EmplacementController extends Controller
 
     public function edit(Request $request, Emplacement $emplacement): Response
     {
-        $this->admin($request);
-
         return $this->form($emplacement);
     }
 
     public function update(Request $request, Emplacement $emplacement): RedirectResponse
     {
-        $this->admin($request);
         $emplacement->update($this->validated($request, $emplacement));
 
         return redirect()->route('emplacements.index')->with('success', 'Emplacement modifié.');
@@ -87,10 +79,5 @@ class EmplacementController extends Controller
         $data['type'] ??= 'casier';
 
         return $data;
-    }
-
-    private function admin(Request $request): void
-    {
-        abort_unless($request->user()?->is_admin, 403);
     }
 }

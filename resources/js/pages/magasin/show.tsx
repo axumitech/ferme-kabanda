@@ -1,8 +1,10 @@
 import { Head, Link, useForm } from '@inertiajs/react';
 import { ChevronDown, X } from 'lucide-react';
 import { useState } from 'react';
+import { useDroits } from '@/hooks/use-droits';
 
 type Article = {
+    site_id?: number | null;
     id: number;
     code: string;
     categorie: string;
@@ -46,6 +48,7 @@ export default function ArticleShow({
     unites: Unit[];
     categories: Record<string, string>;
 }) {
+    const peut = useDroits();
     const [dialog, setDialog] = useState<'entree' | 'sortie' | null>(() => {
         if (typeof window === 'undefined') {
             return null;
@@ -103,38 +106,40 @@ export default function ArticleShow({
                                     article.categorie}
                             </p>
                         </div>
-                        <div className="flex gap-2">
-                            <button
-                                onClick={() => setDialog('entree')}
-                                className="rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white"
-                            >
-                                Entrée
-                            </button>
-                            <button
-                                onClick={() => setDialog('sortie')}
-                                className="rounded-lg bg-amber-500 px-4 py-2.5 text-sm font-semibold text-white"
-                            >
-                                Sortie
-                            </button>
-                            <div className="relative">
+                        {peut('magasin', article.site_id) && (
+                            <div className="flex gap-2">
                                 <button
-                                    onClick={() => setMore((v) => !v)}
-                                    className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold dark:border-slate-700"
+                                    onClick={() => setDialog('entree')}
+                                    className="rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white"
                                 >
-                                    More actions <ChevronDown size={15} />
+                                    Entrée
                                 </button>
-                                {more && (
-                                    <div className="absolute right-0 z-10 mt-2 min-w-36 rounded-lg border bg-white p-1 shadow-xl dark:bg-slate-900">
-                                        <Link
-                                            href={`/magasin/${article.id}/edit`}
-                                            className="block rounded-md px-4 py-2 text-sm hover:bg-slate-100"
-                                        >
-                                            Edit
-                                        </Link>
-                                    </div>
-                                )}
+                                <button
+                                    onClick={() => setDialog('sortie')}
+                                    className="rounded-lg bg-amber-500 px-4 py-2.5 text-sm font-semibold text-white"
+                                >
+                                    Sortie
+                                </button>
+                                <div className="relative">
+                                    <button
+                                        onClick={() => setMore((v) => !v)}
+                                        className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold dark:border-slate-700"
+                                    >
+                                        More actions <ChevronDown size={15} />
+                                    </button>
+                                    {more && (
+                                        <div className="absolute right-0 z-10 mt-2 min-w-36 rounded-lg border bg-white p-1 shadow-xl dark:bg-slate-900">
+                                            <Link
+                                                href={`/magasin/${article.id}/edit`}
+                                                className="block rounded-md px-4 py-2 text-sm hover:bg-slate-100"
+                                            >
+                                                Edit
+                                            </Link>
+                                        </div>
+                                    )}
+                                </div>
                             </div>
-                        </div>
+                        )}
                     </header>
                     {article.sous_seuil && (
                         <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-700">

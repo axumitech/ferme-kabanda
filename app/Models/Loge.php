@@ -8,6 +8,12 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Loge extends Model
 {
+    public const TYPES = [
+        'gestation' => 'Gestation', 'maternite' => 'Maternité', 'post_sevrage' => 'Post-sevrage',
+        'engraissement' => 'Engraissement', 'verrat' => 'Verrat', 'quarantaine' => 'Quarantaine',
+        'etable' => 'Étable', 'poulailler' => 'Poulailler', 'bassin' => 'Bassin', 'autre' => 'Autre',
+    ];
+
     protected $guarded = [];
 
     protected function casts(): array

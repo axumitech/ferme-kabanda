@@ -22,7 +22,7 @@ class ParcelleTest extends TestCase
 
     public function test_parcel_registry_lists_parcels_and_exposes_the_create_page(): void
     {
-        $user = User::factory()->create(['niveau_hierarchie' => 3]);
+        $user = User::factory()->duDepartement('AGR')->create();
         $site = Site::query()->create(['code' => 'K1', 'nom' => 'Ferme Kasangulu 1', 'type' => 'ferme']);
         $parcel = Parcelle::query()->create([
             'code' => 'K1-B-B1',
@@ -48,7 +48,7 @@ class ParcelleTest extends TestCase
 
     public function test_user_can_create_a_parcel_and_open_its_details(): void
     {
-        $user = User::factory()->create(['niveau_hierarchie' => 3]);
+        $user = User::factory()->duDepartement('AGR')->create();
         $site = Site::query()->create(['code' => 'K1', 'nom' => 'Ferme Kasangulu 1', 'type' => 'ferme']);
 
         $response = $this->actingAs($user)->post('/terrain', [
@@ -79,7 +79,7 @@ class ParcelleTest extends TestCase
 
     public function test_user_can_add_a_culture_to_a_parcel(): void
     {
-        $user = User::factory()->create(['niveau_hierarchie' => 3]);
+        $user = User::factory()->duDepartement('AGR')->create();
         $site = Site::query()->create(['code' => 'K1', 'nom' => 'Ferme Kasangulu 1', 'type' => 'ferme']);
         $parcel = Parcelle::query()->create([
             'code' => 'K1-B-B1',

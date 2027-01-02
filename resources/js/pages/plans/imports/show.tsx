@@ -9,6 +9,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
+import { useDroits } from '@/hooks/use-droits';
 
 type ImportLine = {
     id: number;
@@ -52,6 +53,7 @@ export default function PlanImportShow({
     import: PlanImport;
     canApply: boolean;
 }) {
+    const peut = useDroits();
     const [rejecting, setRejecting] = useState<ImportLine | null>(null);
     const [applying, setApplying] = useState(false);
     const decision = useForm({ accepted: true, comment: '' });
@@ -235,47 +237,48 @@ export default function PlanImportShow({
                                                 </td>
                                                 <td className="px-5 py-4">
                                                     <div className="flex justify-end gap-2">
-                                                        {actionable && (
-                                                            <>
-                                                                <button
-                                                                    type="button"
-                                                                    disabled={
-                                                                        decision.processing
-                                                                    }
-                                                                    onClick={() =>
-                                                                        decide(
-                                                                            line,
-                                                                            true,
-                                                                        )
-                                                                    }
-                                                                    className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-emerald-700 px-3 text-xs font-bold text-white hover:bg-emerald-800"
-                                                                >
-                                                                    <Check
-                                                                        size={
-                                                                            14
+                                                        {peut('plans') &&
+                                                            actionable && (
+                                                                <>
+                                                                    <button
+                                                                        type="button"
+                                                                        disabled={
+                                                                            decision.processing
                                                                         }
-                                                                    />{' '}
-                                                                    Accepter
-                                                                </button>
-                                                                <button
-                                                                    type="button"
-                                                                    onClick={() => {
-                                                                        decision.reset();
-                                                                        setRejecting(
-                                                                            line,
-                                                                        );
-                                                                    }}
-                                                                    className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-red-200 bg-white px-3 text-xs font-bold text-red-700 hover:bg-red-50"
-                                                                >
-                                                                    <X
-                                                                        size={
-                                                                            14
+                                                                        onClick={() =>
+                                                                            decide(
+                                                                                line,
+                                                                                true,
+                                                                            )
                                                                         }
-                                                                    />{' '}
-                                                                    Refuser
-                                                                </button>
-                                                            </>
-                                                        )}
+                                                                        className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-emerald-700 px-3 text-xs font-bold text-white hover:bg-emerald-800"
+                                                                    >
+                                                                        <Check
+                                                                            size={
+                                                                                14
+                                                                            }
+                                                                        />{' '}
+                                                                        Accepter
+                                                                    </button>
+                                                                    <button
+                                                                        type="button"
+                                                                        onClick={() => {
+                                                                            decision.reset();
+                                                                            setRejecting(
+                                                                                line,
+                                                                            );
+                                                                        }}
+                                                                        className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-red-200 bg-white px-3 text-xs font-bold text-red-700 hover:bg-red-50"
+                                                                    >
+                                                                        <X
+                                                                            size={
+                                                                                14
+                                                                            }
+                                                                        />{' '}
+                                                                        Refuser
+                                                                    </button>
+                                                                </>
+                                                            )}
                                                     </div>
                                                 </td>
                                             </tr>

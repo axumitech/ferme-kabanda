@@ -91,12 +91,4 @@ class RequisitionPagesTest extends TestCase
             ->assertRedirect();
         $this->assertDatabaseHas('requisitions', ['id' => $requisition->id, 'statut' => 'refusee', 'motif_refus' => 'Budget indisponible']);
     }
-
-    public function test_non_admin_cannot_open_requisition_management(): void
-    {
-        $user = User::factory()->create(['is_admin' => false]);
-
-        $this->actingAs($user)->get('/requisitions')->assertForbidden();
-        $this->actingAs($user)->get('/requisitions/create')->assertForbidden();
-    }
 }

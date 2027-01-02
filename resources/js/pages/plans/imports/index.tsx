@@ -1,5 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import { Download, Eye, FileSpreadsheet, Plus } from 'lucide-react';
+import { LienDroit } from '@/components/lien-droit';
 
 type PlanImport = {
     id: number;
@@ -50,12 +51,14 @@ export default function PlanImportsIndex({
                             >
                                 <Download size={17} /> Télécharger le modèle CSV
                             </a>
-                            <Link
+                            <LienDroit
+                                masquer
+                                droit="plans"
                                 href="/imports-plans/create"
                                 className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 text-sm font-bold text-white shadow-sm hover:bg-emerald-800"
                             >
                                 <Plus size={18} /> Importer un plan
-                            </Link>
+                            </LienDroit>
                         </div>
                     </header>
                     <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">

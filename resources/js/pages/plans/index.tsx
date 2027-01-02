@@ -1,7 +1,9 @@
 import { Head, Link, router } from '@inertiajs/react';
 import { Copy, Eye, FileStack, Plus, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { LienDroit } from '@/components/lien-droit';
 import { PlanConfirmDialog } from '@/components/plan-confirm-dialog';
+import { useDroits } from '@/hooks/use-droits';
 
 type Plan = {
     id: number;
@@ -35,6 +37,7 @@ export default function PlansIndex({
         lineages: number;
     };
 }) {
+    const peut = useDroits();
     const [search, setSearch] = useState('');
     const [status, setStatus] = useState('');
     const [duplicateTarget, setDuplicateTarget] = useState<Plan | null>(null);
@@ -86,12 +89,14 @@ export default function PlansIndex({
                                 suivez chaque version sans perdre l’historique.
                             </p>
                         </div>
-                        <Link
+                        <LienDroit
+                            masquer
+                            droit="plans"
                             href="/plans/create"
                             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 text-sm font-bold text-white shadow-sm hover:bg-emerald-800"
                         >
                             <Plus size={18} /> Nouveau plan d’exploitation
-                        </Link>
+                        </LienDroit>
                     </header>
 
                     <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -210,19 +215,23 @@ export default function PlansIndex({
                                                             <Eye size={14} />{' '}
                                                             Ouvrir le plan
                                                         </Link>
-                                                        <button
-                                                            type="button"
-                                                            onClick={() =>
-                                                                setDuplicateTarget(
-                                                                    plan,
-                                                                )
-                                                            }
-                                                            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-bold text-slate-700 hover:bg-slate-50"
-                                                        >
-                                                            <Copy size={14} />{' '}
-                                                            Dupliquer en
-                                                            nouvelle version
-                                                        </button>
+                                                        {peut('plans') && (
+                                                            <button
+                                                                type="button"
+                                                                onClick={() =>
+                                                                    setDuplicateTarget(
+                                                                        plan,
+                                                                    )
+                                                                }
+                                                                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-bold text-slate-700 hover:bg-slate-50"
+                                                            >
+                                                                <Copy
+                                                                    size={14}
+                                                                />{' '}
+                                                                Dupliquer en
+                                                                nouvelle version
+                                                            </button>
+                                                        )}
                                                     </div>
                                                 </td>
                                             </tr>
