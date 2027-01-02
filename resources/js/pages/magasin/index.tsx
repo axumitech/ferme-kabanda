@@ -8,14 +8,17 @@ import {
     X,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { LienDroit } from '@/components/lien-droit';
 import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { useDroits } from '@/hooks/use-droits';
 
 type Article = {
+    site_id?: number | null;
     id: number;
     code: string;
     categorie: string;
@@ -41,6 +44,7 @@ export default function StoreIndex({
     categories: Record<string, string>;
     unites: Unit[];
 }) {
+    const peut = useDroits();
     const [query, setQuery] = useState('');
     const [category, setCategory] = useState('');
     const [active, setActive] = useState('1');
@@ -99,12 +103,14 @@ export default function StoreIndex({
                         <h1 className="text-3xl font-bold tracking-tight">
                             Articles
                         </h1>
-                        <Link
+                        <LienDroit
+                            masquer
+                            droit="magasin"
                             href="/magasin/create"
                             className="rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm"
                         >
                             Nouvel article
-                        </Link>
+                        </LienDroit>
                     </header>
                     <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
                         <div className="flex flex-wrap justify-end gap-2 border-b p-4 dark:border-slate-800">
@@ -263,68 +269,78 @@ export default function StoreIndex({
                                             </Cell>
                                             <td className="px-5 py-4">
                                                 <div className="flex min-w-max items-center gap-2">
-                                                    <button
-                                                        type="button"
-                                                        onClick={() =>
-                                                            openMovement(
-                                                                article,
-                                                                'entree',
-                                                            )
-                                                        }
-                                                        className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white shadow-sm hover:bg-emerald-700"
-                                                    >
-                                                        <ArrowDownToLine
-                                                            size={15}
-                                                        />
-                                                        Entrée
-                                                    </button>
-                                                    <button
-                                                        type="button"
-                                                        onClick={() =>
-                                                            openMovement(
-                                                                article,
-                                                                'sortie',
-                                                            )
-                                                        }
-                                                        className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-2 text-xs font-semibold text-white shadow-sm hover:bg-amber-600"
-                                                    >
-                                                        <ArrowUpFromLine
-                                                            size={15}
-                                                        />
-                                                        Sortie
-                                                    </button>
-                                                    <DropdownMenu>
-                                                        <DropdownMenuTrigger
-                                                            asChild
-                                                        >
+                                                    {peut(
+                                                        'magasin',
+                                                        article.site_id,
+                                                    ) && (
+                                                        <>
                                                             <button
                                                                 type="button"
-                                                                className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900"
+                                                                onClick={() =>
+                                                                    openMovement(
+                                                                        article,
+                                                                        'entree',
+                                                                    )
+                                                                }
+                                                                className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white shadow-sm hover:bg-emerald-700"
                                                             >
-                                                                More actions
-                                                                <ChevronDown
-                                                                    size={14}
+                                                                <ArrowDownToLine
+                                                                    size={15}
                                                                 />
+                                                                Entrée
                                                             </button>
-                                                        </DropdownMenuTrigger>
-                                                        <DropdownMenuContent align="end">
-                                                            <DropdownMenuItem
-                                                                asChild
+                                                            <button
+                                                                type="button"
+                                                                onClick={() =>
+                                                                    openMovement(
+                                                                        article,
+                                                                        'sortie',
+                                                                    )
+                                                                }
+                                                                className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-2 text-xs font-semibold text-white shadow-sm hover:bg-amber-600"
                                                             >
-                                                                <Link
-                                                                    href={`/magasin/${article.id}/edit`}
-                                                                    className="flex items-center gap-2"
+                                                                <ArrowUpFromLine
+                                                                    size={15}
+                                                                />
+                                                                Sortie
+                                                            </button>
+                                                            <DropdownMenu>
+                                                                <DropdownMenuTrigger
+                                                                    asChild
                                                                 >
-                                                                    <Pencil
-                                                                        size={
-                                                                            15
-                                                                        }
-                                                                    />
-                                                                    Edit
-                                                                </Link>
-                                                            </DropdownMenuItem>
-                                                        </DropdownMenuContent>
-                                                    </DropdownMenu>
+                                                                    <button
+                                                                        type="button"
+                                                                        className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900"
+                                                                    >
+                                                                        More
+                                                                        actions
+                                                                        <ChevronDown
+                                                                            size={
+                                                                                14
+                                                                            }
+                                                                        />
+                                                                    </button>
+                                                                </DropdownMenuTrigger>
+                                                                <DropdownMenuContent align="end">
+                                                                    <DropdownMenuItem
+                                                                        asChild
+                                                                    >
+                                                                        <Link
+                                                                            href={`/magasin/${article.id}/edit`}
+                                                                            className="flex items-center gap-2"
+                                                                        >
+                                                                            <Pencil
+                                                                                size={
+                                                                                    15
+                                                                                }
+                                                                            />
+                                                                            Edit
+                                                                        </Link>
+                                                                    </DropdownMenuItem>
+                                                                </DropdownMenuContent>
+                                                            </DropdownMenu>
+                                                        </>
+                                                    )}
                                                 </div>
                                             </td>
                                         </tr>

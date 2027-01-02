@@ -15,6 +15,7 @@ use App\Models\PosteControle;
 use App\Models\Requisition;
 use App\Models\Tache;
 use App\Models\Vente;
+use App\Services\DroitsService;
 use App\Services\VisibiliteService;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -54,7 +55,8 @@ class HandleInertiaRequests extends Middleware
             'name' => config('app.name'),
             'auth' => [
                 'user' => $request->user(),
-                'peutEncadrer' => (bool) $request->user()?->peutEncadrer(),
+                'droits' => $request->user() ? app(DroitsService::class)->liste($request->user()) : [],
+                'siteLimite' => $request->user() ? app(DroitsService::class)->siteLimite($request->user()) : null,
             ],
             'locale' => app()->getLocale(),
             'availableLocales' => [
@@ -89,7 +91,7 @@ class HandleInertiaRequests extends Middleware
                     ? Article::query()->count()
                     : 0,
                 'requisitionCount' => fn (): int => $request->user()
-                    ? Requisition::query()->count()
+                    ? Requisition::query()->visiblesPar($request->user())->count()
                     : 0,
                 'inventoryPending' => fn (): int => $request->user()
                     ? CampagneInventaire::query()->whereIn('statut', ['ouverte', 'comptee', 'arbitree'])->count()

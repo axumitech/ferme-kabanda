@@ -17,7 +17,6 @@ class TauxChangeController extends Controller
 {
     public function index(Request $request): Response
     {
-        $this->admin($request);
         $currentIds = TauxChange::query()
             ->whereDate('effet_le', '<=', today())
             ->orderByDesc('effet_le')
@@ -35,14 +34,11 @@ class TauxChangeController extends Controller
 
     public function create(Request $request): Response
     {
-        $this->admin($request);
-
         return Inertia::render('taux-change/form', ['today' => today()->toDateString()]);
     }
 
     public function store(Request $request, TauxChangeService $service): RedirectResponse
     {
-        $this->admin($request);
         $data = $request->validate([
             'devise' => ['required', Rule::in(['CDF'])],
             'taux' => ['required', 'numeric', 'gt:0', 'max:9999999999'],
@@ -61,10 +57,5 @@ class TauxChangeController extends Controller
         }
 
         return redirect()->route('taux-change.index')->with('success', 'Taux enregistré — les nouveaux bons utiliseront ce taux à sa date d’effet.');
-    }
-
-    private function admin(Request $request): void
-    {
-        abort_unless($request->user()?->is_admin, 403);
     }
 }

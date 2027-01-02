@@ -16,7 +16,7 @@ class PlanWorkflowTest extends TestCase
 
     public function test_plan_pages_and_creation_workflow_are_available(): void
     {
-        $user = User::factory()->create(['niveau_hierarchie' => 3]);
+        $user = User::factory()->duDepartement('AGR')->create();
 
         $this->actingAs($user)->get(route('plans.index'))->assertOk()
             ->assertInertia(fn (Assert $page) => $page->component('plans/index')->has('plans', 0));
@@ -40,7 +40,7 @@ class PlanWorkflowTest extends TestCase
 
     public function test_each_code_has_its_own_version_lineage_and_a_plan_can_be_duplicated(): void
     {
-        $user = User::factory()->create(['niveau_hierarchie' => 3]);
+        $user = User::factory()->duDepartement('AGR')->create();
         $v1 = Plan::query()->create(['code' => 'BTAGRI', 'libelle' => 'Maraîchage', 'type' => 'agricole', 'version' => 1, 'statut' => 'en_vigueur']);
         $v1->lignes()->create(['cle' => 'CHOU|J7|FERTILISER', 'cible' => 'Chou', 'jour_offset' => 7, 'tache' => 'Fertiliser', 'priorite' => 'normale', 'point_controle' => false, 'empreinte' => str_repeat('a', 64)]);
 
@@ -56,7 +56,7 @@ class PlanWorkflowTest extends TestCase
 
     public function test_dates_can_be_regenerated_from_the_active_plan_without_duplicates(): void
     {
-        $user = User::factory()->create(['niveau_hierarchie' => 3]);
+        $user = User::factory()->duDepartement('AGR')->create();
         $culture = Culture::query()->create([
             'code' => 'CHOU',
             'nom' => 'Chou',

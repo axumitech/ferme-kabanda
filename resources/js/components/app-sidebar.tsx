@@ -19,6 +19,7 @@ import {
     PackageOpen,
     Presentation,
     ShieldAlert,
+    Settings2,
     ShieldCheck,
     Sparkles,
     Sprout,
@@ -27,6 +28,7 @@ import {
     Tractor,
     UserRoundSearch,
     Users,
+    Warehouse,
     Wrench,
     X,
 } from 'lucide-react';
@@ -42,11 +44,19 @@ import {
     SidebarMenuItem,
     useSidebar,
 } from '@/components/ui/sidebar';
+import { useDroits } from '@/hooks/use-droits';
+
+type Entree = NavigationGroup['items'][number] & {
+    droit?: string;
+    admin?: boolean;
+};
+type EntreeGroupe = { label: string; items: Entree[] };
 
 export function AppSidebar() {
     const { auth, fkn } = usePage().props;
     const { setOpenMobile } = useSidebar();
     const user = auth.user as { is_admin?: boolean } | null;
+    const peut = useDroits();
     const counters = fkn as
         | {
               actionsPending?: number;
@@ -77,7 +87,26 @@ export function AppSidebar() {
     const dailyLogCount = counters?.dailyLogCount ?? 0;
     const controlPostsActive = counters?.controlPostsActive ?? 0;
     const planImportsPending = counters?.planImportsPending ?? 0;
-    const groups: NavigationGroup[] = [
+    // Une entrée sans `droit` ni `admin` est ouverte à tous ; un groupe vidé disparaît.
+    const filtrer = (liste: EntreeGroupe[]): NavigationGroup[] =>
+        liste
+            .map((groupe) => ({
+                label: groupe.label,
+                items: groupe.items
+                    .filter(
+                        (item) =>
+                            (!item.droit || peut(item.droit)) &&
+                            (!item.admin || user?.is_admin),
+                    )
+                    .map(({ title, href, icon, badge }) => ({
+                        title,
+                        href,
+                        icon,
+                        badge,
+                    })),
+            }))
+            .filter((groupe) => groupe.items.length > 0);
+    const groups = filtrer([
         {
             label: 'Pilotage',
             items: [
@@ -114,7 +143,7 @@ export function AppSidebar() {
             label: 'BT Agri',
             items: [
                 { title: 'Parcellaire', href: '/terrain', icon: Sprout },
-                ...(user?.is_admin
+                ...(peut('cultures')
                     ? [
                           {
                               title: 'Plantations',
@@ -148,61 +177,70 @@ export function AppSidebar() {
                     href: '/animaux',
                     icon: UserRoundSearch,
                 },
+                {
+                    title: 'Loges',
+                    href: '/loges',
+                    icon: Warehouse,
+                    droit: 'animaux',
+                },
             ],
         },
-        ...(user?.is_admin
-            ? [
-                  {
-                      label: 'Magasin & Logistique',
-                      items: [
-                          {
-                              title: 'Magasin',
-                              href: '/magasin',
-                              icon: Archive,
-                              badge: articleCount,
-                          },
-                          {
-                              title: 'Réquisitions',
-                              href: '/requisitions',
-                              icon: PackageOpen,
-                              badge: requisitionCount,
-                          },
-                          {
-                              title: 'Inventaires',
-                              href: '/inventaires',
-                              icon: ClipboardList,
-                              badge: inventoryPending,
-                          },
-                          {
-                              title: 'Emplacements',
-                              href: '/emplacements',
-                              icon: MapPin,
-                          },
-                      ],
-                  },
-                  {
-                      label: 'Ventes & Livraisons',
-                      items: [
-                          {
-                              title: 'Ventes / Bons de livraison',
-                              href: '/ventes',
-                              icon: Banknote,
-                              badge: salesPending,
-                          },
-                          {
-                              title: 'Clients & canaux',
-                              href: '/clients',
-                              icon: Users,
-                          },
-                          {
-                              title: 'Taux de change',
-                              href: '/taux-change',
-                              icon: ArrowLeftRight,
-                          },
-                      ],
-                  },
-              ]
-            : []),
+        {
+            label: 'Magasin & Logistique',
+            items: [
+                {
+                    title: 'Magasin',
+                    href: '/magasin',
+                    droit: 'magasin',
+                    icon: Archive,
+                    badge: articleCount,
+                },
+                {
+                    title: 'Réquisitions',
+                    href: '/requisitions',
+                    droit: 'requisitions.demander',
+                    icon: PackageOpen,
+                    badge: requisitionCount,
+                },
+                {
+                    title: 'Inventaires',
+                    href: '/inventaires',
+                    droit: 'magasin',
+                    icon: ClipboardList,
+                    badge: inventoryPending,
+                },
+                {
+                    title: 'Emplacements',
+                    href: '/emplacements',
+                    droit: 'magasin',
+                    icon: MapPin,
+                },
+            ],
+        },
+        {
+            label: 'Ventes & Livraisons',
+            items: [
+                {
+                    title: 'Ventes / Bons de livraison',
+                    href: '/ventes',
+                    droit: 'ventes',
+                    icon: Banknote,
+                    badge: salesPending,
+                },
+                {
+                    title: 'Clients & canaux',
+                    href: '/clients',
+                    droit: 'ventes',
+                    icon: Users,
+                },
+                {
+                    title: 'Taux de change',
+                    href: '/taux-change',
+                    droit: 'taux_change',
+                    icon: ArrowLeftRight,
+                },
+            ],
+        },
         {
             label: 'Équipements & Travaux',
             items: [
@@ -230,76 +268,86 @@ export function AppSidebar() {
                 },
             ],
         },
-        ...(user?.is_admin
-            ? [
-                  {
-                      label: 'Sécurité & QHSE',
-                      items: [
-                          {
-                              title: 'Incidents HSE',
-                              href: '/admin/processes?tab=incidents',
-                              icon: ShieldAlert,
-                              badge: incidentsOpen,
-                          },
-                          {
-                              title: 'Patrouilles',
-                              href: '/patrouilles',
-                              icon: ShieldCheck,
-                              badge: patrolsOpen,
-                          },
-                          {
-                              title: 'Main courante',
-                              href: '/main-courante',
-                              icon: BookOpen,
-                              badge: dailyLogCount,
-                          },
-                          {
-                              title: 'Postes de contrôle',
-                              href: '/postes-controle',
-                              icon: Flag,
-                              badge: controlPostsActive,
-                          },
-                      ],
-                  },
-                  {
-                      label: 'Plans & Gouvernance',
-                      items: [
-                          {
-                              title: 'Imports de plan',
-                              href: '/imports-plans',
-                              icon: Import,
-                              badge: planImportsPending,
-                          },
-                          {
-                              title: 'Plans (versions)',
-                              href: '/plans',
-                              icon: Map,
-                          },
-                          {
-                              title: 'Plan en vigueur — réalisé vs plan',
-                              href: '/plans-en-vigueur',
-                              icon: Presentation,
-                          },
-                          {
-                              title: 'Politiques & procédures',
-                              href: '/documents-reference',
-                              icon: FileCheck2,
-                          },
-                      ],
-                  },
-                  {
-                      label: 'Organisation',
-                      items: [
-                          {
-                              title: 'Membres',
-                              href: '/admin/members',
-                              icon: Users,
-                          },
-                      ],
-                  },
-              ]
-            : []),
-    ];
+        {
+            label: 'Sécurité & QHSE',
+            items: [
+                {
+                    title: 'Incidents HSE',
+                    href: '/admin/processes?tab=incidents',
+                    admin: true,
+                    icon: ShieldAlert,
+                    badge: incidentsOpen,
+                },
+                {
+                    title: 'Patrouilles',
+                    href: '/patrouilles',
+                    droit: 'securite',
+                    icon: ShieldCheck,
+                    badge: patrolsOpen,
+                },
+                {
+                    title: 'Main courante',
+                    href: '/main-courante',
+                    droit: 'securite',
+                    icon: BookOpen,
+                    badge: dailyLogCount,
+                },
+                {
+                    title: 'Postes de contrôle',
+                    href: '/postes-controle',
+                    droit: 'securite',
+                    icon: Flag,
+                    badge: controlPostsActive,
+                },
+            ],
+        },
+        {
+            label: 'Plans & Gouvernance',
+            items: [
+                {
+                    title: 'Imports de plan',
+                    href: '/imports-plans',
+                    droit: 'plans',
+                    icon: Import,
+                    badge: planImportsPending,
+                },
+                {
+                    title: 'Plans (versions)',
+                    href: '/plans',
+                    droit: 'plans',
+                    icon: Map,
+                },
+                {
+                    title: 'Plan en vigueur — réalisé vs plan',
+                    href: '/plans-en-vigueur',
+                    droit: 'plans',
+                    icon: Presentation,
+                },
+                {
+                    title: 'Politiques & procédures',
+                    href: '/documents-reference',
+                    icon: FileCheck2,
+                },
+            ],
+        },
+        {
+            label: 'Organisation',
+            items: [
+                {
+                    title: 'Sites, départements, seuils',
+                    href: '/admin/organisation',
+                    icon: Settings2,
+                    admin: true,
+                },
+                {
+                    title: 'Membres',
+                    href: '/admin/members',
+                    admin: true,
+                    icon: Users,
+                },
+            ],
+        },
+    ]);
 
     return (
         <Sidebar

@@ -19,7 +19,7 @@ class MainCouranteWorkflowTest extends TestCase
     public function test_an_entry_can_be_created_with_all_requested_fields(): void
     {
         Storage::fake('public');
-        $agent = User::factory()->create(['actif' => true]);
+        $agent = User::factory()->duDepartement('SEC', 4)->create(['actif' => true]);
         $site = Site::query()->create(['code' => 'K1', 'nom' => 'Ferme Kasangulu 1', 'actif' => true]);
 
         $this->actingAs($agent)->get(route('main-courante.create'))

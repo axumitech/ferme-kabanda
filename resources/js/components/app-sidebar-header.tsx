@@ -20,6 +20,7 @@ type SearchDestination = {
     group: string;
     href: string;
     keywords?: string;
+    droit?: string;
 };
 
 const normalizeSearch = (value: string) =>
@@ -37,143 +38,172 @@ export function AppSidebarHeader() {
     const isAdmin = Boolean(
         (auth.user as { is_admin?: boolean } | null)?.is_admin,
     );
+    const droits = auth.droits;
     const searchInput = useRef<HTMLInputElement>(null);
     const searchContainer = useRef<HTMLDivElement>(null);
     const [search, setSearch] = useState('');
     const [searchOpen, setSearchOpen] = useState(false);
     const [activeResult, setActiveResult] = useState(0);
     const destinations = useMemo<SearchDestination[]>(
-        () => [
-            { label: 'Tableau de bord', group: 'Pilotage', href: '/dashboard' },
-            { label: 'Ma journée', group: 'Pilotage', href: '/journee' },
-            {
-                label: 'Journal de la ferme',
-                group: 'Pilotage',
-                href: '/journal-ferme',
-            },
-            {
-                label: 'Registre partagé',
-                group: 'Pilotage',
-                href: '/registre-ferme',
-            },
-            {
-                label: 'Carnet de ferme',
-                group: 'BT Agri',
-                href: '/terrain',
-                keywords: 'parcellaire terrain',
-            },
-            {
-                label: 'Plantations',
-                group: 'BT Agri',
-                href: '/plantations',
-                keywords: 'cultures semis récoltes',
-            },
-            {
-                label: 'Référentiel cultures',
-                group: 'BT Agri',
-                href: '/cultures',
-                keywords: 'culture famille rotation maturité',
-            },
-            {
-                label: 'Matières actives',
-                group: 'BT Agri',
-                href: '/matieres-actives',
-                keywords: 'produits traitements frac irac hrac pesticide',
-            },
-            {
-                label: 'Registre animal',
-                group: 'BT Animal',
-                href: '/animaux',
-                keywords: 'animaux porcs bovins volailles poissons carnet',
-            },
-            {
-                label: 'Ordres de travail',
-                group: 'Maintenance',
-                href: '/maintenance?resource=orders',
-            },
-            {
-                label: "Parc d'équipements",
-                group: 'Équipements & Travaux',
-                href: '/maintenance?resource=equipment',
-            },
-            {
-                label: 'Infrastructures',
-                group: 'Maintenance',
-                href: '/maintenance?resource=infrastructures',
-            },
-            { label: 'Version', group: 'Pilotage', href: '/version' },
-            ...(isAdmin
-                ? [
-                      {
-                          label: 'Référentiels',
-                          group: 'Administration',
-                          href: '/admin',
-                      },
-                      {
-                          label: 'Processus',
-                          group: 'Administration',
-                          href: '/admin/processes',
-                      },
-                      {
-                          label: 'Magasin et stocks',
-                          group: 'Administration',
-                          href: '/magasin',
-                      },
-                      {
-                          label: 'Emplacements',
-                          group: 'Magasin & Logistique',
-                          href: '/emplacements',
-                          keywords: 'adresse casier palette cuve chambre froide',
-                      },
-                      {
-                          label: 'Réquisitions',
-                          group: 'Magasin & Logistique',
-                          href: '/requisitions',
-                          keywords: 'demande stock achat fonds',
-                      },
-                      {
-                          label: 'Inventaires',
-                          group: 'Magasin & Logistique',
-                          href: '/inventaires',
-                          keywords: 'comptage stock abc campagne',
-                      },
-                      {
-                          label: 'Ventes / Bons de livraison',
-                          group: 'Ventes & Livraisons',
-                          href: '/ventes',
-                          keywords: 'client bon vente livrer encaisser',
-                      },
-                      {
-                          label: 'Clients & canaux',
-                          group: 'Ventes & Livraisons',
-                          href: '/clients',
-                          keywords: 'client canal premium ezhl marché export',
-                      },
-                      {
-                          label: 'Taux de change',
-                          group: 'Ventes & Livraisons',
-                          href: '/taux-change',
-                          keywords: 'devise cdf usd taux historique',
-                      },
-                      {
-                          label: 'Rapports',
-                          group: 'Administration',
-                          href: '/admin/reports',
-                      },
-                      {
-                          label: 'Carte de la ferme',
-                          group: 'Administration',
-                          href: '/admin/map',
-                      },
-                      {
-                          label: 'Membres',
-                          group: 'Administration',
-                          href: '/admin/members',
-                      },
-                  ]
-                : []),
-        ],
-        [isAdmin],
+        () =>
+            [
+                {
+                    label: 'Tableau de bord',
+                    group: 'Pilotage',
+                    href: '/dashboard',
+                },
+                { label: 'Ma journée', group: 'Pilotage', href: '/journee' },
+                {
+                    label: 'Journal de la ferme',
+                    group: 'Pilotage',
+                    href: '/journal-ferme',
+                },
+                {
+                    label: 'Registre partagé',
+                    group: 'Pilotage',
+                    href: '/registre-ferme',
+                },
+                {
+                    label: 'Carnet de ferme',
+                    group: 'BT Agri',
+                    href: '/terrain',
+                    keywords: 'parcellaire terrain',
+                },
+                {
+                    label: 'Plantations',
+                    group: 'BT Agri',
+                    href: '/plantations',
+                    keywords: 'cultures semis récoltes',
+                },
+                {
+                    label: 'Référentiel cultures',
+                    group: 'BT Agri',
+                    href: '/cultures',
+                    keywords: 'culture famille rotation maturité',
+                },
+                {
+                    label: 'Matières actives',
+                    group: 'BT Agri',
+                    href: '/matieres-actives',
+                    keywords: 'produits traitements frac irac hrac pesticide',
+                },
+                {
+                    label: 'Registre animal',
+                    group: 'BT Animal',
+                    href: '/animaux',
+                    keywords: 'animaux porcs bovins volailles poissons carnet',
+                },
+                {
+                    label: 'Ordres de travail',
+                    group: 'Maintenance',
+                    href: '/maintenance?resource=orders',
+                },
+                {
+                    label: "Parc d'équipements",
+                    group: 'Équipements & Travaux',
+                    href: '/maintenance?resource=equipment',
+                },
+                {
+                    label: 'Infrastructures',
+                    group: 'Maintenance',
+                    href: '/maintenance?resource=infrastructures',
+                },
+                { label: 'Version', group: 'Pilotage', href: '/version' },
+                {
+                    label: 'Loges',
+                    group: 'BT Animal',
+                    href: '/loges',
+                    droit: 'animaux',
+                    keywords: 'loge atelier capacité élevage',
+                },
+                {
+                    label: 'Magasin et stocks',
+                    group: 'Magasin & Logistique',
+                    href: '/magasin',
+                    droit: 'magasin',
+                },
+                {
+                    label: 'Emplacements',
+                    group: 'Magasin & Logistique',
+                    href: '/emplacements',
+                    droit: 'magasin',
+                    keywords: 'adresse casier palette cuve chambre froide',
+                },
+                {
+                    label: 'Réquisitions',
+                    group: 'Magasin & Logistique',
+                    href: '/requisitions',
+                    droit: 'requisitions.demander',
+                    keywords: 'demande stock achat fonds',
+                },
+                {
+                    label: 'Inventaires',
+                    group: 'Magasin & Logistique',
+                    href: '/inventaires',
+                    droit: 'magasin',
+                    keywords: 'comptage stock abc campagne',
+                },
+                {
+                    label: 'Ventes / Bons de livraison',
+                    group: 'Ventes & Livraisons',
+                    href: '/ventes',
+                    droit: 'ventes',
+                    keywords: 'client bon vente livrer encaisser',
+                },
+                {
+                    label: 'Clients & canaux',
+                    group: 'Ventes & Livraisons',
+                    href: '/clients',
+                    droit: 'ventes',
+                    keywords: 'client canal premium ezhl marché export',
+                },
+                {
+                    label: 'Taux de change',
+                    group: 'Ventes & Livraisons',
+                    href: '/taux-change',
+                    droit: 'taux_change',
+                    keywords: 'devise cdf usd taux historique',
+                },
+                ...(isAdmin
+                    ? [
+                          {
+                              label: 'Sites, départements, seuils',
+                              group: 'Administration',
+                              href: '/admin/organisation',
+                              keywords: 'organisation délégation plafond',
+                          },
+                          {
+                              label: 'Référentiels',
+                              group: 'Administration',
+                              href: '/admin',
+                          },
+                          {
+                              label: 'Processus',
+                              group: 'Administration',
+                              href: '/admin/processes',
+                          },
+                          {
+                              label: 'Rapports',
+                              group: 'Administration',
+                              href: '/admin/reports',
+                          },
+                          {
+                              label: 'Carte de la ferme',
+                              group: 'Administration',
+                              href: '/admin/map',
+                          },
+                          {
+                              label: 'Membres',
+                              group: 'Administration',
+                              href: '/admin/members',
+                          },
+                      ]
+                    : []),
+            ].filter(
+                (destination: SearchDestination) =>
+                    !destination.droit || droits.includes(destination.droit),
+            ),
+        [isAdmin, droits],
     );
     const results = useMemo(() => {
         const needle = normalizeSearch(search.trim());

@@ -10,7 +10,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
-import { usePeutEncadrer } from '@/hooks/use-peut-encadrer';
+import { useDroits } from '@/hooks/use-droits';
 
 type Culture = {
     id: number;
@@ -29,6 +29,7 @@ type Plantation = {
     culture?: Culture | null;
 };
 type Parcelle = {
+    site_id?: number | null;
     id: number;
     code: string;
     nom: string;
@@ -78,7 +79,7 @@ export default function ParcelleShow({
     today,
     labels,
 }: Props) {
-    const peutEncadrer = usePeutEncadrer();
+    const peut = useDroits();
     const [dialogOpen, setDialogOpen] = useState(false);
     const form = useForm<CultureForm>({
         culture_id: '',
@@ -144,7 +145,7 @@ export default function ParcelleShow({
                                 {parcelle.code}
                             </p>
                         </div>
-                        {peutEncadrer && (
+                        {peut('cultures', parcelle.site_id) && (
                             <Link
                                 href={`/terrain/${parcelle.id}/edit`}
                                 className="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold dark:border-slate-600 dark:bg-slate-900"
@@ -255,7 +256,7 @@ export default function ParcelleShow({
                                     </p>
                                 )}
                             </div>
-                            {peutEncadrer && (
+                            {peut('cultures', parcelle.site_id) && (
                                 <button
                                     type="button"
                                     onClick={() => setDialogOpen(true)}

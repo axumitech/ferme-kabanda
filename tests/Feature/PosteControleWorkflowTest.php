@@ -15,7 +15,7 @@ class PosteControleWorkflowTest extends TestCase
 
     public function test_control_post_can_be_created_and_edited(): void
     {
-        $user = User::factory()->create(['niveau_hierarchie' => 3]);
+        $user = User::factory()->duDepartement('SEC')->create();
         $site = Site::query()->create(['code' => 'K1', 'nom' => 'Ferme Kasangulu 1', 'actif' => true]);
 
         $this->actingAs($user)->get(route('postes-controle.create'))
@@ -65,7 +65,7 @@ class PosteControleWorkflowTest extends TestCase
 
     public function test_control_post_code_is_unique_and_coordinates_are_validated(): void
     {
-        $user = User::factory()->create(['niveau_hierarchie' => 3]);
+        $user = User::factory()->duDepartement('SEC')->create();
         PosteControle::query()->create(['code' => 'PC-01', 'nom' => 'Portail', 'actif' => true]);
 
         $this->actingAs($user)->post(route('postes-controle.store'), [

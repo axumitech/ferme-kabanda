@@ -1,6 +1,7 @@
 import { Head, Link } from '@inertiajs/react';
 import { Check, Search, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { LienDroit } from '@/components/lien-droit';
 
 type Culture = {
     id: number;
@@ -47,12 +48,14 @@ export default function CultureIndex({ cultures }: { cultures: Culture[] }) {
                         <h1 className="text-3xl font-bold tracking-tight">
                             Cultures
                         </h1>
-                        <Link
+                        <LienDroit
+                            masquer
+                            droit="cultures"
                             href="/cultures/create"
                             className="rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700"
                         >
                             Nouvelle culture
-                        </Link>
+                        </LienDroit>
                     </header>
                     <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
                         <div className="flex justify-end border-b border-slate-200 p-4 dark:border-slate-800">
@@ -120,51 +123,57 @@ export default function CultureIndex({ cultures }: { cultures: Culture[] }) {
                                                 </Link>
                                             </td>
                                             <td className="px-5 py-4">
-                                                <Link
+                                                <LienDroit
+                                                    droit="cultures"
                                                     href={`/cultures/${culture.id}/edit`}
                                                     className="block"
                                                 >
                                                     <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium dark:bg-slate-700">
                                                         {culture.famille ?? '—'}
                                                     </span>
-                                                </Link>
+                                                </LienDroit>
                                             </td>
                                             <td className="px-5 py-4">
-                                                <Link
+                                                <LienDroit
+                                                    droit="cultures"
                                                     href={`/cultures/${culture.id}/edit`}
                                                     className="block"
                                                 >
                                                     {culture.delai_rotation
                                                         ? `${culture.delai_rotation} cycle(s)`
                                                         : '—'}
-                                                </Link>
+                                                </LienDroit>
                                             </td>
                                             <td className="px-5 py-4">
-                                                <Link
+                                                <LienDroit
+                                                    droit="cultures"
                                                     href={`/cultures/${culture.id}/edit`}
                                                     className="block"
                                                 >
                                                     {culture.unite_travail}
-                                                </Link>
+                                                </LienDroit>
                                             </td>
                                             <td className="px-5 py-4">
-                                                <Link
+                                                <LienDroit
+                                                    droit="cultures"
                                                     href={`/cultures/${culture.id}/edit`}
                                                     className="block"
                                                 >
                                                     {culture.unite_recolte}
-                                                </Link>
+                                                </LienDroit>
                                             </td>
                                             <td className="px-5 py-4">
-                                                <Link
+                                                <LienDroit
+                                                    droit="cultures"
                                                     href={`/cultures/${culture.id}/edit`}
                                                     className="block"
                                                 >
                                                     {culture.plantations_count}
-                                                </Link>
+                                                </LienDroit>
                                             </td>
                                             <td className="px-5 py-4">
-                                                <Link
+                                                <LienDroit
+                                                    droit="cultures"
                                                     href={`/cultures/${culture.id}/edit`}
                                                     className="block"
                                                 >
@@ -181,7 +190,7 @@ export default function CultureIndex({ cultures }: { cultures: Culture[] }) {
                                                             aria-label="No"
                                                         />
                                                     )}
-                                                </Link>
+                                                </LienDroit>
                                             </td>
                                             <td className="px-5 py-4">
                                                 <Link
@@ -199,12 +208,14 @@ export default function CultureIndex({ cultures }: { cultures: Culture[] }) {
                                                 </Link>
                                             </td>
                                             <td className="px-5 py-4 text-right">
-                                                <Link
+                                                <LienDroit
+                                                    masquer
+                                                    droit="cultures"
                                                     href={`/cultures/${culture.id}/edit`}
                                                     className="font-semibold text-emerald-700 hover:text-emerald-800 dark:text-emerald-400"
                                                 >
                                                     Modifier
-                                                </Link>
+                                                </LienDroit>
                                             </td>
                                         </tr>
                                     ))}

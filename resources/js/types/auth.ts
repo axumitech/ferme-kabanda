@@ -14,7 +14,8 @@ export type User = {
 
 export type Auth = {
     user: User;
-    peutEncadrer: boolean;
+    droits: string[];
+    siteLimite: number | null;
 };
 
 export type Passkey = {

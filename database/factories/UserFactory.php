@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Departement;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
@@ -55,6 +56,15 @@ class UserFactory extends Factory
             'two_factor_secret' => encrypt('secret'),
             'two_factor_recovery_codes' => encrypt(json_encode(['recovery-code-1'])),
             'two_factor_confirmed_at' => now(),
+        ]);
+    }
+
+    /** Membre rattaché à un département, chef d'équipe par défaut. */
+    public function duDepartement(string $code, int $niveau = 3): static
+    {
+        return $this->state(fn (): array => [
+            'niveau_hierarchie' => $niveau,
+            'departement_id' => Departement::query()->firstOrCreate(['code' => $code], ['nom' => $code, 'actif' => true])->id,
         ]);
     }
 }

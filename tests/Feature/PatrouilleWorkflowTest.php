@@ -16,7 +16,7 @@ class PatrouilleWorkflowTest extends TestCase
 
     public function test_patrol_can_be_opened_pointed_and_closed(): void
     {
-        $agent = User::factory()->create(['actif' => true, 'is_admin' => true]);
+        $agent = User::factory()->duDepartement('SEC', 4)->create(['actif' => true, 'is_admin' => true]);
         $site = Site::query()->create(['code' => 'K1', 'nom' => 'Ferme Kasangulu 1', 'actif' => true]);
         $poste = PosteControle::query()->create([
             'code' => 'PC-01',
@@ -86,7 +86,7 @@ class PatrouilleWorkflowTest extends TestCase
 
     public function test_an_agent_cannot_open_two_patrols_at_once(): void
     {
-        $agent = User::factory()->create(['actif' => true]);
+        $agent = User::factory()->duDepartement('SEC', 4)->create(['actif' => true]);
 
         $payload = [
             'date' => today()->toDateString(),

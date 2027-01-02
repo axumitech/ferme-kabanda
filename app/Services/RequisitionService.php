@@ -6,6 +6,7 @@ use App\Enums\Priorite;
 use App\Enums\SourceTache;
 use App\Enums\StatutTache;
 use App\Models\Article;
+use App\Models\Departement;
 use App\Models\Requisition;
 use App\Models\Unite;
 use App\Support\Numerotation;
@@ -24,10 +25,12 @@ class RequisitionService
         }
         $valeur = $this->valeur($data);
 
-        return Requisition::query()->create(array_merge($data, [
+        $demandeur = auth()->user();
+
+        return Requisition::query()->create(array_merge(['site_id' => $demandeur?->site_id, 'departement_id' => $demandeur?->departement_id], $data, [
             'reference' => Numerotation::suivant('RQ', true),
             'valeur' => $valeur,
-            'niveau_requis' => $this->doa->niveauRequis($valeur, ($data['type'] ?? '') === 'STK' ? 'sortie_stock' : 'depense'),
+            'niveau_requis' => $this->doa->niveauRequisPour($valeur, (string) ($data['type'] ?? '')),
             'statut' => 'demandee',
             'demandeur_id' => auth()->id(),
         ]));
@@ -68,11 +71,13 @@ class RequisitionService
         $this->distinct($r);
         if ($r->verifie_par_id === auth()->id()) {
             throw new RuntimeException('SÉPARATION DES POUVOIRS — le vérificateur ne peut pas approuver.');
-        } $this->doa->verifier(auth()->user(), (float) $r->valeur, $r->type === 'STK' ? 'sortie_stock' : 'depense');
+        } $this->doa->verifierRequisition(auth()->user(), (float) $r->valeur, $r->type);
 
         return DB::transaction(function () use ($r) {
             $r->update(['statut' => 'approuvee', 'approuve_par_id' => auth()->id(), 'approuve_le' => now()]);
-            $task = $this->taches->creer(['source' => SourceTache::Requisition, 'titre' => "Servir {$r->reference} — {$r->objet}", 'site_id' => $r->site_id, 'departement_id' => $r->departement_id, 'lieu' => 'Magasin', 'date_due' => today()->addDay()->toDateString(), 'priorite' => Priorite::Elevee], $r);
+            // La tâche revient au magasin, pas au département demandeur.
+            $magasin = Departement::query()->where('code', 'LOG')->where('actif', true)->value('id');
+            $task = $this->taches->creer(['source' => SourceTache::Requisition, 'titre' => "Servir {$r->reference} — {$r->objet}", 'site_id' => $r->site_id, 'departement_id' => $magasin ?? $r->departement_id, 'lieu' => 'Magasin', 'date_due' => today()->addDay()->toDateString(), 'priorite' => Priorite::Elevee], $r);
             $r->update(['tache_service_id' => $task->id]);
 
             return $r->fresh();

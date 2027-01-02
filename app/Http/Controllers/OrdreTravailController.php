@@ -168,7 +168,7 @@ class OrdreTravailController extends Controller
     {
         $user = $request->user();
 
-        return $user !== null && ($user->is_admin || (int) ($user->niveau_hierarchie ?? 4) <= 3);
+        return $user !== null && $user->peutEncadrer();
     }
 
     private function canExecute(Request $request, OrdreTravail $order): bool

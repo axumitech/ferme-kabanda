@@ -1,6 +1,7 @@
 import { Head, Link, router, useForm } from '@inertiajs/react';
 import { Eye, Filter, Flag, MoreHorizontal, Search, Zap } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { LienDroit } from '@/components/lien-droit';
 import {
     Dialog,
     DialogContent,
@@ -15,8 +16,10 @@ import {
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { useDroits } from '@/hooks/use-droits';
 
 type Plantation = {
+    site_id?: number | null;
     id: number;
     reference: string;
     lieu: string;
@@ -49,6 +52,7 @@ export default function PlantationIndex({
     filters,
     today,
 }: Props) {
+    const peut = useDroits();
     const [query, setQuery] = useState('');
     const [culture, setCulture] = useState('');
     const [status, setStatus] = useState('');
@@ -89,12 +93,14 @@ export default function PlantationIndex({
                         <h1 className="text-3xl font-bold tracking-tight">
                             Plantations
                         </h1>
-                        <Link
+                        <LienDroit
+                            masquer
+                            droit="cultures"
                             href="/plantations/create"
                             className="rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white"
                         >
                             Planter
-                        </Link>
+                        </LienDroit>
                     </header>
                     <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
                         <div className="flex flex-wrap justify-end gap-2 border-b border-slate-200 p-4 dark:border-slate-800">
@@ -266,48 +272,53 @@ export default function PlantationIndex({
                                                     {p.culture?.unite_recolte}
                                                 </td>
                                                 <td className="px-5 py-4">
-                                                    <div className="flex justify-end gap-3 whitespace-nowrap">
-                                                        {[
-                                                            'active',
-                                                            'recoltee',
-                                                        ].includes(
-                                                            p.statut,
-                                                        ) && (
-                                                            <Link
-                                                                href={`/plantations/${p.id}?action=treat`}
-                                                                className="font-semibold text-amber-600"
-                                                            >
-                                                                Traiter
-                                                            </Link>
-                                                        )}
-                                                        {[
-                                                            'active',
-                                                            'recoltee',
-                                                        ].includes(
-                                                            p.statut,
-                                                        ) && (
-                                                            <Link
-                                                                href={`/plantations/${p.id}?action=harvest`}
-                                                                className="font-semibold text-emerald-700 dark:text-emerald-400"
-                                                            >
-                                                                Récolter
-                                                            </Link>
-                                                        )}
-                                                        <MoreActions
-                                                            plantation={p}
-                                                            onGenerate={() =>
-                                                                setGenerateTarget(
-                                                                    p,
-                                                                )
-                                                            }
-                                                            onFinish={() => {
-                                                                finishForm.reset();
-                                                                setFinishTarget(
-                                                                    p,
-                                                                );
-                                                            }}
-                                                        />
-                                                    </div>
+                                                    {peut(
+                                                        'cultures',
+                                                        p.site_id,
+                                                    ) && (
+                                                        <div className="flex justify-end gap-3 whitespace-nowrap">
+                                                            {[
+                                                                'active',
+                                                                'recoltee',
+                                                            ].includes(
+                                                                p.statut,
+                                                            ) && (
+                                                                <Link
+                                                                    href={`/plantations/${p.id}?action=treat`}
+                                                                    className="font-semibold text-amber-600"
+                                                                >
+                                                                    Traiter
+                                                                </Link>
+                                                            )}
+                                                            {[
+                                                                'active',
+                                                                'recoltee',
+                                                            ].includes(
+                                                                p.statut,
+                                                            ) && (
+                                                                <Link
+                                                                    href={`/plantations/${p.id}?action=harvest`}
+                                                                    className="font-semibold text-emerald-700 dark:text-emerald-400"
+                                                                >
+                                                                    Récolter
+                                                                </Link>
+                                                            )}
+                                                            <MoreActions
+                                                                plantation={p}
+                                                                onGenerate={() =>
+                                                                    setGenerateTarget(
+                                                                        p,
+                                                                    )
+                                                                }
+                                                                onFinish={() => {
+                                                                    finishForm.reset();
+                                                                    setFinishTarget(
+                                                                        p,
+                                                                    );
+                                                                }}
+                                                            />
+                                                        </div>
+                                                    )}
                                                 </td>
                                             </tr>
                                         );

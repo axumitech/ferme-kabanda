@@ -75,7 +75,8 @@ function showFlash(flash?: ActionFlash): boolean {
 }
 
 function showErrors(errors?: Record<string, string | string[]>): boolean {
-    if (!errors) {
+    // La page de connexion affiche déjà l'erreur sous le champ.
+    if (!errors || window.location.pathname === '/login') {
         return false;
     }
 

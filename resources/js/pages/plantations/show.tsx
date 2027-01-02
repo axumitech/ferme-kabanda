@@ -9,6 +9,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
+import { useDroits } from '@/hooks/use-droits';
 
 type Props = {
     plantation: any;
@@ -32,6 +33,7 @@ export default function PlantationShow({
     initialAction,
     options,
 }: Props) {
+    const peut = useDroits();
     const [action, setAction] = useState(initialAction);
     const treat = useForm({
         date: today,
@@ -147,38 +149,40 @@ export default function PlantationShow({
                                 {p.culture?.nom} — {p.lieu}
                             </h1>
                         </div>
-                        <div className="flex flex-wrap gap-2">
-                            {['active', 'recoltee'].includes(p.statut) && (
+                        {peut('cultures', p.site_id) && (
+                            <div className="flex flex-wrap gap-2">
+                                {['active', 'recoltee'].includes(p.statut) && (
+                                    <button
+                                        onClick={() => setAction('treat')}
+                                        className="rounded-lg bg-amber-500 px-4 py-2.5 text-sm font-semibold text-white"
+                                    >
+                                        Traiter
+                                    </button>
+                                )}
+                                {['active', 'recoltee'].includes(p.statut) && (
+                                    <button
+                                        onClick={() => setAction('harvest')}
+                                        className="rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white"
+                                    >
+                                        Récolter
+                                    </button>
+                                )}
                                 <button
-                                    onClick={() => setAction('treat')}
-                                    className="rounded-lg bg-amber-500 px-4 py-2.5 text-sm font-semibold text-white"
-                                >
-                                    Traiter
-                                </button>
-                            )}
-                            {['active', 'recoltee'].includes(p.statut) && (
-                                <button
-                                    onClick={() => setAction('harvest')}
-                                    className="rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white"
-                                >
-                                    Récolter
-                                </button>
-                            )}
-                            <button
-                                onClick={() => setAction('generate')}
-                                className="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold dark:border-slate-600"
-                            >
-                                Générer les tâches du jour
-                            </button>
-                            {p.statut !== 'terminee' && (
-                                <button
-                                    onClick={() => setAction('finish')}
+                                    onClick={() => setAction('generate')}
                                     className="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold dark:border-slate-600"
                                 >
-                                    Terminer
+                                    Générer les tâches du jour
                                 </button>
-                            )}
-                        </div>
+                                {p.statut !== 'terminee' && (
+                                    <button
+                                        onClick={() => setAction('finish')}
+                                        className="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold dark:border-slate-600"
+                                    >
+                                        Terminer
+                                    </button>
+                                )}
+                            </div>
+                        )}
                     </header>
                     <div className="grid gap-6 lg:grid-cols-2">
                         <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">

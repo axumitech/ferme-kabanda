@@ -105,7 +105,16 @@ class FortifyServiceProvider extends ServiceProvider
         RateLimiter::for('login', function (Request $request) {
             $throttleKey = Str::transliterate(Str::lower($request->input(Fortify::username())).'|'.$request->ip());
 
-            return Limit::perMinute(5)->by($throttleKey);
+            // Une visite Inertia attend une redirection : une page 429 s'ouvrirait en fenêtre brute.
+            return Limit::perMinute(5)->by($throttleKey)->response(
+                function (Request $request, array $headers) {
+                    $message = __('auth.throttle', ['seconds' => $headers['Retry-After'] ?? 60]);
+
+                    return $request->header('X-Inertia')
+                        ? back()->withErrors([Fortify::username() => $message])
+                        : response($message, 429, $headers);
+                },
+            );
         });
 
         RateLimiter::for('passkeys', function (Request $request) {

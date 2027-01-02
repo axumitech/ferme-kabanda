@@ -137,10 +137,15 @@ class MemberController extends Controller
                 Rule::unique(User::class, 'reference_item_id')->withoutTrashed()->ignore($member),
             ],
             'site_id' => ['nullable', 'integer', Rule::exists(Site::class, 'id')->where('actif', true)],
-            'departement_id' => ['nullable', 'integer', Rule::exists(Departement::class, 'id')->where('actif', true)],
+            'departement_id' => [
+                Rule::requiredIf($request->integer('niveau_hierarchie') === 3 && ! $request->boolean('is_admin')),
+                'nullable', 'integer', Rule::exists(Departement::class, 'id')->where('actif', true),
+            ],
             'password' => [$member ? 'nullable' : 'required', 'confirmed', Password::defaults()],
             'is_admin' => ['required', 'boolean'],
             'niveau_hierarchie' => ['required', 'integer', 'between:1,4'],
+        ], [
+            'departement_id.required' => 'Un chef d’équipe (niveau 3) n’agit que dans son département : choisissez-le.',
         ]);
     }
 

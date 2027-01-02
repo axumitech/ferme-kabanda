@@ -14,7 +14,7 @@ type Requisition = {
     unite?: { nom: string } | null; demandeur?: { name: string } | null;
     demandeur_id?: number | null; nouvel_article?: string | null;
     quantite?: string | null; valeur?: string | null; niveau_requis?: number | null;
-    statut: string; created_at: string;
+    statut: string; created_at: string; actions: ActionName[];
 };
 type ActionName = 'verify' | 'approve' | 'serve' | 'refuse';
 
@@ -95,14 +95,14 @@ export default function RequisitionIndex({ requisitions, canSeeAmounts, currentU
                                     <Cell><Badge className={statusColors[requisition.statut] ?? statusColors.demandee}>{statusLabels[requisition.statut] ?? requisition.statut}</Badge></Cell>
                                     <Cell>{new Date(requisition.created_at).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</Cell>
                                     <td className="px-5 py-4"><div className="flex min-w-max items-center gap-2">
-                                        {requisition.statut === 'demandee' && requisition.demandeur_id !== currentUserId && <ActionButton label="Vérifier" icon={<Check size={15} />} className="bg-amber-500 text-white hover:bg-amber-600" onClick={() => open(requisition, 'verify')} />}
-                                        {requisition.statut === 'verifiee' && <ActionButton label="Approuver" icon={<ThumbsUp size={15} />} className="bg-emerald-600 text-white hover:bg-emerald-700" onClick={() => open(requisition, 'approve')} />}
-                                        {requisition.statut === 'approuvee' && <ActionButton label="Servir" icon={<Truck size={15} />} className="bg-sky-600 text-white hover:bg-sky-700" onClick={() => open(requisition, 'serve')} />}
-                                        {['demandee', 'verifiee'].includes(requisition.statut) && <DropdownMenu>
+                                        {requisition.actions.includes('verify') && <ActionButton label="Vérifier" icon={<Check size={15} />} className="bg-amber-500 text-white hover:bg-amber-600" onClick={() => open(requisition, 'verify')} />}
+                                        {requisition.actions.includes('approve') && <ActionButton label="Approuver" icon={<ThumbsUp size={15} />} className="bg-emerald-600 text-white hover:bg-emerald-700" onClick={() => open(requisition, 'approve')} />}
+                                        {requisition.actions.includes('serve') && <ActionButton label="Servir" icon={<Truck size={15} />} className="bg-sky-600 text-white hover:bg-sky-700" onClick={() => open(requisition, 'serve')} />}
+                                        {requisition.actions.includes('refuse') && <DropdownMenu>
                                             <DropdownMenuTrigger asChild><button type="button" className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900">More actions <ChevronDown size={14} /></button></DropdownMenuTrigger>
                                             <DropdownMenuContent align="end"><DropdownMenuItem onSelect={() => open(requisition, 'refuse')} className="text-red-600">Refuser</DropdownMenuItem></DropdownMenuContent>
                                         </DropdownMenu>}
-                                        {!['demandee', 'verifiee', 'approuvee'].includes(requisition.statut) && <span className="text-slate-400">—</span>}
+                                        {requisition.actions.length === 0 && <span className="text-slate-400">—</span>}
                                     </div></td>
                                 </tr>)}
                                 {rows.length === 0 && <tr><td colSpan={canSeeAmounts ? 9 : 7} className="px-5 py-12 text-center text-slate-500">Aucune réquisition.</td></tr>}

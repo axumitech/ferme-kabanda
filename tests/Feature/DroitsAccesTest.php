@@ -19,7 +19,7 @@ class DroitsAccesTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const MODULES = ['parcelles', 'plantations', 'cultures', 'matieres-actives', 'postes-controle', 'plan-imports', 'plans', 'documents-reference', 'magasin', 'animaux'];
+    private const MODULES = ['parcelles', 'plantations', 'cultures', 'matieres-actives', 'postes-controle', 'plan-imports', 'plans', 'documents-reference', 'magasin', 'animaux', 'loges', 'inventaires', 'emplacements', 'ventes', 'clients', 'taux-change', 'requisitions', 'patrouilles', 'main-courante'];
 
     /** Soins quotidiens : ouverts à toute l'équipe. */
     private const OUVERTES = ['animaux.weigh', 'animaux.treat', 'animaux.observe'];
@@ -56,10 +56,10 @@ class DroitsAccesTest extends TestCase
             if (! in_array($module, self::MODULES, true) || $route->methods()[0] === 'GET' || in_array($nom, [...self::OUVERTES, ...self::ADMIN], true)) {
                 continue;
             }
-            $this->assertContains('encadrement', $route->gatherMiddleware(), $nom);
+            $this->assertNotEmpty(array_filter($route->gatherMiddleware(), fn ($m): bool => is_string($m) && str_starts_with($m, 'droit:')), $nom);
             $controlees++;
         }
-        $this->assertGreaterThan(25, $controlees);
+        $this->assertGreaterThan(45, $controlees);
     }
 
     public function test_a_worker_cannot_change_managed_data(): void
@@ -86,7 +86,7 @@ class DroitsAccesTest extends TestCase
         $article = $this->article();
         $sortie = ['quantite' => 10, 'unite_id' => $article->unite_usage_id, 'motif' => 'Distribution'];
 
-        $this->actingAs($this->utilisateur(3))->post("/magasin/{$article->id}/sortie", $sortie)->assertRedirect();
+        $this->actingAs(User::factory()->duDepartement('LOG')->create())->post("/magasin/{$article->id}/sortie", $sortie)->assertRedirect();
         $this->actingAs($this->utilisateur(4, admin: true))->post("/magasin/{$article->id}/sortie", $sortie)->assertRedirect();
         $this->assertEquals(80, $article->fresh()->stockUsage());
     }
@@ -106,11 +106,11 @@ class DroitsAccesTest extends TestCase
         $article = $this->article();
 
         $this->actingAs($this->utilisateur(4))->get('/magasin')->assertInertia(fn (Assert $page) => $page
-            ->where('auth.peutEncadrer', false)->where('articles.0.prix_unitaire', null)->where('articles.0.valeur_stock', null));
+            ->where('auth.droits', ['requisitions.demander'])->where('articles.0.prix_unitaire', null)->where('articles.0.valeur_stock', null));
         $this->get("/magasin/{$article->id}")->assertInertia(fn (Assert $page) => $page
             ->where('article.prix_unitaire', null)->where('article.centre_cout', null)->missing('mouvements.0.valeur'));
         $this->actingAs($this->utilisateur(3))->get('/magasin')->assertInertia(fn (Assert $page) => $page
-            ->where('auth.peutEncadrer', true)->where('articles.0.prix_unitaire', '9.0000'));
+            ->where('articles.0.prix_unitaire', '9.0000'));
     }
 
     public function test_harvest_amounts_are_hidden_from_workers(): void

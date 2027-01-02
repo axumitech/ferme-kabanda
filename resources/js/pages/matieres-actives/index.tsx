@@ -1,6 +1,7 @@
 import { Head, Link } from '@inertiajs/react';
 import { Ban, CheckCircle2, Filter, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { LienDroit } from '@/components/lien-droit';
 
 type Matiere = {
     id: number;
@@ -99,12 +100,14 @@ export default function MatiereActiveIndex({
                         <h1 className="text-3xl font-bold tracking-tight">
                             Matières Actives
                         </h1>
-                        <Link
+                        <LienDroit
+                            masquer
+                            droit="cultures"
                             href="/matieres-actives/create"
                             className="rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700"
                         >
                             Nouvelle matière active
-                        </Link>
+                        </LienDroit>
                     </header>
                     <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
                         <div className="relative flex flex-wrap justify-end gap-2 border-b border-slate-200 p-4 dark:border-slate-800">
@@ -227,7 +230,8 @@ export default function MatiereActiveIndex({
                                                 className="even:bg-slate-50/60 dark:even:bg-slate-950/30"
                                             >
                                                 <td className="px-5 py-4">
-                                                    <Link
+                                                    <LienDroit
+                                                        droit="cultures"
                                                         href={edit}
                                                         className="block font-semibold"
                                                     >
@@ -237,10 +241,11 @@ export default function MatiereActiveIndex({
                                                                 matiere.mode_action
                                                             }
                                                         </span>
-                                                    </Link>
+                                                    </LienDroit>
                                                 </td>
                                                 <td className="px-5 py-4">
-                                                    <Link
+                                                    <LienDroit
+                                                        droit="cultures"
                                                         href={edit}
                                                         className="block"
                                                     >
@@ -250,10 +255,11 @@ export default function MatiereActiveIndex({
                                                             ] ??
                                                                 matiere.famille}
                                                         </span>
-                                                    </Link>
+                                                    </LienDroit>
                                                 </td>
                                                 <td className="px-5 py-4">
-                                                    <Link
+                                                    <LienDroit
+                                                        droit="cultures"
                                                         href={edit}
                                                         className="block"
                                                     >
@@ -264,10 +270,11 @@ export default function MatiereActiveIndex({
                                                                 matiere,
                                                             )}
                                                         </span>
-                                                    </Link>
+                                                    </LienDroit>
                                                 </td>
                                                 <td className="px-5 py-4">
-                                                    <Link
+                                                    <LienDroit
+                                                        droit="cultures"
                                                         href={edit}
                                                         className="block"
                                                     >
@@ -275,10 +282,11 @@ export default function MatiereActiveIndex({
                                                         null
                                                             ? `${matiere.dar_jours} j`
                                                             : 'à saisir'}
-                                                    </Link>
+                                                    </LienDroit>
                                                 </td>
                                                 <td className="px-5 py-4">
-                                                    <Link
+                                                    <LienDroit
+                                                        droit="cultures"
                                                         href={edit}
                                                         className="block"
                                                     >
@@ -295,35 +303,39 @@ export default function MatiereActiveIndex({
                                                                 aria-label="No"
                                                             />
                                                         )}
-                                                    </Link>
+                                                    </LienDroit>
                                                 </td>
                                                 <td className="max-w-sm px-5 py-4">
-                                                    <Link
+                                                    <LienDroit
+                                                        droit="cultures"
                                                         href={edit}
                                                         className="block"
                                                     >
                                                         {matiere.motif_interdiction
                                                             ? `${matiere.motif_interdiction.slice(0, 60)}${matiere.motif_interdiction.length > 60 ? '…' : ''}`
                                                             : ''}
-                                                    </Link>
+                                                    </LienDroit>
                                                 </td>
                                                 <td className="px-5 py-4">
-                                                    <Link
+                                                    <LienDroit
+                                                        droit="cultures"
                                                         href={edit}
                                                         className="block"
                                                     >
                                                         {
                                                             matiere.traitements_count
                                                         }
-                                                    </Link>
+                                                    </LienDroit>
                                                 </td>
                                                 <td className="px-5 py-4">
-                                                    <Link
+                                                    <LienDroit
+                                                        masquer
+                                                        droit="cultures"
                                                         href={edit}
                                                         className="font-semibold text-emerald-700 dark:text-emerald-400"
                                                     >
                                                         Edit
-                                                    </Link>
+                                                    </LienDroit>
                                                 </td>
                                             </tr>
                                         );

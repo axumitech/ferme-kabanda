@@ -1,9 +1,10 @@
 import { Head, Link, useForm } from '@inertiajs/react';
 import { ChevronDown, X } from 'lucide-react';
 import { useState } from 'react';
-import { usePeutEncadrer } from '@/hooks/use-peut-encadrer';
+import { useDroits } from '@/hooks/use-droits';
 
 type Animal = {
+    site_id?: number | null;
     id: number;
     code: string;
     animal_plan_id?: number | null;
@@ -83,7 +84,7 @@ export default function AnimalShow({
     const [dialog, setDialog] = useState<
         'weigh' | 'treat' | 'observe' | 'exit' | null
     >(null);
-    const peutEncadrer = usePeutEncadrer();
+    const peut = useDroits();
     const [moreOpen, setMoreOpen] = useState(false);
     const weigh = useForm({ poids: animal.poids ?? '', date: today });
     const treat = useForm({
@@ -138,7 +139,7 @@ export default function AnimalShow({
                             <Action onClick={() => setDialog('observe')}>
                                 Observer
                             </Action>
-                            {peutEncadrer && (
+                            {peut('animaux', animal.site_id) && (
                                 <div className="relative">
                                     <Action
                                         onClick={() => setMoreOpen((v) => !v)}
@@ -206,7 +207,7 @@ export default function AnimalShow({
                                     ? 'Les tâches dues sont générées chaque jour à 04 h 30, heure de Kinshasa.'
                                     : 'La génération attend un plan actif et validé par l’admin.'}
                         </p>
-                        {peutEncadrer && (
+                        {peut('animaux', animal.site_id) && (
                             <Link
                                 href={`/animaux/${animal.id}/edit`}
                                 className="inline-block text-sm font-semibold text-emerald-700 hover:underline"

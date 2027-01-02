@@ -3,7 +3,9 @@
 namespace Tests\Feature\Auth;
 
 use App\Models\User;
+use Database\Seeders\CompteTestSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\RateLimiter;
 use Laravel\Fortify\Features;
 use Tests\TestCase;
@@ -76,6 +78,39 @@ class AuthenticationTest extends TestCase
         ]);
 
         $this->assertGuest();
+    }
+
+    public function test_login_errors_are_readable_in_french(): void
+    {
+        $user = User::factory()->create();
+        $this->freezeTime();
+        $envoyer = fn () => $this->from(route('login'))->withHeader('X-Inertia', 'true')
+            ->post(route('login.store'), ['email' => $user->email, 'password' => 'faux']);
+
+        $envoyer()->assertRedirect(route('login'))->assertSessionHasErrors(['email' => 'E-mail, téléphone ou mot de passe incorrect.']);
+
+        RateLimiter::increment(md5('login'.$user->email.'|127.0.0.1'), amount: 5);
+        $envoyer()->assertRedirect(route('login'))->assertSessionHasErrors(['email' => 'Trop de tentatives de connexion. Réessayez dans 60 secondes.']);
+
+        $this->post(route('login.store'), ['email' => '', 'password' => ''])->assertSessionHasErrors(['password' => 'Le champ mot de passe est obligatoire.']);
+    }
+
+    public function test_every_framework_message_has_a_french_translation(): void
+    {
+        foreach (['auth', 'passwords', 'pagination', 'validation'] as $fichier) {
+            $anglais = Arr::dot(Arr::except(require base_path("vendor/laravel/framework/src/Illuminate/Translation/lang/en/{$fichier}.php"), ['custom', 'attributes']));
+            $francais = Arr::dot(require lang_path("fr/{$fichier}.php"));
+            $this->assertSame([], array_keys(array_diff_key($anglais, $francais)), $fichier);
+        }
+    }
+
+    public function test_the_local_test_account_can_sign_in(): void
+    {
+        $this->seed(CompteTestSeeder::class);
+
+        $this->post(route('login.store'), ['email' => CompteTestSeeder::EMAIL, 'password' => CompteTestSeeder::MOT_DE_PASSE]);
+        $this->assertAuthenticated();
+        $this->assertTrue(auth()->user()->is_admin);
     }
 
     public function test_users_can_logout()
