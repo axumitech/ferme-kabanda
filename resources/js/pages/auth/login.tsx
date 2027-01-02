@@ -8,9 +8,9 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
+import { useI18n } from '@/lib/i18n';
 import { store } from '@/routes/login';
 import { request } from '@/routes/password';
-import { useI18n } from '@/lib/i18n';
 
 type Props = {
     status?: string;
@@ -24,11 +24,28 @@ export default function Login({ status, canResetPassword }: Props) {
         <>
             <Head title={tr('Connexion')} />
 
-            <PasskeyVerify />
+            {status && (
+                <p
+                    role="status"
+                    className="mb-6 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm font-medium text-amber-900"
+                >
+                    {status}
+                </p>
+            )}
+
+            <PasskeyVerify
+                label={tr('Se connecter avec une clé d’accès')}
+                loadingLabel={tr('Vérification…')}
+                separator={tr('ou avec votre mot de passe')}
+                errorLabel={tr(
+                    'La clé d’accès n’a pas pu être vérifiée. Réessayez ou utilisez votre mot de passe.',
+                )}
+            />
 
             <Form
                 {...store.form()}
                 resetOnSuccess={['password']}
+                resetOnError={['password']}
                 className="flex flex-col gap-6"
             >
                 {({ processing, errors }) => (
@@ -47,14 +64,21 @@ export default function Login({ status, canResetPassword }: Props) {
                                     tabIndex={1}
                                     autoComplete="username"
                                     placeholder="vous@etskabanda.cd ou +243…"
+                                    aria-invalid={Boolean(errors.email)}
+                                    aria-describedby="email-erreur"
                                 />
-                                <InputError message={errors.email} />
+                                <InputError
+                                    id="email-erreur"
+                                    role="alert"
+                                    message={errors.email}
+                                    className="font-medium text-red-700 dark:text-red-700"
+                                />
                             </div>
 
                             <div className="grid gap-2">
                                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                                     <Label htmlFor="password">
-                                    {tr('Mot de passe')}
+                                        {tr('Mot de passe')}
                                     </Label>
                                     {canResetPassword && (
                                         <TextLink
@@ -73,8 +97,15 @@ export default function Login({ status, canResetPassword }: Props) {
                                     tabIndex={2}
                                     autoComplete="current-password"
                                     placeholder={tr('Votre mot de passe')}
+                                    aria-invalid={Boolean(errors.password)}
+                                    aria-describedby="password-erreur"
                                 />
-                                <InputError message={errors.password} />
+                                <InputError
+                                    id="password-erreur"
+                                    role="alert"
+                                    message={errors.password}
+                                    className="font-medium text-red-700 dark:text-red-700"
+                                />
                             </div>
 
                             <div className="flex items-center space-x-3">
@@ -102,12 +133,6 @@ export default function Login({ status, canResetPassword }: Props) {
                     </>
                 )}
             </Form>
-
-            {status && (
-                <div className="mb-4 text-center text-sm font-medium text-green-600">
-                    {status}
-                </div>
-            )}
         </>
     );
 }

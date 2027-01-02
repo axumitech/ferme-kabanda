@@ -63,6 +63,10 @@ const messages = {
 
 const phrases: Record<string, Record<Locale, string>> = {
     'Connexion': { fr: 'Connexion', en: 'Sign in' },
+    'Se connecter avec une clé d’accès': { fr: 'Se connecter avec une clé d’accès', en: 'Sign in with a passkey' },
+    'Vérification…': { fr: 'Vérification…', en: 'Authenticating…' },
+    'ou avec votre mot de passe': { fr: 'ou avec votre mot de passe', en: 'or with your password' },
+    'La clé d’accès n’a pas pu être vérifiée. Réessayez ou utilisez votre mot de passe.': { fr: 'La clé d’accès n’a pas pu être vérifiée. Réessayez ou utilisez votre mot de passe.', en: 'The passkey could not be verified. Try again or use your password.' },
     'E-mail ou numéro de téléphone': { fr: 'E-mail ou numéro de téléphone', en: 'Email or phone number' },
     'Mot de passe': { fr: 'Mot de passe', en: 'Password' },
     'Mot de passe oublié ?': { fr: 'Mot de passe oublié ?', en: 'Forgot password?' },
